@@ -63,6 +63,41 @@ namespace NFUnitTestSystemLib
             }
         }
 
+        public class CiReference
+        {
+            public int Id;
+
+            public CiReference(int id)
+            {
+                Id = id;
+            }
+        }
+
+        public struct CiService
+        {
+            private readonly CiReference _reference;
+
+            public CiReference Reference => _reference;
+
+            public CiService(CiReference reference)
+            {
+                _reference = reference;
+            }
+        }
+
+        public struct CiPair<TKey, TValue>
+        {
+            public TKey Key;
+
+            public TValue Value;
+
+            public CiPair(TKey key, TValue value)
+            {
+                Key = key;
+                Value = value;
+            }
+        }
+
         public class CiClass
         {
             public int X;
@@ -226,6 +261,114 @@ namespace NFUnitTestSystemLib
 
             Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(null, new object[] { 2 }));
             Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(new CiOther(), new object[] { 2 }));
+        }
+
+        [TestMethod]
+        public void Invoke_StructWithReferenceArgument_KeepsTheReference()
+        {
+            CiReference reference = new CiReference(11);
+            object o = Constructor(typeof(CiService), typeof(CiReference)).Invoke(new object[] { reference });
+
+            Assert.IsTrue(o.GetType() == typeof(CiService));
+            Assert.IsTrue(o is CiService);
+            Assert.IsNotNull(o.ToString());
+            Assert.IsTrue(ReferenceEquals(reference, ((CiService)o).Reference));
+        }
+
+        [TestMethod]
+        public void Invoke_StructResult_CanBeCopiedBetweenObjectArrays()
+        {
+            CiReference reference = new CiReference(12);
+            object o = Constructor(typeof(CiService), typeof(CiReference)).Invoke(new object[] { reference });
+
+            object[] source = new object[1] { o };
+            object[] destination = new object[1];
+
+            Array.Copy(source, destination, source.Length);
+
+            Assert.IsTrue(destination[0].GetType() == typeof(CiService));
+            Assert.IsTrue(ReferenceEquals(reference, ((CiService)destination[0]).Reference));
+        }
+
+        private static object CreateServiceHoldingTheOnlyReference()
+        {
+            return Constructor(typeof(CiService), typeof(CiReference)).Invoke(new object[] { new CiReference(13) });
+        }
+
+        [TestMethod]
+        public void Invoke_StructWithReferenceArgument_ReferenceSurvivesGC()
+        {
+            object o = CreateServiceHoldingTheOnlyReference();
+
+            GC.Collect();
+
+            // reuse any memory released by the collection
+            for (int i = 0; i < 100; i++)
+            {
+                _ = new CiReference(i);
+            }
+
+            Assert.AreEqual(13, ((CiService)o).Reference.Id);
+        }
+
+        [TestMethod]
+        public void Invoke_GenericStructOverAClass_KeepsTheReference()
+        {
+            CiReference reference = new CiReference(14);
+            object o = Constructor(typeof(CiGeneric<CiReference>), typeof(CiReference)).Invoke(new object[] { reference });
+
+            object[] destination = new object[1];
+
+            Array.Copy(new object[] { o }, destination, 1);
+
+            Assert.IsTrue(destination[0].GetType() == typeof(CiGeneric<CiReference>));
+            Assert.IsTrue(destination[0] is CiGeneric<CiReference>);
+            Assert.IsFalse(destination[0] is CiGeneric<CiOther>);
+            Assert.IsTrue(ReferenceEquals(reference, ((CiGeneric<CiReference>)destination[0]).Value));
+        }
+
+        [TestMethod]
+        public void Invoke_GenericStructWithTwoArguments_SetsBothFields()
+        {
+            object first = Constructor(typeof(CiPair<int, string>), typeof(int), typeof(string)).Invoke(new object[] { 15, "fifteen" });
+
+            Assert.IsTrue(first.GetType() == typeof(CiPair<int, string>));
+            Assert.AreEqual(15, ((CiPair<int, string>)first).Key);
+            Assert.AreEqual("fifteen", ((CiPair<int, string>)first).Value);
+
+            CiReference reference = new CiReference(16);
+            object second = Constructor(typeof(CiPair<CiReference, long>), typeof(CiReference), typeof(long)).Invoke(new object[] { reference, 16L });
+
+            Assert.IsTrue(second.GetType() == typeof(CiPair<CiReference, long>));
+            Assert.IsTrue(ReferenceEquals(reference, ((CiPair<CiReference, long>)second).Key));
+            Assert.AreEqual(16L, ((CiPair<CiReference, long>)second).Value);
+        }
+
+        [TestMethod]
+        public void Invoke_NestedGenericStruct_ReturnsAClosedBoxedStruct()
+        {
+            CiReference reference = new CiReference(17);
+            CiGeneric<CiReference> inner = new CiGeneric<CiReference>(reference);
+
+            object o = Constructor(typeof(CiGeneric<CiGeneric<CiReference>>), typeof(CiGeneric<CiReference>)).Invoke(new object[] { inner });
+
+            Assert.IsTrue(o.GetType() == typeof(CiGeneric<CiGeneric<CiReference>>));
+            Assert.IsTrue(ReferenceEquals(reference, ((CiGeneric<CiGeneric<CiReference>>)o).Value.Value));
+        }
+
+        [TestMethod]
+        public void Invoke_StructFromMakeGenericType_ReturnsAClosedBoxedStruct()
+        {
+            // CiPair<short, CiReference> must not be used anywhere else, so it's not in the metadata
+            Type closed = typeof(CiPair<,>).MakeGenericType(typeof(short), typeof(CiReference));
+            CiReference reference = new CiReference(18);
+
+            object o = Constructor(closed, typeof(short), typeof(CiReference)).Invoke(new object[] { (short)18, reference });
+
+            Assert.IsTrue(o.GetType() == closed);
+            Assert.IsTrue(o is ValueType);
+            Assert.IsTrue(ReferenceEquals(reference, closed.GetField("Value").GetValue(o)));
+            Assert.AreEqual((short)18, (short)closed.GetField("Key").GetValue(o));
         }
     }
 }
