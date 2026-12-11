@@ -1,0 +1,18 @@
+<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+  <PropertyGroup>
+    <AssemblyName>nanoFramework.TestFramework</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\nanoFramework.CoreLibrary\key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\Assert.cs" Link="Assert.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\Assert.AreEqual.cs" Link="Assert.AreEqual.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\Assert.AreNotEqual.cs" Link="Assert.AreNotEqual.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\CollectionAssert.cs" Link="CollectionAssert.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\OutputHelper.cs" Link="OutputHelper.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\TestFramework\TestExtensions.cs" Link="TestExtensions.cs" />
+    <ProjectReference Include="..\..\nanoFramework.CoreLibrary\CoreLibrary.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\nanoFramework.TestFramework\source\TestFrameworkShared\TestFrameworkShared.projitems" Label="Shared" />
+</Project>

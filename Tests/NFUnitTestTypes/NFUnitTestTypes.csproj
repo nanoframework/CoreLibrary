@@ -1,0 +1,13 @@
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+  <PropertyGroup>
+    <AssemblyName>NFUnitTest</AssemblyName>
+    <RootNamespace>NFUnitTestTypes</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\nanoFramework.CoreLibrary\CoreLibrary.csproj" />
+    <ProjectReference Include="..\TestFramework\TestFramework.csproj" />
+    <ProjectReference Include="..\UnitTestLauncher\UnitTestLauncher.csproj" />
+  </ItemGroup>
+</Project>

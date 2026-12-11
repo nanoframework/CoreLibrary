@@ -107,11 +107,28 @@ jobs:
       )
     displayName: Rebuild CoreLibrary
     inputs:
-      solution: 'nanoFramework.CoreLibrary\CoreLibrary.nfproj' 
+      solution: 'nanoFramework.CoreLibrary\CoreLibrary.csproj'
       platform: 'AnyCPU'
       configuration: '$(buildConfiguration)'
       msbuildArguments: '/p:PublicRelease=true'
       maximumCpuCount: true
+
+  - task: PowerShell@2
+    condition: >-
+      and(
+        succeeded(),
+        eq(variables['StartReleaseCandidate'], false),
+        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+      )
+    displayName: Set CoreLibrary native contract hash
+    inputs:
+      targetType: 'inline'
+      script: |
+        $hash = (Get-Content 'nanoFramework.CoreLibrary\obj\$(buildConfiguration)\netnano1.0\mscorlib.nativecontracthash' -Raw -ErrorAction Stop).Trim()
+        if ($hash -notmatch '^0x[0-9a-fA-F]{8}$') {
+          throw "Invalid CoreLibrary native contract hash: $hash"
+        }
+        Write-Host "##vso[task.setvariable variable=NF_NATIVE_CONTRACT_HASH]$hash"
 
   # package steps
   - template: azure-pipelines-templates/class-lib-package.yml@templates  
@@ -128,11 +145,28 @@ jobs:
       )
     displayName: Rebuild CoreLibrary.NoReflection
     inputs:
-      solution: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.nfproj' 
+      solution: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.csproj'
       platform: 'AnyCPU'
       configuration: '$(buildConfiguration)'
       msbuildArguments: '/p:PublicRelease=true'
       maximumCpuCount: true
+
+  - task: PowerShell@2
+    condition: >-
+      and(
+        succeeded(),
+        eq(variables['StartReleaseCandidate'], false),
+        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+      )
+    displayName: Set CoreLibrary.NoReflection native contract hash
+    inputs:
+      targetType: 'inline'
+      script: |
+        $hash = (Get-Content 'nanoFramework.CoreLibrary.NoReflection\obj\$(buildConfiguration)\netnano1.0\mscorlib.nativecontracthash' -Raw -ErrorAction Stop).Trim()
+        if ($hash -notmatch '^0x[0-9a-fA-F]{8}$') {
+          throw "Invalid CoreLibrary.NoReflection native contract hash: $hash"
+        }
+        Write-Host "##vso[task.setvariable variable=NF_NATIVE_CONTRACT_HASH]$hash"
 
   - template: azure-pipelines-templates/class-lib-package.yml@templates  
     parameters:

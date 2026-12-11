@@ -1,0 +1,10 @@
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+  <PropertyGroup>
+    <AssemblyName>NFUnitTestIdentityHelper</AssemblyName>
+    <RootNamespace>NFUnitTestIdentityHelper</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\nanoFramework.CoreLibrary\CoreLibrary.csproj" />
+  </ItemGroup>
+</Project>

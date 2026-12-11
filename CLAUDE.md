@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-The Base Class Library (BCL) for **.NET nanoFramework** — the `mscorlib` equivalent for embedded/MCU targets. This is **not** standard .NET: it targets `TargetFrameworkVersion v1.0` (the nanoFramework target), builds `.nfproj` projects, and pairs with a native C++ runtime.
+The Base Class Library (BCL) for **.NET nanoFramework** — the `mscorlib` equivalent for embedded/MCU targets. This is **not** standard .NET: it targets nanoFramework, uses SDK-style `.csproj` projects, and pairs with a native C++ runtime.
 
 Two output NuGet packages, both producing an assembly named `mscorlib`:
 - `nanoFramework.CoreLibrary/` — full BCL including `System.Reflection`
-- `nanoFramework.CoreLibrary.NoReflection/` — reflection excluded for smaller flash footprint (same sources, minus `System/Reflection/`)
+- `nanoFramework.CoreLibrary.NoReflection/` — reduced reflection support for smaller flash footprint (a subset of the shared sources)
 
-When adding or removing files, decide whether the change also applies to the NoReflection variant and update its `.nfproj` accordingly. Reflection-only sources stay in the full project.
+When adding or removing files, review the shared-source glob and exclusions in the NoReflection project to preserve the intended flavor.
 
 ## Native-interop constraints (read before editing methods)
 
@@ -22,24 +22,23 @@ When adding or removing files, decide whether the change also applies to the NoR
 
 ## Build & test
 
-Windows only. Requires Visual Studio 2022 with the nanoFramework VS extension (or MSBuild 17+ with `NFProjectSystem.CSharp.targets`). Linux CI cannot build this repo. CI is Azure Pipelines (`azure-pipelines.yml`), not GitHub Actions.
+The build and emulator-based test workflow is supported on Windows. Restore requires a feed containing the pinned nanoFramework SDK and its dependencies. CI is Azure Pipelines (`azure-pipelines.yml`), not GitHub Actions.
 
 ```powershell
-nuget restore nanoFramework.CoreLibrary.sln
-msbuild nanoFramework.CoreLibrary.sln /p:Configuration=Release /p:Platform="Any CPU"
+msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
 ```
 
 Tests run on the **nanoCLR Win32 emulator** via `vstest.console.exe` — `dotnet test` will not work. Run a single suite from a Developer Command Prompt:
 
 ```powershell
-vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\NFUnitTest.dll /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net4.8
+vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net4.8
 ```
 
 Runsettings:
 - `.runsettings` — preview nanoCLR downloaded from NuGet (default)
 - `local_clr.runsettings` — locally-built nanoCLR
 
-Every test suite is its own `.nfproj` under `Tests/`. Tests reference `mscorlib`, `nanoFramework.TestFramework`, and `nanoFramework.UnitTestLauncher` **as project references** (via the `nanoFramework.TestFramework/` submodule), not as NuGet packages — this is mandatory because the CoreLibrary itself replaces `mscorlib`.
+Every test suite is its own `.csproj` under `Tests/`. Tests reference `mscorlib`, `nanoFramework.TestFramework`, and `nanoFramework.UnitTestLauncher` **as project references** (via the `nanoFramework.TestFramework/` submodule), not as NuGet packages — this is mandatory because the CoreLibrary itself replaces `mscorlib`.
 
 New API surface requires test coverage for methods, properties, events, and thrown exceptions.
 
@@ -62,8 +61,4 @@ New API surface requires test coverage for methods, properties, events, and thro
 - 4-space C# indent, CRLF, UTF-8 BOM, `using` outside namespace, System usings first, always braces.
 - Private/internal fields `_camelCase`; private/internal statics `s_camelCase`; constants and public members PascalCase.
 - Avoid `var` — use explicit types.
-- C# language version: 13.0 for the main project; `default` for the NoReflection variant.
-
-## Pipeline note
-
-`RestoreLockedMode` is on in CI. If a package version genuinely needs to change, regenerate and commit the corresponding `packages.lock.json`; do not bypass the lock.
+- C# language version: 13.0 (set by nanoFramework.NET.Sdk).

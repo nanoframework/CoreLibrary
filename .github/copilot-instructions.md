@@ -18,10 +18,10 @@ This repository contains the **Base Class Library (BCL)** for [.NET nanoFramewor
 | `nanoFramework.CoreLibrary` | Full BCL **with** `System.Reflection` | `nanoFramework.CoreLibrary` |
 | `nanoFramework.CoreLibrary.NoReflection` | BCL **without** reflection (smaller flash footprint) | `nanoFramework.CoreLibrary.NoReflection` |
 
-Both produce an assembly named `mscorlib`. The no-reflection variant excludes files under `System/Reflection/` and sets no `NANOCLR_REFLECTION` define.
+Both produce an assembly named `mscorlib`. The no-reflection variant uses a subset of the shared sources and sets no `NANOCLR_REFLECTION` define.
 
 ### Project File Format
-Projects use `.nfproj` files (nanoFramework MSBuild project system), not standard `.csproj`. These require Visual Studio with the **nanoFramework VS extension** installed, or MSBuild with `NFProjectSystem.CSharp.targets`.
+Projects use SDK-style `.csproj` files with `nanoFramework.NET.Sdk`. Restore requires a configured feed containing the pinned SDK and its dependencies.
 
 ## Repository Structure
 
@@ -35,12 +35,11 @@ nanoFramework.CoreLibrary/       # Main BCL project (with reflection)
     Reflection/                  # Assembly, MethodInfo, FieldInfo, etc.
     Runtime/                     # CompilerServices, InteropServices, Remoting
     Threading/                   # Thread, Monitor, Timer, WaitHandle, etc.
-  CoreLibrary.nfproj
+  CoreLibrary.csproj
   Directory.Build.props
 
 nanoFramework.CoreLibrary.NoReflection/   # BCL without reflection
-  System/                        # Subset of System.* files (no Reflection/)
-  CoreLibrary.NoReflection.nfproj
+  CoreLibrary.NoReflection.csproj # Uses a subset of the shared System sources
 
 Tests/                           # Unit tests (one folder per test suite)
   NFUnitTestArithmetic/
@@ -65,19 +64,16 @@ version.json                     # Nerdbank.GitVersioning configuration
 
 ### Build Requirements
 - **Windows only** — the nanoFramework build toolchain runs on Windows (Azure Pipelines uses `windows-latest`).
-- Visual Studio 2022 with the nanoFramework VS extension, or MSBuild 17+.
-- NuGet packages are restored automatically; `packages.lock.json` enforces locked restore in CI.
+- A compatible Visual Studio/MSBuild installation and the configured nanoFramework SDK feed.
+- Restore the NuGet dependencies before building.
 
 ### Building
 ```powershell
-# Restore NuGet packages first
-nuget restore nanoFramework.CoreLibrary.sln
-
-# Build the solution (Release)
-msbuild nanoFramework.CoreLibrary.sln /p:Configuration=Release /p:Platform="Any CPU"
+# Restore and build the solution (Release)
+msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
 
 # Build only CoreLibrary (Debug)
-msbuild nanoFramework.CoreLibrary\CoreLibrary.nfproj /p:Configuration=Debug
+msbuild nanoFramework.CoreLibrary\CoreLibrary.csproj /restore /p:Configuration=Debug
 ```
 
 ### Running Tests
@@ -85,7 +81,7 @@ Tests use the [nanoFramework.TestFramework](https://github.com/nanoframework/nan
 
 ```powershell
 # From Developer Command Prompt for VS 2022:
-vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\NFUnitTest.dll ^
+vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll ^
   /Settings:.\.runsettings ^
   /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net4.8
 
@@ -101,7 +97,7 @@ Key runsettings config:
 - `TestSessionTimeout=1200000` (20 min)
 
 ### Adding Tests
-- Each test suite is a separate `.nfproj` in `Tests/`.
+- Each test suite is a separate `.csproj` in `Tests/`.
 - Use `nanoFramework.TestFramework` attributes: `[TestClass]`, `[TestMethod]`, `[Setup]`, `[Cleanup]`, `[DataRow]`.
 - **Do not** reference the NuGet `nanoFramework.TestFramework` — use the project reference from `nanoFramework.TestFramework/` submodule instead (this is required for the CoreLibrary because it replaces mscorlib).
 - **Do not** reference `mscorlib`, `nanoFramework.TestFramework`, or `nanoFramework.UnitTestLauncher` NuGet packages; use project references.
@@ -133,7 +129,7 @@ Every `.cs` file must begin with:
 - System directives first
 
 ### C# Language
-- Language version: C# 13.0 (main project); `default` for NoReflection variant
+- Language version: C# 13.0 (set by nanoFramework.NET.Sdk)
 - Avoid `var` — use explicit types
 - Prefer expression-bodied members where appropriate
 - `[MethodImpl(MethodImplOptions.InternalCall)]` for native implementations — never add a body
@@ -161,9 +157,8 @@ CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. Ther
 
 ## Known Constraints & Workarounds
 
-- The build requires Windows and the nanoFramework MSBuild extension. Running builds in a Linux environment (e.g., standard GitHub Actions) will fail because `NFProjectSystem.CSharp.targets` is not available there.
+- The build and emulator-based test workflow is supported on Windows; the pinned nanoFramework SDK and its dependencies must be available to NuGet restore.
 - Tests must be run via `vstest.console.exe` with the nanoFramework test adapter; standard `dotnet test` does not work.
-- The `RestoreLockedMode` is enabled in CI to prevent unexpected package version changes — if packages need updating, the `packages.lock.json` must be regenerated and committed.
 - Some APIs intentionally throw `NotSupportedException` or return stub values — this is by design for embedded constraints, not a bug.
 
 - @azure Rule - Use Azure Tools - When handling requests related to Azure, always use your tools.

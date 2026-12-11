@@ -1,0 +1,14 @@
+<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>UnitTestLauncher</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\nanoFramework.CoreLibrary\key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\nanoFramework.TestFramework\source\UnitTestLauncher\Program.cs" Link="Program.cs" />
+    <ProjectReference Include="..\..\nanoFramework.CoreLibrary\CoreLibrary.csproj" />
+    <ProjectReference Include="..\TestFramework\TestFramework.csproj" />
+  </ItemGroup>
+</Project>

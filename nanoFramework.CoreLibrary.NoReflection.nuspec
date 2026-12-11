@@ -18,11 +18,7 @@
     <tags>nanoFramework C# csharp netmf netnf nanoFramework.CoreLibrary nfnc-$nativeContractHash$</tags>
   </metadata>
   <files>
-    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\mscorlib.dll" target="lib\mscorlib.dll" />
-    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\mscorlib.pdb" target="lib\mscorlib.pdb" />
-    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\mscorlib.pdbx" target="lib\mscorlib.pdbx" />
-    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\mscorlib.pe" target="lib\mscorlib.pe" />
-    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\mscorlib.xml" target="lib\mscorlib.xml" /> 
+    <file src="nanoFramework.CoreLibrary.NoReflection\bin\Release\netnano1.0\mscorlib.*" target="lib" />
 
     <file src="assets\readme.txt" target="" />
     <file src="README.md" target="docs\" />

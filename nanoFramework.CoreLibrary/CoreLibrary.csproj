@@ -4,14 +4,15 @@
     <AssemblyName>mscorlib</AssemblyName>
     <OutputName>mscorlib</OutputName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
+    <DelaySign>false</DelaySign>
     <Deterministic>true</Deterministic>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <ContinuousIntegrationBuild Condition="'$(TF_BUILD)' == 'true'">True</ContinuousIntegrationBuild>
-    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <RestoreLockedMode Condition="'$(TF_BUILD)' == 'True' or '$(ContinuousIntegrationBuild)' == 'True'">true</RestoreLockedMode>
   </PropertyGroup>
   <PropertyGroup>
     <DefineConstants>$(DefineConstants);NANOCLR_REFLECTION</DefineConstants>
@@ -28,18 +29,28 @@
   <ItemGroup>
     <Compile Remove="System\Decimal.cs" />
     <Compile Remove="System\Reflection\ParameterModifier.cs" />
+    <Compile Remove="System\SpanByte.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\AssemblyAttributesGoHere.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\CallingConvention.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\CompilationRelaxations.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\CompilerGlobalScopeAttribute.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\CustomConstantAttribute.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\DateTimeConstantAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\DecimalConstantAttribute.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\DiscardableAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\IDispatchConstantAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\IUnknownConstantAttribute.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\IsVolatile.cs" />
+    <Compile Remove="System\Runtime\CompilerServices\RequiredAttributeAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.300">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404">
       <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.85">
       <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
 </Project>
