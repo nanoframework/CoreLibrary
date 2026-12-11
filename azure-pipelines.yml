@@ -76,14 +76,15 @@ jobs:
     inputs:
       targetType: 'inline'
       script: |
-        $hasLocalNanoClr = $env:HAS_LOCAL_NANOCLR
-        if ($hasLocalNanoClr -eq 'true') {
+        $nanoClrPath = $env:NANOCLR_PATH
+
+        if (-not [string]::IsNullOrWhiteSpace($nanoClrPath) -and -not $nanoClrPath.StartsWith('$(')) {
           Write-Host "##vso[task.setvariable variable=UNIT_TEST_RUNSETTINGS]$(System.DefaultWorkingDirectory)\local_clr.runsettings"
         } else {
           Write-Host "##vso[task.setvariable variable=UNIT_TEST_RUNSETTINGS]$(System.DefaultWorkingDirectory)\.runsettings"
         }
     env:
-      HAS_LOCAL_NANOCLR: $(NANOCLR_CHECK.HAS_LOCAL_NANOCLR)
+      NANOCLR_PATH: $(NF_MDP_NANOCLR_INSTANCE_PATH)
 
   # build steps only
   - template: azure-pipelines-templates/class-lib-build-only.yml@templates  
@@ -91,10 +92,12 @@ jobs:
       sonarCloudProject: 'nanoframework_lib-CoreLibrary'
       runUnitTests: ${{ ne(variables['processPrLabels.SKIP_UNIT_TESTS'], 'true') }}
       unitTestRunsettings: $(UNIT_TEST_RUNSETTINGS)
+      unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net48'
+      minimumExpectedTests: 200
       skipNuGetCache: false
       usePreviewBuild: true
 
-  # rebuild CoreLibrary project to get the assembly checksum
+  # rebuild CoreLibrary project to get the native contract hash
   - task: MSBuild@1
     condition: >-
       and(
@@ -115,7 +118,7 @@ jobs:
     parameters:
       nugetPackageName: 'nanoFramework.CoreLibrary'
 
-  # rebuild CoreLibrary.NoReflection project to get the assembly checksum
+  # rebuild CoreLibrary.NoReflection project to get the native contract hash
   - task: MSBuild@1
     condition: >-
       and(
@@ -157,7 +160,7 @@ jobs:
       gitHubConnection: 'github.com_nano-$(System.TeamProject)'
       tagSource: userSpecifiedTag
       tag: v$(MY_NUGET_VERSION)
-      title: '$(nugetPackageName) Library v$(MY_NUGET_VERSION)'
+      title: 'v$(MY_NUGET_VERSION)'
       assets: '$(Build.ArtifactStagingDirectory)/*.nupkg'
       assetUploadMode: replace
       isPreRelease: $[eq(variables['Build.SourceBranchName'], 'develop')]
