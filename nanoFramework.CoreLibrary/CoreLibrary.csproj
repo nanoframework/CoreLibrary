@@ -28,20 +28,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="System\Decimal.cs" />
-    <Compile Remove="System\Reflection\ParameterModifier.cs" />
     <Compile Remove="System\SpanByte.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\AssemblyAttributesGoHere.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\CallingConvention.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\CompilationRelaxations.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\CompilerGlobalScopeAttribute.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\CustomConstantAttribute.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\DateTimeConstantAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\DecimalConstantAttribute.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\DiscardableAttribute.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\IDispatchConstantAttribute.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\IUnknownConstantAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\IsVolatile.cs" />
-    <Compile Remove="System\Runtime\CompilerServices\RequiredAttributeAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404">
