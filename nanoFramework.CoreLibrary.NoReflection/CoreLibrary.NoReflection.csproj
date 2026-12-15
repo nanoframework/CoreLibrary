@@ -1,4 +1,4 @@
-﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.34">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <AssemblyName>mscorlib</AssemblyName>
@@ -8,6 +8,7 @@
     <AssemblyOriginatorKeyFile>..\nanoFramework.CoreLibrary\key.snk</AssemblyOriginatorKeyFile>
     <DelaySign>false</DelaySign>
     <Deterministic>true</Deterministic>
+    <DebugSymbols>true</DebugSymbols>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
@@ -21,6 +22,28 @@
     <NanoGenerateStubsDirectory>bin\$(Configuration)\Stubs</NanoGenerateStubsDirectory>
     <NanoGenerateSkeletonProjectName>corlib_native</NanoGenerateSkeletonProjectName>
   </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>nanoFramework.CoreLibrary.NoReflection</PackageId>
+    <Title>nanoFramework.CoreLibrary.NoReflection</Title>
+    <Authors>nanoframework</Authors>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>docs\README.md</PackageReadmeFile>
+    <PackageIcon>images\nf-logo.png</PackageIcon>
+    <PackageProjectUrl>https://nanoframework.net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nanoframework/CoreLibrary</RepositoryUrl>
+    <Copyright>Copyright (c) .NET Foundation and Contributors</Copyright>
+    <PackageTags>nanoFramework C# csharp netmf netnf nanoFramework.CoreLibrary</PackageTags>
+    <PackageDescription>This package includes the CoreLibrary assembly for .NET nanoFramework C# projects **WITHOUT** the System.Reflection API.&#xA;There is another version that includes the System.Reflection API.</PackageDescription>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(OutputPath)mscorlib.dll;$(OutputPath)mscorlib.xml;$(OutputPath)mscorlib.pe;$(OutputPath)mscorlib.pdbx;$(OutputPath)mscorlib.pdb" Pack="true" PackagePath="lib\" />
+    <None Include="..\assets\readme.txt" Pack="true" PackagePath="" />
+    <None Include="..\README.md" Pack="true" PackagePath="docs\" />
+    <None Include="..\assets\nf-logo.png" Pack="true" PackagePath="images\" />
+    <None Include="..\LICENSE.md" Pack="true" PackagePath="" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="..\nanoFramework.CoreLibrary\Friends.cs" Link="Friends.cs" />
     <Compile Include="..\nanoFramework.CoreLibrary\System\**\*.cs" Link="System\%(RecursiveDir)%(Filename)%(Extension)" />

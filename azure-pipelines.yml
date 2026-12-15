@@ -31,6 +31,7 @@ resources:
       type: github
       name: nanoframework/nf-tools
       endpoint: nanoframework
+      ref: refs/heads/main
 
 variables:
   - name: DOTNET_NOLOGO
@@ -87,92 +88,26 @@ jobs:
       NANOCLR_PATH: $(NF_MDP_NANOCLR_INSTANCE_PATH)
 
   # build steps only
-  - template: azure-pipelines-templates/class-lib-build-only.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-build-only.yml@templates
     parameters:
       sonarCloudProject: 'nanoframework_lib-CoreLibrary'
       runUnitTests: ${{ ne(variables['processPrLabels.SKIP_UNIT_TESTS'], 'true') }}
       unitTestRunsettings: $(UNIT_TEST_RUNSETTINGS)
       unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net48'
       minimumExpectedTests: 200
-      skipNuGetCache: false
-      usePreviewBuild: true
-
-  # rebuild CoreLibrary project to get the native contract hash
-  - task: MSBuild@1
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Rebuild CoreLibrary
-    inputs:
-      solution: 'nanoFramework.CoreLibrary\CoreLibrary.csproj'
-      platform: 'AnyCPU'
-      configuration: '$(buildConfiguration)'
-      msbuildArguments: '/p:PublicRelease=true'
-      maximumCpuCount: true
-
-  - task: PowerShell@2
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Set CoreLibrary native contract hash
-    inputs:
-      targetType: 'inline'
-      script: |
-        $hash = (Get-Content 'nanoFramework.CoreLibrary\obj\$(buildConfiguration)\netnano1.0\mscorlib.nativecontracthash' -Raw -ErrorAction Stop).Trim()
-        if ($hash -notmatch '^0x[0-9a-fA-F]{8}$') {
-          throw "Invalid CoreLibrary native contract hash: $hash"
-        }
-        Write-Host "##vso[task.setvariable variable=NF_NATIVE_CONTRACT_HASH]$hash"
 
   # package steps
-  - template: azure-pipelines-templates/class-lib-package.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-package.yml@templates
     parameters:
-      nugetPackageName: 'nanoFramework.CoreLibrary'
+      project: 'nanoFramework.CoreLibrary\CoreLibrary.csproj'
+      packageId: 'nanoFramework.CoreLibrary'
 
-  # rebuild CoreLibrary.NoReflection project to get the native contract hash
-  - task: MSBuild@1
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Rebuild CoreLibrary.NoReflection
-    inputs:
-      solution: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.csproj'
-      platform: 'AnyCPU'
-      configuration: '$(buildConfiguration)'
-      msbuildArguments: '/p:PublicRelease=true'
-      maximumCpuCount: true
-
-  - task: PowerShell@2
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Set CoreLibrary.NoReflection native contract hash
-    inputs:
-      targetType: 'inline'
-      script: |
-        $hash = (Get-Content 'nanoFramework.CoreLibrary.NoReflection\obj\$(buildConfiguration)\netnano1.0\mscorlib.nativecontracthash' -Raw -ErrorAction Stop).Trim()
-        if ($hash -notmatch '^0x[0-9a-fA-F]{8}$') {
-          throw "Invalid CoreLibrary.NoReflection native contract hash: $hash"
-        }
-        Write-Host "##vso[task.setvariable variable=NF_NATIVE_CONTRACT_HASH]$hash"
-
-  - template: azure-pipelines-templates/class-lib-package.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-package.yml@templates
     parameters:
-      nugetPackageName: 'nanoFramework.CoreLibrary.NoReflection'
+      project: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.csproj'
+      packageId: 'nanoFramework.CoreLibrary.NoReflection'
       
-  - template: azure-pipelines-templates/class-lib-publish.yml@templates
+  - template: azure-pipelines-templates/v2/class-lib-publish.yml@templates
     parameters:
       baseBranchName: 'develop'
 

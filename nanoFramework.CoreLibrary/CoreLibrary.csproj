@@ -1,4 +1,4 @@
-<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.34">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <AssemblyName>mscorlib</AssemblyName>
@@ -8,6 +8,7 @@
     <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
     <DelaySign>false</DelaySign>
     <Deterministic>true</Deterministic>
+    <DebugSymbols>true</DebugSymbols>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
@@ -26,6 +27,28 @@
     <NanoGenerateStubsRootName Condition="'$(NanoGenerateStubsRootName)'==''">$(TargetName)</NanoGenerateStubsRootName>
     <NanoGenerateSkeletonFile>$(NanoGenerateStubsDirectory)\$(NanoGenerateStubsRootName)</NanoGenerateSkeletonFile>
   </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>nanoFramework.CoreLibrary</PackageId>
+    <Title>nanoFramework.CoreLibrary</Title>
+    <Authors>nanoframework</Authors>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>docs\README.md</PackageReadmeFile>
+    <PackageIcon>images\nf-logo.png</PackageIcon>
+    <PackageProjectUrl>https://nanoframework.net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nanoframework/CoreLibrary</RepositoryUrl>
+    <Copyright>Copyright (c) .NET Foundation and Contributors</Copyright>
+    <PackageTags>nanoFramework C# csharp netmf netnf nanoFramework.CoreLibrary</PackageTags>
+    <PackageDescription>This package includes the CoreLibrary assembly for .NET nanoFramework C# projects.&#xA;In case you don't need the System.Reflection API there is another NuGet package without this API.</PackageDescription>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(OutputPath)mscorlib.dll;$(OutputPath)mscorlib.xml;$(OutputPath)mscorlib.pe;$(OutputPath)mscorlib.pdbx;$(OutputPath)mscorlib.pdb" Pack="true" PackagePath="lib\netnano1.0;lib\net472" />
+    <None Include="..\assets\readme.txt" Pack="true" PackagePath="" />
+    <None Include="..\README.md" Pack="true" PackagePath="docs\" />
+    <None Include="..\assets\nf-logo.png" Pack="true" PackagePath="images\" />
+    <None Include="..\LICENSE.md" Pack="true" PackagePath="" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Remove="System\Decimal.cs" />
     <Compile Remove="System\SpanByte.cs" />

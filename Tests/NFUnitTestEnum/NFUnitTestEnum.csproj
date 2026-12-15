@@ -1,4 +1,4 @@
-﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.7">
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.34">
   <PropertyGroup>
     <AssemblyName>NFUnitTest</AssemblyName>
     <RootNamespace>NFUnitTestEnum</RootNamespace>
