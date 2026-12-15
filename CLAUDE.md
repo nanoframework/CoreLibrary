@@ -31,7 +31,7 @@ msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platf
 Tests run on the **nanoCLR Win32 emulator** via `vstest.console.exe` — `dotnet test` will not work. Run a single suite from a Developer Command Prompt:
 
 ```powershell
-vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net4.8
+vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net48
 ```
 
 Runsettings:

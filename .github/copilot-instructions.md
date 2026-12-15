@@ -83,7 +83,7 @@ Tests use the [nanoFramework.TestFramework](https://github.com/nanoframework/nan
 # From Developer Command Prompt for VS 2022:
 vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll ^
   /Settings:.\.runsettings ^
-  /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net4.8
+  /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net48
 
 # Run all tests using runsettings:
 # .runsettings   -> uses preview nanoCLR from NuGet (default)
