@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="nanoFramework.CoreLibrary/CoreLibrary.csproj">
-    <Deploy />
-  </Project>
-</Solution>
