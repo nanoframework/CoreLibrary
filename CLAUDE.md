@@ -42,6 +42,8 @@ Every test suite is its own `.csproj` under `Tests/`. Tests reference `mscorlib`
 
 New API surface requires test coverage for methods, properties, events, and thrown exceptions.
 
+**Writing tests:** SDK-style Release builds (`/debug- /optimize+`) remove operations whose result is unused, such as `bool b = x is T;` or an unused `new ReadOnlySpan<T>(...)`, so the expected exception never happens. Always use the result (pass it to an `Assert` call) and run new tests with `-c Release`. See "Release builds remove unused results" in `.github/copilot-instructions.md`.
+
 ## Repo layout landmarks
 
 - `nanoFramework.CoreLibrary/System/` — all `System.*` sources, subfoldered by sub-namespace (`Collections/`, `Diagnostics/`, `Globalization/`, `IO/`, `Reflection/`, `Runtime/`, `Threading/`, …)

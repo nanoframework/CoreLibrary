@@ -100,6 +100,26 @@ Key runsettings config:
 - **Do not** reference `mscorlib`, `nanoFramework.TestFramework`, or `nanoFramework.UnitTestLauncher` NuGet packages; use project references.
 - Every new API **must** have test coverage for all methods, properties, events, and exceptions.
 
+#### Release builds remove unused results
+SDK-style projects build Release with `/debug- /optimize+` (the former `.nfproj` projects used `/debug+ /optimize+`), so the compiler removes unused locals and, with them, operations whose result is never used. A test that expects an exception from such an operation fails with "No exception thrown" in an `Assert.ThrowsException`, or silently passes in a `try`/`catch` that only asserts inside the `catch`.
+
+Known cases are an unused `is` test (no `isinst` is emitted) and an unused `new ReadOnlySpan<T>(...)` (the constructor never runs, so its argument checks don't either).
+
+```csharp
+// Wrong: the whole body is removed in Release
+Assert.ThrowsException(typeof(NotSupportedException), () => { bool b = obj is SomeType; });
+Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(new byte[1], 1, 2); });
+
+// Right: the result is used
+Assert.ThrowsException(typeof(NotSupportedException), () => Assert.IsFalse(obj is SomeType));
+Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 1, 2).Length >= 0));
+```
+
+- Always use the result of the operation under test, for example by passing it to a call. Don't change compiler flags to keep it.
+- Run new tests with `-c Release`: Debug builds don't show the problem.
+- A test method stops at its first failed assertion, so check the other assertions in the same method for the same pattern.
+- A Release-only failure can also be a real nanoCLR bug exposed by the different IL. Check the IL before rewriting a test.
+
 ## Coding Conventions
 
 ### File Header
