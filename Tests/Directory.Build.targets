@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <NanoTestAdapterPath>$(MSBuildThisFileDirectory)..\nanoFramework.TestFramework\source\TestAdapter\bin\$(Configuration)\net10.0</NanoTestAdapterPath>
+  </PropertyGroup>
+  <Import Project="..\nanoFramework.TestFramework\source\Test.Sdk\nanoFramework.Test.Sdk.props" Condition="'$(IsTestProject)' == 'true'" />
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\nanoFramework.TestFramework\source\TestAdapter\nanoFramework.TestAdapter.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Import Project="..\nanoFramework.TestFramework\source\Test.Sdk\nanoFramework.Test.Sdk.targets" Condition="'$(IsTestProject)' == 'true'" />
+</Project>

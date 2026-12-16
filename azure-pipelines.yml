@@ -31,6 +31,7 @@ resources:
       type: github
       name: nanoframework/nf-tools
       endpoint: nanoframework
+      ref: refs/heads/main
 
 variables:
   - name: DOTNET_NOLOGO
@@ -87,58 +88,26 @@ jobs:
       NANOCLR_PATH: $(NF_MDP_NANOCLR_INSTANCE_PATH)
 
   # build steps only
-  - template: azure-pipelines-templates/class-lib-build-only.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-build-only.yml@templates
     parameters:
       sonarCloudProject: 'nanoframework_lib-CoreLibrary'
       runUnitTests: ${{ ne(variables['processPrLabels.SKIP_UNIT_TESTS'], 'true') }}
       unitTestRunsettings: $(UNIT_TEST_RUNSETTINGS)
-      unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net48'
+      unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net10.0'
       minimumExpectedTests: 200
-      skipNuGetCache: false
-      usePreviewBuild: true
-
-  # rebuild CoreLibrary project to get the native contract hash
-  - task: MSBuild@1
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Rebuild CoreLibrary
-    inputs:
-      solution: 'nanoFramework.CoreLibrary\CoreLibrary.nfproj' 
-      platform: 'AnyCPU'
-      configuration: '$(buildConfiguration)'
-      msbuildArguments: '/p:PublicRelease=true'
-      maximumCpuCount: true
 
   # package steps
-  - template: azure-pipelines-templates/class-lib-package.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-package.yml@templates
     parameters:
-      nugetPackageName: 'nanoFramework.CoreLibrary'
+      project: 'nanoFramework.CoreLibrary\CoreLibrary.csproj'
+      packageId: 'nanoFramework.CoreLibrary'
 
-  # rebuild CoreLibrary.NoReflection project to get the native contract hash
-  - task: MSBuild@1
-    condition: >-
-      and(
-        succeeded(),
-        eq(variables['StartReleaseCandidate'], false),
-        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
-      )
-    displayName: Rebuild CoreLibrary.NoReflection
-    inputs:
-      solution: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.nfproj' 
-      platform: 'AnyCPU'
-      configuration: '$(buildConfiguration)'
-      msbuildArguments: '/p:PublicRelease=true'
-      maximumCpuCount: true
-
-  - template: azure-pipelines-templates/class-lib-package.yml@templates  
+  - template: azure-pipelines-templates/v2/class-lib-package.yml@templates
     parameters:
-      nugetPackageName: 'nanoFramework.CoreLibrary.NoReflection'
+      project: 'nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.csproj'
+      packageId: 'nanoFramework.CoreLibrary.NoReflection'
       
-  - template: azure-pipelines-templates/class-lib-publish.yml@templates
+  - template: azure-pipelines-templates/v2/class-lib-publish.yml@templates
     parameters:
       baseBranchName: 'develop'
 

@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "CoreLibrary", "nanoFramework.CoreLibrary\CoreLibrary.nfproj", "{BE7B95D5-087C-45F8-8197-4B438BEDFE11}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CoreLibrary", "nanoFramework.CoreLibrary\CoreLibrary.csproj", "{BE7B95D5-087C-45F8-8197-4B438BEDFE11}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "CoreLibrary.NoReflection", "nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.nfproj", "{D1DAD305-BC77-4BDC-BCDA-ADAEF1D93455}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CoreLibrary.NoReflection", "nanoFramework.CoreLibrary.NoReflection\CoreLibrary.NoReflection.csproj", "{D1DAD305-BC77-4BDC-BCDA-ADAEF1D93455}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{05E83B20-2648-4807-8F3E-D656497E3481}"
 	ProjectSection(SolutionItems) = preProject
@@ -19,69 +19,69 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0BAE286A-5434-4F56-A9F1-41B72056170E}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestBitConverter", "Tests\NFUnitTestBitConverter\NFUnitTestBitConverter.nfproj", "{8D47514F-552C-4862-961F-0CAA315A231F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestBitConverter", "Tests\NFUnitTestBitConverter\NFUnitTestBitConverter.csproj", "{8D47514F-552C-4862-961F-0CAA315A231F}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestVariables", "Tests\NFUnitTestVariables\NFUnitTestVariables.nfproj", "{6D93536D-2CFC-4BB8-B490-080EB11D40DD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestVariables", "Tests\NFUnitTestVariables\NFUnitTestVariables.csproj", "{6D93536D-2CFC-4BB8-B490-080EB11D40DD}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestTypes", "Tests\NFUnitTestTypes\NFUnitTestTypes.nfproj", "{05B18D3A-F70D-4104-8F78-FDC577E11081}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestTypes", "Tests\NFUnitTestTypes\NFUnitTestTypes.csproj", "{05B18D3A-F70D-4104-8F78-FDC577E11081}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestThread", "Tests\NFUnitTestThread\NFUnitTestThread.nfproj", "{BDBFD5E3-46C4-4ACD-B66C-60F00618FD91}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestThread", "Tests\NFUnitTestThread\NFUnitTestThread.csproj", "{BDBFD5E3-46C4-4ACD-B66C-60F00618FD91}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLib", "Tests\NFUnitTestSystemLib\NFUnitTestSystemLib.nfproj", "{E63A23A8-5335-4976-BA47-0AC7F1AEDD32}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLib", "Tests\NFUnitTestSystemLib\NFUnitTestSystemLib.csproj", "{E63A23A8-5335-4976-BA47-0AC7F1AEDD32}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibReflection", "Tests\NFUnitTestSystemLibReflection\NFUnitTestSystemLibReflection.nfproj", "{242C0D77-7C40-4947-A412-B775D87739ED}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibReflection", "Tests\NFUnitTestSystemLibReflection\NFUnitTestSystemLibReflection.csproj", "{242C0D77-7C40-4947-A412-B775D87739ED}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibText", "Tests\NFUnitTestSystemLibText\NFUnitTestSystemLibText.nfproj", "{19CB6709-80FC-4CED-86C6-D31C5085959B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibText", "Tests\NFUnitTestSystemLibText\NFUnitTestSystemLibText.csproj", "{19CB6709-80FC-4CED-86C6-D31C5085959B}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibRuntime", "Tests\NFUnitTestSystemLibRuntime\NFUnitTestSystemLibRuntime.nfproj", "{AD56F169-94CA-4506-9364-37BC2AC28A91}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibRuntime", "Tests\NFUnitTestSystemLibRuntime\NFUnitTestSystemLibRuntime.csproj", "{AD56F169-94CA-4506-9364-37BC2AC28A91}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibDateTime", "Tests\NFUnitTestSystemLibDateTime\NFUnitTestSystemLibDateTime.nfproj", "{BB7EA598-AE47-4DE9-B051-82039A9ECC4B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibDateTime", "Tests\NFUnitTestSystemLibDateTime\NFUnitTestSystemLibDateTime.csproj", "{BB7EA598-AE47-4DE9-B051-82039A9ECC4B}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestStruct", "Tests\NFUnitTestStruct\NFUnitTestStruct.nfproj", "{77D55D0B-A50F-4CAF-8CC5-F15063D9A41E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestStruct", "Tests\NFUnitTestStruct\NFUnitTestStruct.csproj", "{77D55D0B-A50F-4CAF-8CC5-F15063D9A41E}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestStatements", "Tests\NFUnitTestStatementsTests\NFUnitTestStatements.nfproj", "{222D8571-6646-47E4-95A5-8AED732DCB70}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestStatements", "Tests\NFUnitTestStatementsTests\NFUnitTestStatements.csproj", "{222D8571-6646-47E4-95A5-8AED732DCB70}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestNamespace", "Tests\NFUnitTestNamespace\NFUnitTestNamespace.nfproj", "{9B5EFD66-CCDC-4D00-960C-993296C56F3B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestNamespace", "Tests\NFUnitTestNamespace\NFUnitTestNamespace.csproj", "{9B5EFD66-CCDC-4D00-960C-993296C56F3B}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestLexical", "Tests\NFUnitTestLexical\NFUnitTestLexical.nfproj", "{E0538338-9941-410C-B8C8-0C928F26F8A7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestLexical", "Tests\NFUnitTestLexical\NFUnitTestLexical.csproj", "{E0538338-9941-410C-B8C8-0C928F26F8A7}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestInterface", "Tests\NFUnitTestInterface\NFUnitTestInterface.nfproj", "{89C61C69-A9F3-43BF-B501-5913BE8FE829}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestInterface", "Tests\NFUnitTestInterface\NFUnitTestInterface.csproj", "{89C61C69-A9F3-43BF-B501-5913BE8FE829}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestArithmetic", "Tests\NFUnitTestArithmetic\NFUnitTestArithmetic.nfproj", "{6B598666-54C8-4705-A7FB-B2BC75CA00BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestArithmetic", "Tests\NFUnitTestArithmetic\NFUnitTestArithmetic.csproj", "{6B598666-54C8-4705-A7FB-B2BC75CA00BC}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestException", "Tests\NFUnitTestException\NFUnitTestException.nfproj", "{BDB01244-6EAD-476E-9084-27D0D249E9A6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestException", "Tests\NFUnitTestException\NFUnitTestException.csproj", "{BDB01244-6EAD-476E-9084-27D0D249E9A6}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestEnum", "Tests\NFUnitTestEnum\NFUnitTestEnum.nfproj", "{75F5ABAE-8DEE-4F8B-8941-D8E0DFCB1B2E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestEnum", "Tests\NFUnitTestEnum\NFUnitTestEnum.csproj", "{75F5ABAE-8DEE-4F8B-8941-D8E0DFCB1B2E}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestDelegates", "Tests\NFUnitTestDelegates\NFUnitTestDelegates.nfproj", "{A8D00E31-5905-4DB4-A7F2-F0C00E3560DD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestDelegates", "Tests\NFUnitTestDelegates\NFUnitTestDelegates.csproj", "{A8D00E31-5905-4DB4-A7F2-F0C00E3560DD}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestConversions", "Tests\NFUnitTestConversions\NFUnitTestConversions.nfproj", "{4EF6D81D-0DBB-41BB-B55B-A37B0B630ADB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestConversions", "Tests\NFUnitTestConversions\NFUnitTestConversions.csproj", "{4EF6D81D-0DBB-41BB-B55B-A37B0B630ADB}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestClasses", "Tests\NFUnitTestClasses\NFUnitTestClasses.nfproj", "{A4BAF1FB-27EB-4D4F-9780-1E399FB7C6EB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestClasses", "Tests\NFUnitTestClasses\NFUnitTestClasses.csproj", "{A4BAF1FB-27EB-4D4F-9780-1E399FB7C6EB}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestBasicConcepts", "Tests\NFUnitTestBasicConcepts\NFUnitTestBasicConcepts.nfproj", "{8FDD0B3F-8A8B-4C98-95EE-FCF0B6982E15}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestBasicConcepts", "Tests\NFUnitTestBasicConcepts\NFUnitTestBasicConcepts.csproj", "{8FDD0B3F-8A8B-4C98-95EE-FCF0B6982E15}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestAttributes", "Tests\NFUnitTestAttributes\NFUnitTestAttributes.nfproj", "{0D4EF4F8-F616-4DF6-83E3-AB7E4F0EEE4B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestAttributes", "Tests\NFUnitTestAttributes\NFUnitTestAttributes.csproj", "{0D4EF4F8-F616-4DF6-83E3-AB7E4F0EEE4B}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestArray", "Tests\NFUnitTestArray\NFUnitTestArray.nfproj", "{F388C3CC-8875-4FA0-B6C7-C5C8D8B92437}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestArray", "Tests\NFUnitTestArray\NFUnitTestArray.csproj", "{F388C3CC-8875-4FA0-B6C7-C5C8D8B92437}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "UnitTestLauncher", "Tests\UnitTestLauncher\UnitTestLauncher.nfproj", "{48C77E72-02D2-4D6F-B68B-B0972388781F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTestLauncher", "Tests\UnitTestLauncher\UnitTestLauncher.csproj", "{48C77E72-02D2-4D6F-B68B-B0972388781F}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "TestFramework", "Tests\TestFramework\TestFramework.nfproj", "{44A0C6A8-4F31-405B-95CA-6F0D65BC11B8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestFramework", "Tests\TestFramework\TestFramework.csproj", "{44A0C6A8-4F31-405B-95CA-6F0D65BC11B8}"
 EndProject
 Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "TestFrameworkShared", "nanoFramework.TestFramework\source\TestFrameworkShared\TestFrameworkShared.shproj", "{55F048B5-6739-43C5-A93D-DB61DB8E912F}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestRecords", "Tests\NFUnitTestRecords\NFUnitTestRecords.nfproj", "{0BE498D1-CB3E-4D1E-BA4C-2C49AE30432D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestRecords", "Tests\NFUnitTestRecords\NFUnitTestRecords.csproj", "{0BE498D1-CB3E-4D1E-BA4C-2C49AE30432D}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "nanoFramework.TestAdapter", "nanoFramework.TestFramework\source\TestAdapter\nanoFramework.TestAdapter.csproj", "{6D740F0A-D435-4ACF-AD27-D702A599F229}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestGC", "Tests\NFUnitTestGC\NFUnitTestGC.nfproj", "{768BE3B6-41C6-4DFB-8A2D-443B2113F5AD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestGC", "Tests\NFUnitTestGC\NFUnitTestGC.csproj", "{768BE3B6-41C6-4DFB-8A2D-443B2113F5AD}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibReflection2", "Tests\NFUnitTestSystemLibReflection2\NFUnitTestSystemLibReflection2.nfproj", "{0E2EA76C-8618-45F6-AEB2-A8C2E703E9E9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibReflection2", "Tests\NFUnitTestSystemLibReflection2\NFUnitTestSystemLibReflection2.csproj", "{0E2EA76C-8618-45F6-AEB2-A8C2E703E9E9}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibReflection2Helper", "Tests\NFUnitTestSystemLibReflection2Helper\NFUnitTestSystemLibReflection2Helper.nfproj", "{7D3B1C52-4F0E-4A63-9A47-3B8C5D9E2A10}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibReflection2Helper", "Tests\NFUnitTestSystemLibReflection2Helper\NFUnitTestSystemLibReflection2Helper.csproj", "{7D3B1C52-4F0E-4A63-9A47-3B8C5D9E2A10}"
 EndProject
-Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTestSystemLibReflection3", "Tests\NFUnitTestSystemLibReflection3\NFUnitTestSystemLibReflection3.nfproj", "{6B9B7647-8428-4B4E-BE57-2D5392390A7C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NFUnitTestSystemLibReflection3", "Tests\NFUnitTestSystemLibReflection3\NFUnitTestSystemLibReflection3.csproj", "{6B9B7647-8428-4B4E-BE57-2D5392390A7C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

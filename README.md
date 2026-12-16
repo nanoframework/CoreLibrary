@@ -22,6 +22,23 @@ Both packages produce an assembly named `mscorlib`. NoReflection omits the refle
 [//]: # (BEGIN nf-footer: managed centrally, do not edit in this repo)
 ---
 
+## Test structure and project reference
+
+All the projects are referenced based and to be able to run the tests in the pipeline, in command line and in Visual Studio, it does require a specific structure:
+
+- The `nanoFramework.TestAdapter` project must be present and untouched. It does contains the core elements needed to have the nanoCLR Win32 application present.
+- You need to have a `nano.runsettings` file in each sub directory you want to run the tests on from Visual Studio
+- If you want to run the tests in command line you have to use the `Developer Command Prompt for VS 2019` then you can use from the home cloned lib-CoreLibrary directory a command line like this one:
+
+```cmd
+vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll  /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net48 /Diag:.\log.txt /Logger:trx
+```
+
+*Notes*:
+
+- You have to build the TestAdapter from the source in this case. You can use the path to the NuGet as well, this will have the same effect.
+- you have full diagnostic enabled in this case.
+
 ## Feedback and support
 
 Ask questions and share what you're building on [Discord](https://discord.gg/gCyBu8T). Report bugs and request features in the [issue tracker](https://github.com/nanoframework/Home/issues/new/choose). For commercial support, talk to one of our [engineering partners](https://nanoframework.net/partner-program/?ref=readme).
