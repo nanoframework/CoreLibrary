@@ -113,6 +113,10 @@ stages:
         $suffix = if ([int]$env:SYSTEM_JOBATTEMPT -gt 1) { "-$env:SYSTEM_JOBATTEMPT" } else { "" }
         Write-Host "##vso[task.setvariable variable=DEPLOYABLES_ARTIFACT_NAME;isOutput=true]deployables$suffix"
         Write-Host "##vso[task.setvariable variable=NUGET_VERSION;isOutput=true]$env:MY_NUGET_VERSION"
+        # read here because the commit details template returns early for unit test only changes
+        $message = git log -1 --format=%B | Out-String
+        $flagged = $message.IndexOf('***UPDATE_DEPENDENTS***', [StringComparison]::OrdinalIgnoreCase) -ge 0
+        Write-Host "##vso[task.setvariable variable=UPDATE_DEPENDENTS_FLAGGED;isOutput=true]$($flagged.ToString().ToLowerInvariant())"
       name: BuildOutputs
       displayName: Set stage outputs
       condition: >-
@@ -145,19 +149,16 @@ stages:
       in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/main')
     )
 
+  # separate jobs so a failed one can be re-run without repeating the ones that succeeded
   jobs:
-  - job: Release_Publish
+  - job: Sign_Packages
     pool:
       vmImage: 'windows-latest'
 
     variables:
       - group: sign-client-credentials
-      - name: MY_NUGET_VERSION
-        value: $[ stageDependencies.Build.Build_mscorlib.outputs['BuildOutputs.NUGET_VERSION'] ]
       - name: DEPLOYABLES_ARTIFACT_NAME
         value: $[ stageDependencies.Build.Build_mscorlib.outputs['BuildOutputs.DEPLOYABLES_ARTIFACT_NAME'] ]
-      - name: IS_PRERELEASE
-        value: $[ eq(variables['Build.SourceBranch'], 'refs/heads/develop') ]
 
     steps:
     - checkout: none
@@ -195,33 +196,104 @@ stages:
         }
       displayName: Sign and verify packages
 
+    - pwsh: Write-Host "##vso[task.setvariable variable=NAME;isOutput=true]deployables-signed-$env:SYSTEM_JOBATTEMPT"
+      name: SignedArtifact
+      displayName: Set signed artifact name
+
     - task: PublishPipelineArtifact@1
       displayName: Publish signed packages artifact
       inputs:
         targetPath: '$(Build.ArtifactStagingDirectory)'
-        artifactName: 'deployables-signed-$(System.JobAttempt)'
+        artifactName: '$(SignedArtifact.NAME)'
         artifactType: pipeline
 
-    # NuGet packages are only pushed from the develop branch
+  # one job per package: nuget.org rejects duplicates, so a re-run must only push what failed
+  - job: Push_NuGet
+    dependsOn: Sign_Packages
+    pool:
+      vmImage: 'windows-latest'
+
+    strategy:
+      matrix:
+        CoreLibrary:
+          packageId: 'nanoFramework.CoreLibrary'
+        NoReflection:
+          packageId: 'nanoFramework.CoreLibrary.NoReflection'
+
+    variables:
+      - name: MY_NUGET_VERSION
+        value: $[ stageDependencies.Build.Build_mscorlib.outputs['BuildOutputs.NUGET_VERSION'] ]
+      - name: SIGNED_ARTIFACT_NAME
+        value: $[ dependencies.Sign_Packages.outputs['SignedArtifact.NAME'] ]
+
+    steps:
+    - checkout: none
+
+    - task: DownloadPipelineArtifact@2
+      displayName: Download signed packages
+      inputs:
+        artifact: '$(SIGNED_ARTIFACT_NAME)'
+        path: '$(Build.ArtifactStagingDirectory)'
+
     - task: NuGetCommand@2
-      displayName: Push NuGet packages to NuGet
-      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+      displayName: Push NuGet package to NuGet
       inputs:
         command: push
         nuGetFeedType: external
-        allowPackageConflicts: true
-        packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
+        packagesToPush: '$(Build.ArtifactStagingDirectory)/$(packageId).$(MY_NUGET_VERSION).nupkg'
         publishFeedCredentials: 'NuGet-$(System.TeamProject)'
+
+  - job: Push_AzureArtifacts
+    dependsOn: Sign_Packages
+    pool:
+      vmImage: 'windows-latest'
+
+    variables:
+      - name: SIGNED_ARTIFACT_NAME
+        value: $[ dependencies.Sign_Packages.outputs['SignedArtifact.NAME'] ]
+
+    steps:
+    - checkout: none
+
+    - task: DownloadPipelineArtifact@2
+      displayName: Download signed packages
+      inputs:
+        artifact: '$(SIGNED_ARTIFACT_NAME)'
+        path: '$(Build.ArtifactStagingDirectory)'
 
     - task: NuGetCommand@2
       displayName: Push NuGet packages to Azure Artifacts
-      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
       inputs:
         command: push
         nuGetFeedType: external
         allowPackageConflicts: true
         packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
         publishFeedCredentials: 'AzureArtifacts-$(System.TeamProject)'
+
+  - job: GitHub_Release
+    dependsOn:
+      - Sign_Packages
+      - Push_NuGet
+      - Push_AzureArtifacts
+    pool:
+      vmImage: 'windows-latest'
+
+    variables:
+      - name: MY_NUGET_VERSION
+        value: $[ stageDependencies.Build.Build_mscorlib.outputs['BuildOutputs.NUGET_VERSION'] ]
+      - name: SIGNED_ARTIFACT_NAME
+        value: $[ dependencies.Sign_Packages.outputs['SignedArtifact.NAME'] ]
+      - name: IS_PRERELEASE
+        value: $[ eq(variables['Build.SourceBranch'], 'refs/heads/develop') ]
+
+    steps:
+    - checkout: none
+
+    - task: DownloadPipelineArtifact@2
+      displayName: Download signed packages
+      inputs:
+        artifact: '$(SIGNED_ARTIFACT_NAME)'
+        path: '$(Build.ArtifactStagingDirectory)'
 
     - task: GitHubRelease@1
       displayName: Create/Update GitHub release
@@ -244,7 +316,7 @@ stages:
   dependsOn:
     - Build
     - Release_Publish
-  # runs on a version tag, on request (UPDATE_DEPENDENTS), or for a develop commit flagged with ***UPDATE_DEPENDENTS***
+  # runs on a version tag, on request (UPDATE_DEPENDENTS), or for a main or develop commit flagged with ***UPDATE_DEPENDENTS***
   condition: >-
     and(
       not(canceled()),
@@ -256,8 +328,8 @@ stages:
         eq(variables['UPDATE_DEPENDENTS'], 'true'),
         and(
           ne(variables['Build.Reason'], 'PullRequest'),
-          eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
-          contains(dependencies.Build.outputs['Build_mscorlib.GetCommitDetails.COMMIT_MESSAGE'], '***UPDATE_DEPENDENTS***')
+          in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/main'),
+          eq(dependencies.Build.outputs['Build_mscorlib.BuildOutputs.UPDATE_DEPENDENTS_FLAGGED'], 'true')
         )
       )
     )
@@ -278,6 +350,30 @@ stages:
     steps:
     - checkout: self
       fetchDepth: 1
+
+    # a manual run on a branch (UPDATE_DEPENDENTS) has no version
+    # use the latest one published: stable on main, preview on develop
+    - pwsh: |
+        $version = $env:NUGET_VERSION
+        if ($env:BUILD_SOURCEBRANCH -notlike 'refs/tags/*' -and $version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+          $packageId = '$(nugetPackageName)'.ToLowerInvariant()
+          $versions = @((Invoke-RestMethod "https://api.nuget.org/v3-flatcontainer/$packageId/index.json").versions)
+
+          switch ($env:BUILD_SOURCEBRANCH) {
+            'refs/heads/main' { $versions = @($versions | Where-Object { $_ -notmatch '-' }) }
+            'refs/heads/develop' { $versions = @($versions | Where-Object { $_ -match '-preview' }) }
+            default { throw "UPDATE_DEPENDENTS is only supported on main, develop or a version tag, not on '$_'." }
+          }
+
+          if ($versions.Count -eq 0) {
+            throw "No published version of $packageId found for '$env:BUILD_SOURCEBRANCH'."
+          }
+
+          $version = $versions[-1]
+          Write-Host "##vso[task.setvariable variable=NUGET_VERSION]$version"
+        }
+        Write-Host "Updating dependents to version: $version"
+      displayName: Resolve package version
 
     # update dependents
     ##########################################################################################################

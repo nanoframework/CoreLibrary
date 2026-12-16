@@ -144,7 +144,12 @@ foreach ($vs in $vsVersions) {
 }
 
 # check if anything was changed
-if ("$(git status --short --porcelain)" -eq "") {
+$repoStatus = "$(git status --short --porcelain)"
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to get the status of the repository."
+}
+
+if ($repoStatus -eq "") {
     Write-Host "Nothing to update in Visual-Studio-extension"
     exit 0
 }

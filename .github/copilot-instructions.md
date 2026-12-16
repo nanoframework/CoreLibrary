@@ -160,8 +160,8 @@ Every `.cs` file must begin with:
 
 CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. There is no GitHub Actions CI workflow for the main build. The pipeline stages:
 1. `Build`: builds `nanoFramework.CoreLibrary.sln` on Windows, runs all unit tests with the nanoCLR emulator and packs two NuGet packages
-2. `Release_Publish` (`develop` and `main`, not on PRs): signs the packages, pushes them (`develop` only) and creates the GitHub release
-3. `Update_Dependents`: updates dependent repositories and the VS extension, on a version tag, with the `UPDATE_DEPENDENTS` variable or a `develop` commit flagged with `***UPDATE_DEPENDENTS***`
+2. `Release_Publish` (`develop` and `main`, not on PRs): signs the packages, pushes them to NuGet and Azure Artifacts and creates the GitHub release
+3. `Update_Dependents`: updates dependent repositories and the VS extension, on a version tag, with the `UPDATE_DEPENDENTS` variable or a `main` or `develop` commit flagged with `***UPDATE_DEPENDENTS***`
 4. `Report_Build_Failure`: notifies Discord when a stage fails
 
 ## Important Notes for Contributions
