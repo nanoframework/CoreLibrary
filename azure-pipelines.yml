@@ -93,7 +93,7 @@ jobs:
       sonarCloudProject: 'nanoframework_lib-CoreLibrary'
       runUnitTests: ${{ ne(variables['processPrLabels.SKIP_UNIT_TESTS'], 'true') }}
       unitTestRunsettings: $(UNIT_TEST_RUNSETTINGS)
-      unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net48'
+      unitTestAdaptersPath: '$(System.DefaultWorkingDirectory)\nanoFramework.TestFramework\source\TestAdapter\bin\$(buildConfiguration)\net10.0'
       minimumExpectedTests: 200
 
   # package steps

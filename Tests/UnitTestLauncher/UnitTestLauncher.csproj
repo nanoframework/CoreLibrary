@@ -7,7 +7,7 @@
     <AssemblyOriginatorKeyFile>..\..\nanoFramework.CoreLibrary\key.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\..\nanoFramework.TestFramework\source\UnitTestLauncher\Program.cs" Link="Program.cs" />
+    <Compile Include="..\..\nanoFramework.TestFramework\source\Test.Launcher\Program.cs" Link="Program.cs" />
     <ProjectReference Include="..\..\nanoFramework.CoreLibrary\CoreLibrary.csproj" />
     <ProjectReference Include="..\TestFramework\TestFramework.csproj" />
   </ItemGroup>

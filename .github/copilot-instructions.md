@@ -77,13 +77,10 @@ msbuild nanoFramework.CoreLibrary\CoreLibrary.csproj /restore /p:Configuration=D
 ```
 
 ### Running Tests
-Tests use the [nanoFramework.TestFramework](https://github.com/nanoframework/nanoFramework.TestFramework) with the **nanoCLR Win32 emulator** (no real hardware needed by default).
+Tests use the [nanoFramework.TestFramework](https://github.com/nanoframework/nanoFramework.TestFramework) with the **nanoCLR Win32 emulator** and the .NET 10 SDK (no real hardware needed by default).
 
 ```powershell
-# From Developer Command Prompt for VS 2022:
-vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll ^
-  /Settings:.\.runsettings ^
-  /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net48
+dotnet test .\Tests\NFUnitTestBitConverter\NFUnitTestBitConverter.csproj -c Release
 
 # Run all tests using runsettings:
 # .runsettings   -> uses preview nanoCLR from NuGet (default)
@@ -93,7 +90,7 @@ vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitT
 Key runsettings config:
 - `IsRealHardware=False` — runs on emulator
 - `UsePreviewClr=True` — downloads latest preview nanoCLR
-- `MaxCpuCount=1` — tests run sequentially
+- `MaxCpuCount=10` — up to ten test processes
 - `TestSessionTimeout=1200000` (20 min)
 
 ### Adding Tests
@@ -158,7 +155,6 @@ CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. Ther
 ## Known Constraints & Workarounds
 
 - The build and emulator-based test workflow is supported on Windows; the pinned nanoFramework SDK and its dependencies must be available to NuGet restore.
-- Tests must be run via `vstest.console.exe` with the nanoFramework test adapter; standard `dotnet test` does not work.
 - Some APIs intentionally throw `NotSupportedException` or return stub values — this is by design for embedded constraints, not a bug.
 
 - @azure Rule - Use Azure Tools - When handling requests related to Azure, always use your tools.

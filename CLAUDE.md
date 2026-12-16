@@ -28,10 +28,10 @@ The build and emulator-based test workflow is supported on Windows. Restore requ
 msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
 ```
 
-Tests run on the **nanoCLR Win32 emulator** via `vstest.console.exe` — `dotnet test` will not work. Run a single suite from a Developer Command Prompt:
+Tests run on the **nanoCLR Win32 emulator** with the .NET 10 SDK. Run a single suite:
 
 ```powershell
-vstest.console.exe .\Tests\NFUnitTestBitConverter\bin\Release\netnano1.0\NFUnitTest.dll /Settings:.\.runsettings /TestAdapterPath:.\nanoFramework.TestFramework\source\TestAdapter\bin\Debug\net48
+dotnet test .\Tests\NFUnitTestBitConverter\NFUnitTestBitConverter.csproj -c Release
 ```
 
 Runsettings:
@@ -49,7 +49,7 @@ New API surface requires test coverage for methods, properties, events, and thro
 - `nanoFramework.CoreLibrary/key.snk` — strong-name key; do not replace or remove
 - `nanoFramework.TestFramework/` — git submodule; test framework sources referenced by every test project
 - `version.json` — Nerdbank.GitVersioning; do not hand-edit version numbers
-- `.runsettings`, `local_clr.runsettings` — test runner configs (emulator, sequential execution, 20 min timeout)
+- `.runsettings`, `local_clr.runsettings` — test runner configs (emulator, 20 min timeout)
 
 ## Coding conventions (highlights)
 
