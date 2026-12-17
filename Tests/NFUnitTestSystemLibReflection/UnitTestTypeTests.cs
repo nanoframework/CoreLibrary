@@ -425,7 +425,8 @@ namespace NFUnitTestSystemLib
 
             Type myType1 = Type.GetType("System.Int32");
             OutputHelper.WriteLine("The full name is " + myType1.FullName);
-            Assert.AreEqual(myType1.GetInterfaces().Length, 0);
+            Assert.AreEqual(1, myType1.GetInterfaces().Length);
+            Assert.AreEqual("System.IFormattable", myType1.GetInterfaces()[0].FullName);
             TestObject2 testTestObject2 = new TestObject2(5);
             Type myType2 = testTestObject2.GetType();
             OutputHelper.WriteLine("The full name is " + myType2.FullName);

@@ -361,6 +361,123 @@ namespace NFUnitTestSystemLib
         }
 
         [TestMethod]
+        public void Format_DateTimeAndTimeSpan()
+        {
+            DateTime dateTime = new DateTime(2025, 1, 1, 0, 11, 16);
+            TimeSpan timeSpan = new TimeSpan(1, 2, 3);
+
+            Assert.AreEqual("01/01/2025 00:11:16 01:02:03", $"{dateTime} {timeSpan}");
+            Assert.AreEqual("2025-01-01 00.11.16", $"{dateTime:yyyy-MM-dd HH.mm.ss}");
+            Assert.AreEqual("[      2025] [01:02:03  ]", $"[{dateTime,10:yyyy}] [{timeSpan,-10}]");
+            Assert.AreEqual("01:02:03 01/01/2025 00:11:16 01:02:03", string.Format("{1} {0} {1}", dateTime, timeSpan));
+        }
+
+        [TestMethod]
+        public void Format_CallsToStringOverride()
+        {
+            Guid guid = new Guid("7c9e6679-7425-40de-944b-e07fc1f90ae7");
+
+            Assert.AreEqual("7c9e6679-7425-40de-944b-e07fc1f90ae7", $"{guid}");
+            Assert.AreEqual("class:1 [  class:2]", $"{new FormatClass { Value = 1 }} [{new FormatClass { Value = 2 },9}]");
+            Assert.AreEqual("struct:class:3", $"{new FormatStruct { Value = new FormatClass { Value = 3 } }}");
+            Assert.AreEqual("Int32=4 Int32=5", $"{new FormatGeneric<int> { Value = 4 }} {new FormatGenericChild { Value = 5 }}");
+            Assert.AreEqual("[]", $"[{new ToStringReturnsNull()}]");
+        }
+
+        [TestMethod]
+        public void Format_IFormattable()
+        {
+            Assert.AreEqual("null abc", $"{new FormatFormattable()} {new FormatFormattable():abc}");
+        }
+
+        [TestMethod]
+        public void Format_ToStringThrows()
+        {
+            Assert.ThrowsException(typeof(InvalidOperationException), () => { string.Format("{0} {1}", DateTime.UtcNow, new FormatThrows()); });
+        }
+
+        [TestMethod]
+        public void Format_NonFiniteNumbers()
+        {
+            Assert.AreEqual("NaN Infinity -Infinity", $"{double.NaN} {double.PositiveInfinity} {float.NegativeInfinity}");
+        }
+
+        [TestMethod]
+        public void Format_DateTimeCustomAndStandardSpecifiers()
+        {
+            // {dt:fff} and {dt:o} used to throw
+            DateTime dateTime = new DateTime(638448087090070089L);
+            TimeSpan timeSpan = new TimeSpan(0, 5, 0);
+
+            Assert.AreEqual("007 2024-02-29T13:05:09.0070089Z", $"{dateTime:fff} {dateTime:o}");
+            Assert.AreEqual("[      02/29/2024 13:05:09][00:05:00    ]", string.Format("[{0,25}][{1,-12}]", dateTime, timeSpan));
+            Assert.AreEqual("[  2024-02-29][00:05:00  ][2024-02-29T13:05:09.0070089Z][007]", string.Format("[{0,12:yyyy-MM-dd}][{1,-10:c}][{2:o}][{3:fff}]", dateTime, timeSpan, dateTime, dateTime));
+        }
+
+        [TestMethod]
+        public void Format_DateTimeAndTimeSpanInvalidSpecifierThrows()
+        {
+            DateTime dateTime = new DateTime(638448087090070089L);
+            TimeSpan timeSpan = new TimeSpan(0, 5, 0);
+
+            Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(string.Format("{0:K}", dateTime)));
+            Assert.ThrowsException(typeof(NotSupportedException), () => OutputHelper.WriteLine(string.Format("{0:g}", timeSpan)));
+        }
+
+        [TestMethod]
+        public void Format_NumbersImplementIFormattable()
+        {
+            object[] values = { (byte)7, (sbyte)-7, (short)-7, (ushort)7, -7, (uint)7, -7L, (ulong)7 };
+            string[] expected = { "007", "-007", "-007", "007", "-007", "007", "-007", "007" };
+
+            for (int i = 0; i < values.Length; i++)
+            {
+                Assert.IsTrue(values[i] is IFormattable, $"value {i}");
+                Assert.AreEqual(expected[i], ((IFormattable)values[i]).ToString("D3", null), $"value {i}");
+            }
+
+            object single = 1.5f;
+            object dbl = -2.25;
+
+            Assert.IsTrue(single is IFormattable);
+            Assert.IsTrue(dbl is IFormattable);
+            Assert.AreEqual("1.50", ((IFormattable)single).ToString("F2", null));
+            Assert.AreEqual("-2.25", ((IFormattable)dbl).ToString("F2", null));
+        }
+
+        private class FormatClass
+        {
+            public int Value;
+            public override string ToString() => $"class:{Value}";
+        }
+
+        private struct FormatStruct
+        {
+            public FormatClass Value;
+            public override string ToString() => $"struct:{Value}";
+        }
+
+        private class FormatGeneric<T>
+        {
+            public T Value;
+            public override string ToString() => $"{typeof(T).Name}={Value}";
+        }
+
+        private class FormatGenericChild : FormatGeneric<int>
+        {
+        }
+
+        private class FormatFormattable : IFormattable
+        {
+            public string ToString(string format, IFormatProvider formatProvider) => format ?? "null";
+        }
+
+        private class FormatThrows
+        {
+            public override string ToString() => throw new InvalidOperationException();
+        }
+
+        [TestMethod]
         public void Contains_String()
         {
             // Test of Contains

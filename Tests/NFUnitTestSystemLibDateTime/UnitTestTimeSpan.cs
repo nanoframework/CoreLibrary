@@ -1203,6 +1203,296 @@ namespace NFUnitTestSystemLib
             }
         }
 
+        // Expected values were printed by .NET 10 with the invariant culture.
+
+        [TestMethod]
+        public void ToString_MatchesDotNet()
+        {
+            long[] ticks =
+            {
+                0L,
+                1L,
+                -1L,
+                864000000000L,
+                -864000000000L,
+                863999999999L,
+                937840050000L,
+                -937840050000L,
+                3000000000L,
+                long.MinValue,
+                9223372036854775807L,
+            };
+
+            string[] expected =
+            {
+                "00:00:00",
+                "00:00:00.0000001",
+                "-00:00:00.0000001",
+                "1.00:00:00",
+                "-1.00:00:00",
+                "23:59:59.9999999",
+                "1.02:03:04.0050000",
+                "-1.02:03:04.0050000",
+                "00:05:00",
+                "-10675199.02:48:05.4775808",
+                "10675199.02:48:05.4775807",
+            };
+
+            string[] formats = { null, "", "c", "t", "T" };
+
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                TimeSpan value = new TimeSpan(ticks[i]);
+
+                Assert.AreEqual(expected[i], value.ToString(), $"ticks {ticks[i]}");
+
+                foreach (string format in formats)
+                {
+                    Assert.AreEqual(expected[i], value.ToString(format), $"ticks {ticks[i]}, format '{format}'");
+                }
+
+                // ToString() always parses back
+                Assert.AreEqual(ticks[i], TimeSpan.Parse(value.ToString()).Ticks, $"round trip {ticks[i]}");
+            }
+        }
+
+        [TestMethod]
+        public void ToString_UnsupportedFormatThrowsNotSupportedException()
+        {
+            string[] formats = { "g", "G", "C", "x", "hh", "%h", "hh\\:mm" };
+            TimeSpan value = new TimeSpan(1, 2, 3);
+
+            foreach (string format in formats)
+            {
+                Assert.ThrowsException(typeof(NotSupportedException), () => OutputHelper.WriteLine(value.ToString(format)), $"format '{format}'");
+            }
+        }
+
+        [TestMethod]
+        public void IFormattable_IsImplemented()
+        {
+            object boxed = new TimeSpan(1, 2, 3);
+
+            Assert.IsTrue(boxed is IFormattable);
+            Assert.AreEqual("01:02:03", ((IFormattable)boxed).ToString("c", null));
+            Assert.AreEqual("01:02:03", ((IFormattable)boxed).ToString(null, null));
+            Assert.AreEqual("01:02:03", new TimeSpan(1, 2, 3).ToString("c", null));
+        }
+
+        [TestMethod]
+        public void Parse_MatchesDotNet()
+        {
+            string[] inputs =
+            {
+                "00:05:00",
+                "-00:05:00",
+                "00:05",
+                "-00:05",
+                "1:2:3",
+                "0:0",
+                "1.02:03",
+                "1.02:03:04",
+                "1.02:03:04.0050000",
+                "-1.02:03:04.0050000",
+                "00:00:00.1",
+                "00:00:00.12",
+                "00:00:00.123",
+                "00:00:00.1234",
+                "00:00:00.12345",
+                "00:00:00.123456",
+                "00:00:00.1234567",
+                "00:00:00.0000001",
+                "0",
+                "5",
+                "-5",
+                "000005",
+                " 00:05:00 ",
+                "\t5\r\n",
+                "23:59:59.9999999",
+                "000:05:00",
+                "00:005:00",
+                "10675199.02:48:05.4775807",
+                "-10675199.02:48:05.4775808",
+                "10675199",
+                "-10675199",
+            };
+
+            long[] expected =
+            {
+                3000000000L,
+                -3000000000L,
+                3000000000L,
+                -3000000000L,
+                37230000000L,
+                0L,
+                937800000000L,
+                937840000000L,
+                937840050000L,
+                -937840050000L,
+                1000000L,
+                1200000L,
+                1230000L,
+                1234000L,
+                1234500L,
+                1234560L,
+                1234567L,
+                1L,
+                0L,
+                4320000000000L,
+                -4320000000000L,
+                4320000000000L,
+                3000000000L,
+                4320000000000L,
+                863999999999L,
+                3000000000L,
+                3000000000L,
+                9223372036854775807L,
+                long.MinValue,
+                9223371936000000000L,
+                -9223371936000000000L,
+            };
+
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                Assert.AreEqual(expected[i], TimeSpan.Parse(inputs[i]).Ticks, $"Parse '{inputs[i]}'");
+                Assert.IsTrue(TimeSpan.TryParse(inputs[i], out TimeSpan result), $"TryParse '{inputs[i]}'");
+                Assert.AreEqual(expected[i], result.Ticks, $"TryParse '{inputs[i]}'");
+            }
+        }
+
+        [TestMethod]
+        public void Parse_InvalidInputThrowsFormatException()
+        {
+            // includes the d:hh:mm:ss forms that .NET reads as days and that aren't supported here
+            string[] inputs =
+            {
+                "00:05.5",
+                "00:00:00.",
+                "24:00:00",
+                "1:02:03:04",
+                "1:02:03:04.5",
+                "+00:05:00",
+                "+5",
+                "- 5",
+                "-",
+                "1.5",
+                "1.",
+                ".5",
+                "00:",
+                ":05",
+                "00:05:",
+                "00::05",
+                "1.00",
+                "00:05:00x",
+                "x",
+                "",
+                "   ",
+                "00 :05",
+                "1 .00:05",
+                "24:00x",
+                "24:aa",
+            };
+
+            foreach (string input in inputs)
+            {
+                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.IsFalse(TimeSpan.TryParse(input, out TimeSpan result), $"TryParse '{input}'");
+                Assert.AreEqual(0L, result.Ticks, $"TryParse result '{input}'");
+            }
+        }
+
+        [TestMethod]
+        public void Parse_OutOfRangeThrowsOverflowException()
+        {
+            string[] inputs =
+            {
+                "00:00:00.00000001",
+                "00:00:00.12345678",
+                "00:00:00.000000001",
+                "24:00",
+                "23:60",
+                "00:00:60",
+                "1.24:00:00",
+                "100:00",
+                "10675199.02:48:05.4775808",
+                "-10675199.02:48:05.4775809",
+                "10675200",
+                "-10675200",
+                "99999999999",
+                "99999999999.00:00:00",
+            };
+
+            foreach (string input in inputs)
+            {
+                Assert.ThrowsException(typeof(OverflowException), () => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.IsFalse(TimeSpan.TryParse(input, out TimeSpan result), $"TryParse '{input}'");
+                Assert.AreEqual(0L, result.Ticks, $"TryParse result '{input}'");
+            }
+        }
+
+        [TestMethod]
+        public void Parse_Null()
+        {
+            Assert.ThrowsException(typeof(ArgumentNullException), () => OutputHelper.WriteLine(TimeSpan.Parse(null).ToString()));
+            Assert.IsFalse(TimeSpan.TryParse(null, out TimeSpan result));
+            Assert.AreEqual(0L, result.Ticks);
+        }
+
+        [TestMethod]
+        public void CompareTo_And_Equals_OtherType()
+        {
+            TimeSpan shorter = new TimeSpan(1, 0, 0);
+            TimeSpan longer = new TimeSpan(2, 0, 0);
+            object boxed = shorter;
+
+            Assert.ThrowsException(typeof(ArgumentException), () => OutputHelper.WriteLine(shorter.CompareTo((object)1).ToString()));
+            Assert.AreEqual(1, shorter.CompareTo((object)null));
+            Assert.AreEqual(-1, shorter.CompareTo(longer));
+            Assert.AreEqual(1, longer.CompareTo(shorter));
+            Assert.AreEqual(0, shorter.CompareTo(new TimeSpan(1, 0, 0)));
+            Assert.AreEqual(-1, ((IComparable)boxed).CompareTo(longer));
+            Assert.AreEqual(-1, ((IComparable<TimeSpan>)boxed).CompareTo(longer));
+
+            Assert.IsFalse(shorter.Equals((object)1));
+            Assert.IsFalse(shorter.Equals((object)shorter.Ticks));
+            Assert.IsFalse(shorter.Equals((object)null));
+            Assert.IsTrue(shorter.Equals(boxed));
+        }
+
+        [TestMethod]
+        public void Equals_TimeSpan()
+        {
+            long[] ticks = { 0, 1, -1, TimeSpan.TicksPerDay, long.MinValue, long.MaxValue };
+
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                for (int j = 0; j < ticks.Length; j++)
+                {
+                    TimeSpan value = new TimeSpan(ticks[i]);
+                    TimeSpan other = new TimeSpan(ticks[j]);
+
+                    Assert.AreEqual(i == j, value.Equals(other), $"{ticks[i]} and {ticks[j]}");
+                }
+            }
+
+            // same value built with different constructors
+            Assert.IsTrue(new TimeSpan(1, 2, 3).Equals(new TimeSpan(0, 1, 2, 3, 0)));
+        }
+
+        [TestMethod]
+        public void Constructor_OverflowThrows()
+        {
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, 0, 0, 0).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MinValue, 0, 0, 0).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(10675200, 0, 0, 0).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(10675199, 2, 48, 5, 478).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, int.MaxValue, int.MaxValue).ToString()));
+
+            Assert.AreEqual(9223372036854770000L, new TimeSpan(10675199, 2, 48, 5, 477).Ticks);
+            Assert.AreEqual(36000000000000000L, new TimeSpan(1000000, 0, 0).Ticks);
+            Assert.AreEqual(-10000L, new TimeSpan(0, 0, 0, 0, -1).Ticks);
+        }
+
         private sealed class TimeSpanTestData
         {
             public object TimeSpan1 { get; }

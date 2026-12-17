@@ -2472,6 +2472,832 @@ namespace NFUnitTestSystemLib
             return true;
         }
 
+        // Expected values were printed by .NET 10 with the invariant culture and DateTimeKind.Utc.
+
+        private static DateTime[] ReferenceDates() => new DateTime[]
+        {
+            new DateTime(638448087090070089L), // LeapDay
+            new DateTime(638371584000000000L), // Midnight
+            new DateTime(638249328000000005L), // Noon
+            new DateTime(504911232000000000L), // First
+            new DateTime(946708127999999999L), // Last
+        };
+
+        [TestMethod]
+        public void DateTime_ToString_MatchesDotNet()
+        {
+            string[] formats =
+            {
+                null,
+                "",
+                "d",
+                "D",
+                "f",
+                "F",
+                "g",
+                "G",
+                "m",
+                "M",
+                "o",
+                "O",
+                "r",
+                "R",
+                "s",
+                "t",
+                "T",
+                "u",
+                "U",
+                "y",
+                "Y",
+                "%h",
+                "hh",
+                "hhh",
+                "%H",
+                "HH",
+                "HHH",
+                "%m",
+                "mm",
+                "mmm",
+                "%s",
+                "ss",
+                "sss",
+                "%f",
+                "ff",
+                "fff",
+                "ffff",
+                "fffff",
+                "ffffff",
+                "fffffff",
+                "%t",
+                "tt",
+                "ttt",
+                "%d",
+                "dd",
+                "ddd",
+                "dddd",
+                "ddddd",
+                "%M",
+                "MM",
+                "MMM",
+                "MMMM",
+                "MMMMM",
+                "%y",
+                "yy",
+                "yyy",
+                "yyyy",
+                "yyyyy",
+                "yyyyyy",
+                "HH:mm:ss",
+                "dd/MM/yyyy",
+                "yyyy-MM-ddTHH:mm:ss.fffZ",
+                "'quoted HH' HH",
+                "\"dq 'x' mm\" mm",
+                "'a\\'b' s",
+                "\\H\\\\ HH",
+                "% HH",
+                "x A b ! 7 -_ HH",
+                "h 'o''clock' tt",
+                "\\d\\d dd",
+                "''",
+                "'' HH",
+            };
+
+            string[][] expected =
+            {
+                // LeapDay
+                new string[]
+                {
+                    "02/29/2024 13:05:09",
+                    "02/29/2024 13:05:09",
+                    "02/29/2024",
+                    "Thursday, 29 February 2024",
+                    "Thursday, 29 February 2024 13:05",
+                    "Thursday, 29 February 2024 13:05:09",
+                    "02/29/2024 13:05",
+                    "02/29/2024 13:05:09",
+                    "February 29",
+                    "February 29",
+                    "2024-02-29T13:05:09.0070089Z",
+                    "2024-02-29T13:05:09.0070089Z",
+                    "Thu, 29 Feb 2024 13:05:09 GMT",
+                    "Thu, 29 Feb 2024 13:05:09 GMT",
+                    "2024-02-29T13:05:09",
+                    "13:05",
+                    "13:05:09",
+                    "2024-02-29 13:05:09Z",
+                    "Thursday, 29 February 2024 13:05:09",
+                    "2024 February",
+                    "2024 February",
+                    "1",
+                    "01",
+                    "01",
+                    "13",
+                    "13",
+                    "13",
+                    "5",
+                    "05",
+                    "05",
+                    "9",
+                    "09",
+                    "09",
+                    "0",
+                    "00",
+                    "007",
+                    "0070",
+                    "00700",
+                    "007008",
+                    "0070089",
+                    "P",
+                    "PM",
+                    "PM",
+                    "29",
+                    "29",
+                    "Thu",
+                    "Thursday",
+                    "Thursday",
+                    "2",
+                    "02",
+                    "Feb",
+                    "February",
+                    "February",
+                    "24",
+                    "24",
+                    "2024",
+                    "2024",
+                    "02024",
+                    "002024",
+                    "13:05:09",
+                    "29/02/2024",
+                    "2024-02-29T13:05:09.007Z",
+                    "quoted HH 13",
+                    "dq 'x' mm 05",
+                    "a'b 9",
+                    "H\\ 13",
+                    " 13",
+                    "x A b ! 7 -_ 13",
+                    "1 oclock PM",
+                    "dd 29",
+                    "",
+                    " 13",
+                },
+                // Midnight
+                new string[]
+                {
+                    "12/03/2023 00:00:00",
+                    "12/03/2023 00:00:00",
+                    "12/03/2023",
+                    "Sunday, 03 December 2023",
+                    "Sunday, 03 December 2023 00:00",
+                    "Sunday, 03 December 2023 00:00:00",
+                    "12/03/2023 00:00",
+                    "12/03/2023 00:00:00",
+                    "December 03",
+                    "December 03",
+                    "2023-12-03T00:00:00.0000000Z",
+                    "2023-12-03T00:00:00.0000000Z",
+                    "Sun, 03 Dec 2023 00:00:00 GMT",
+                    "Sun, 03 Dec 2023 00:00:00 GMT",
+                    "2023-12-03T00:00:00",
+                    "00:00",
+                    "00:00:00",
+                    "2023-12-03 00:00:00Z",
+                    "Sunday, 03 December 2023 00:00:00",
+                    "2023 December",
+                    "2023 December",
+                    "12",
+                    "12",
+                    "12",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "000",
+                    "0000",
+                    "00000",
+                    "000000",
+                    "0000000",
+                    "A",
+                    "AM",
+                    "AM",
+                    "3",
+                    "03",
+                    "Sun",
+                    "Sunday",
+                    "Sunday",
+                    "12",
+                    "12",
+                    "Dec",
+                    "December",
+                    "December",
+                    "23",
+                    "23",
+                    "2023",
+                    "2023",
+                    "02023",
+                    "002023",
+                    "00:00:00",
+                    "03/12/2023",
+                    "2023-12-03T00:00:00.000Z",
+                    "quoted HH 00",
+                    "dq 'x' mm 00",
+                    "a'b 0",
+                    "H\\ 00",
+                    " 00",
+                    "x A b ! 7 -_ 00",
+                    "12 oclock AM",
+                    "dd 03",
+                    "",
+                    " 00",
+                },
+                // Noon
+                new string[]
+                {
+                    "07/14/2023 12:00:00",
+                    "07/14/2023 12:00:00",
+                    "07/14/2023",
+                    "Friday, 14 July 2023",
+                    "Friday, 14 July 2023 12:00",
+                    "Friday, 14 July 2023 12:00:00",
+                    "07/14/2023 12:00",
+                    "07/14/2023 12:00:00",
+                    "July 14",
+                    "July 14",
+                    "2023-07-14T12:00:00.0000005Z",
+                    "2023-07-14T12:00:00.0000005Z",
+                    "Fri, 14 Jul 2023 12:00:00 GMT",
+                    "Fri, 14 Jul 2023 12:00:00 GMT",
+                    "2023-07-14T12:00:00",
+                    "12:00",
+                    "12:00:00",
+                    "2023-07-14 12:00:00Z",
+                    "Friday, 14 July 2023 12:00:00",
+                    "2023 July",
+                    "2023 July",
+                    "12",
+                    "12",
+                    "12",
+                    "12",
+                    "12",
+                    "12",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "000",
+                    "0000",
+                    "00000",
+                    "000000",
+                    "0000005",
+                    "P",
+                    "PM",
+                    "PM",
+                    "14",
+                    "14",
+                    "Fri",
+                    "Friday",
+                    "Friday",
+                    "7",
+                    "07",
+                    "Jul",
+                    "July",
+                    "July",
+                    "23",
+                    "23",
+                    "2023",
+                    "2023",
+                    "02023",
+                    "002023",
+                    "12:00:00",
+                    "14/07/2023",
+                    "2023-07-14T12:00:00.000Z",
+                    "quoted HH 12",
+                    "dq 'x' mm 00",
+                    "a'b 0",
+                    "H\\ 12",
+                    " 12",
+                    "x A b ! 7 -_ 12",
+                    "12 oclock PM",
+                    "dd 14",
+                    "",
+                    " 12",
+                },
+                // First
+                new string[]
+                {
+                    "01/01/1601 00:00:00",
+                    "01/01/1601 00:00:00",
+                    "01/01/1601",
+                    "Monday, 01 January 1601",
+                    "Monday, 01 January 1601 00:00",
+                    "Monday, 01 January 1601 00:00:00",
+                    "01/01/1601 00:00",
+                    "01/01/1601 00:00:00",
+                    "January 01",
+                    "January 01",
+                    "1601-01-01T00:00:00.0000000Z",
+                    "1601-01-01T00:00:00.0000000Z",
+                    "Mon, 01 Jan 1601 00:00:00 GMT",
+                    "Mon, 01 Jan 1601 00:00:00 GMT",
+                    "1601-01-01T00:00:00",
+                    "00:00",
+                    "00:00:00",
+                    "1601-01-01 00:00:00Z",
+                    "Monday, 01 January 1601 00:00:00",
+                    "1601 January",
+                    "1601 January",
+                    "12",
+                    "12",
+                    "12",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "00",
+                    "0",
+                    "00",
+                    "000",
+                    "0000",
+                    "00000",
+                    "000000",
+                    "0000000",
+                    "A",
+                    "AM",
+                    "AM",
+                    "1",
+                    "01",
+                    "Mon",
+                    "Monday",
+                    "Monday",
+                    "1",
+                    "01",
+                    "Jan",
+                    "January",
+                    "January",
+                    "1",
+                    "01",
+                    "1601",
+                    "1601",
+                    "01601",
+                    "001601",
+                    "00:00:00",
+                    "01/01/1601",
+                    "1601-01-01T00:00:00.000Z",
+                    "quoted HH 00",
+                    "dq 'x' mm 00",
+                    "a'b 0",
+                    "H\\ 00",
+                    " 00",
+                    "x A b ! 7 -_ 00",
+                    "12 oclock AM",
+                    "dd 01",
+                    "",
+                    " 00",
+                },
+                // Last
+                new string[]
+                {
+                    "12/31/3000 23:59:59",
+                    "12/31/3000 23:59:59",
+                    "12/31/3000",
+                    "Wednesday, 31 December 3000",
+                    "Wednesday, 31 December 3000 23:59",
+                    "Wednesday, 31 December 3000 23:59:59",
+                    "12/31/3000 23:59",
+                    "12/31/3000 23:59:59",
+                    "December 31",
+                    "December 31",
+                    "3000-12-31T23:59:59.9999999Z",
+                    "3000-12-31T23:59:59.9999999Z",
+                    "Wed, 31 Dec 3000 23:59:59 GMT",
+                    "Wed, 31 Dec 3000 23:59:59 GMT",
+                    "3000-12-31T23:59:59",
+                    "23:59",
+                    "23:59:59",
+                    "3000-12-31 23:59:59Z",
+                    "Wednesday, 31 December 3000 23:59:59",
+                    "3000 December",
+                    "3000 December",
+                    "11",
+                    "11",
+                    "11",
+                    "23",
+                    "23",
+                    "23",
+                    "59",
+                    "59",
+                    "59",
+                    "59",
+                    "59",
+                    "59",
+                    "9",
+                    "99",
+                    "999",
+                    "9999",
+                    "99999",
+                    "999999",
+                    "9999999",
+                    "P",
+                    "PM",
+                    "PM",
+                    "31",
+                    "31",
+                    "Wed",
+                    "Wednesday",
+                    "Wednesday",
+                    "12",
+                    "12",
+                    "Dec",
+                    "December",
+                    "December",
+                    "0",
+                    "00",
+                    "3000",
+                    "3000",
+                    "03000",
+                    "003000",
+                    "23:59:59",
+                    "31/12/3000",
+                    "3000-12-31T23:59:59.999Z",
+                    "quoted HH 23",
+                    "dq 'x' mm 59",
+                    "a'b 59",
+                    "H\\ 23",
+                    " 23",
+                    "x A b ! 7 -_ 23",
+                    "11 oclock PM",
+                    "dd 31",
+                    "",
+                    " 23",
+                },
+            };
+
+            DateTime[] dates = ReferenceDates();
+
+            for (int d = 0; d < dates.Length; d++)
+            {
+                for (int f = 0; f < formats.Length; f++)
+                {
+                    Assert.AreEqual(expected[d][f], dates[d].ToString(formats[f]), $"date {d}, format '{formats[f]}'");
+                }
+
+                Assert.AreEqual(expected[d][0], dates[d].ToString(), $"date {d}, ToString()");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_ToString_InvalidFormatThrowsFormatException()
+        {
+            string[] formats =
+            {
+                "x",
+                "z",
+                "K",
+                "h",
+                "H",
+                "%",
+                "\\",
+                "'",
+                "\"",
+                "ffffffff",
+                "FFFFFFFF",
+                "'abc",
+                "\"abc",
+                "abc\\",
+                "abc%",
+                "%%",
+                "a%%b",
+                "'a\\",
+                "HH %",
+                "%% ",
+                "%\\",
+                "%'",
+            };
+
+            DateTime dateTime = ReferenceDates()[0];
+
+            foreach (string format in formats)
+            {
+                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_ToString_UnsupportedTokenThrowsFormatException()
+        {
+            // .NET supports F, K, z and g. Printing the letter instead would be a silently different result.
+            string[] formats =
+            {
+                "%F",
+                "FF",
+                "FFF",
+                "FFFFFFF",
+                ".F",
+                "%K",
+                "HHK",
+                "%z",
+                "zz",
+                "zzz",
+                "%g",
+                "gg",
+                "ss.FFF",
+                "yyyy gg",
+            };
+
+            DateTime dateTime = ReferenceDates()[0];
+
+            foreach (string format in formats)
+            {
+                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_IFormattable()
+        {
+            object boxed = ReferenceDates()[0];
+
+            Assert.IsTrue(boxed is IFormattable);
+            Assert.AreEqual("2024-02-29T13:05:09.0070089Z", ((IFormattable)boxed).ToString("o", null));
+            Assert.AreEqual("02/29/2024 13:05:09", ((IFormattable)boxed).ToString(null, null));
+            Assert.AreEqual("02/29/2024 13:05:09", boxed.ToString());
+            Assert.AreEqual("2024", ReferenceDates()[0].ToString("yyyy", null));
+        }
+
+        [TestMethod]
+        public void DateTime_Parse_Issue1485()
+        {
+            // https://github.com/nanoframework/Home/issues/1485
+            DateTime result = DateTime.Parse("2024-05-15T04:20:05.069Z");
+
+            Assert.AreEqual(638513436050690000L, result.Ticks);
+            Assert.AreEqual(69, result.Millisecond);
+        }
+
+        [TestMethod]
+        public void DateTime_Parse_MatchesDotNet()
+        {
+            string[] inputs =
+            {
+                "2024-05-15T04:20:05.069Z",
+                "2024-05-15T04:20:05.1Z",
+                "2024-05-15T04:20:05.12Z",
+                "2024-05-15T04:20:05.123Z",
+                "2024-05-15T04:20:05.1234Z",
+                "2024-05-15T04:20:05.12345Z",
+                "2024-05-15T04:20:05.123456Z",
+                "2024-05-15T04:20:05.1234567Z",
+                "2024-05-15T04:20:05.0000001Z",
+                "2024-05-15T04:20:05",
+                "2024-05-15 04:20:05",
+                "2024-05-15 04:20:05Z",
+                "2024-05-15T04:20Z",
+                "2024-05-15T04:20",
+                "2024-05-15 04:20",
+                "2024-05-15t04:20:05z",
+                "2024-05-15T04:20:05z",
+                "2024-05-15t04:20:05Z",
+                "2024-05-15T04:20:05+01:00",
+                "2024-05-15T04:20:05-05:30",
+                "2024-05-15T04:20:05.069+01:00",
+                "2024-05-15T00:30:00+01:00",
+                "2024-05-15T04:20:05+14:00",
+                "2024-05-15T04:20:05-14:00",
+                "2024-05-15T04:20+01:00",
+                "2024-05-15",
+                "  2024-05-15T04:20:05Z  ",
+                "\t2024-05-15\r\n",
+                "2024-02-29",
+                "1601-01-01T00:00:00Z",
+                "3000-12-31T23:59:59.9999999Z",
+                "Wed, 15 May 2024 04:20:05 GMT",
+                "wed, 15 may 2024 04:20:05 gmt",
+                "Mon, 01 Jan 1601 00:00:00 GMT",
+                "05/15/2024 04:20:05",
+                "05/15/2024",
+                "  05/15/2024 04:20:05  ",
+            };
+
+            long[] expected =
+            {
+                638513436050690000L,
+                638513436051000000L,
+                638513436051200000L,
+                638513436051230000L,
+                638513436051234000L,
+                638513436051234500L,
+                638513436051234560L,
+                638513436051234567L,
+                638513436050000001L,
+                638513436050000000L,
+                638513436050000000L,
+                638513436050000000L,
+                638513436000000000L,
+                638513436000000000L,
+                638513436000000000L,
+                638513436050000000L,
+                638513436050000000L,
+                638513436050000000L,
+                638513400050000000L,
+                638513634050000000L,
+                638513400050690000L,
+                638513262000000000L,
+                638512932050000000L,
+                638513940050000000L,
+                638513400000000000L,
+                638513280000000000L,
+                638513436050000000L,
+                638513280000000000L,
+                638447616000000000L,
+                504911232000000000L,
+                946708127999999999L,
+                638513436050000000L,
+                638513436050000000L,
+                504911232000000000L,
+                638513436050000000L,
+                638513280000000000L,
+                638513436050000000L,
+            };
+
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                Assert.AreEqual(expected[i], DateTime.Parse(inputs[i]).Ticks, $"Parse '{inputs[i]}'");
+                Assert.AreEqual(expected[i], Convert.ToDateTime(inputs[i]).Ticks, $"ToDateTime '{inputs[i]}'");
+                Assert.IsTrue(DateTime.TryParse(inputs[i], out DateTime result), $"TryParse '{inputs[i]}'");
+                Assert.AreEqual(expected[i], result.Ticks, $"TryParse '{inputs[i]}'");
+
+                // the value has to be indistinguishable from a constructed one
+                Assert.AreEqual(new DateTime(expected[i]).GetHashCode(), result.GetHashCode(), $"GetHashCode '{inputs[i]}'");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_Parse_InvalidInputThrowsFormatException()
+        {
+            // invalid for .NET too, or a form .NET accepts that isn't supported here, or outside 1601-3000
+            string[] inputs =
+            {
+                "2024-05-15T04:20:05.12345674Z",
+                "2024-05-15T04:20:05.12345675Z",
+                "2024-05-15T04:20:05.123456789Z",
+                "2024-05-15T04:20:05.99999999Z",
+                "2024-12-31T23:59:59.99999999Z",
+                "2024-05-15T04:20:05.1234567890123456Z",
+                "2024-05-15T04:20:05.Z",
+                "2024-05-15T04:20:05,5Z",
+                "2024-05-15T04",
+                "2024-05-15T0420",
+                "2024-05-15T04:20:05+14:01",
+                "2024-05-15T04:20:05+15:00",
+                "2024-05-15T04:20:05+01:60",
+                "2024-05-15T04:20:05+0100",
+                "2024-05-15T04:20:05+01",
+                "2024-05-15T04:20:05+1:00",
+                "2024-05-15T04:20:05 Z",
+                "2024-05-15T04:20:05 +01:00",
+                "2024-05-15Z",
+                "2024-05-15+01:00",
+                "2024-5-5",
+                "2024-05-15T4:2:5",
+                "2024-05-15T04:20:05Zgarbage",
+                "2024-05-15T04:20:30garbage",
+                "2024-05-15T04:20:05.069Zx",
+                "2024-05-15x",
+                "2023-02-29",
+                "2026-02-31",
+                "2024-13-01",
+                "2024-00-01",
+                "2024-01-00",
+                "2024-04-31",
+                "2024-05-15T24:00:00",
+                "2024-05-15T24:00:00Z",
+                "2024-05-15 24:00",
+                "2024-05-15T23:60:00",
+                "2024-05-15T23:59:60",
+                "1600-12-31T23:59:59Z",
+                "3001-01-01T00:00:00Z",
+                "1601-01-01T00:00:00+01:00",
+                "3000-12-31T23:00:00-05:00",
+                "Thu, 15 May 2024 04:20:05 GMT",
+                "15 May 2024 04:20:05 GMT",
+                "Wed, 15 May 2024 04:20:05",
+                "Wed, 5 Jun 2024 04:20:05 GMT",
+                "Wed, 15 May 2024 04:20:05 GMTx",
+                "05/15/2024 04:20",
+                "5/15/2024",
+                "05/15/2024 24:00:00",
+                "02/31/2024",
+                "",
+                "   ",
+                "garbage",
+                "20240515",
+            };
+
+            foreach (string input in inputs)
+            {
+                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(DateTime.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.IsFalse(DateTime.TryParse(input, out DateTime result), $"TryParse '{input}'");
+                Assert.AreEqual(DateTime.MinValue.Ticks, result.Ticks, $"TryParse result '{input}'");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_Parse_Null()
+        {
+            Assert.ThrowsException(typeof(ArgumentNullException), () => OutputHelper.WriteLine(DateTime.Parse(null).ToString()));
+            Assert.IsFalse(DateTime.TryParse(null, out DateTime result));
+            Assert.AreEqual(DateTime.MinValue.Ticks, result.Ticks);
+            Assert.AreEqual(DateTime.MinValue.Ticks, Convert.ToDateTime((string)null).Ticks);
+        }
+
+        [TestMethod]
+        public void DateTime_Parse_RoundTrip()
+        {
+            foreach (DateTime value in ReferenceDates())
+            {
+                long wholeSeconds = value.Ticks - (value.Ticks % TimeSpan.TicksPerSecond);
+
+                Assert.AreEqual(value.Ticks, DateTime.Parse(value.ToString("o")).Ticks, "o");
+                Assert.AreEqual(wholeSeconds, DateTime.Parse(value.ToString()).Ticks, "ToString()");
+                Assert.AreEqual(wholeSeconds, DateTime.Parse(value.ToString("s")).Ticks, "s");
+                Assert.AreEqual(wholeSeconds, DateTime.Parse(value.ToString("u")).Ticks, "u");
+                Assert.AreEqual(wholeSeconds, DateTime.Parse(value.ToString("r")).Ticks, "r");
+            }
+        }
+
+        [TestMethod]
+        public void DateTime_Constructor_OutOfRangeComponentThrows()
+        {
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2024, 1, 1, 0, 0, 0, 1000).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2024, 2, 31).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2023, 2, 29, 0, 0, 0, 0).ToString()));
+            Assert.AreEqual(999, new DateTime(2024, 1, 1, 0, 0, 0, 999).Millisecond);
+            Assert.AreEqual(29, new DateTime(2024, 2, 29).Day);
+        }
+
+        [TestMethod]
+        public void DateTime_DaysInMonth_InvalidMonthThrows()
+        {
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 0).ToString()));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 13).ToString()));
+            Assert.AreEqual(29, DateTime.DaysInMonth(2024, 2));
+        }
+
+        [TestMethod]
+        public void DateTime_CompareTo_And_Equals()
+        {
+            DateTime earlier = new DateTime(2024, 1, 1);
+            DateTime later = new DateTime(2024, 1, 2);
+            object boxed = earlier;
+
+            Assert.ThrowsException(typeof(ArgumentException), () => OutputHelper.WriteLine(earlier.CompareTo((object)1).ToString()));
+            Assert.AreEqual(1, earlier.CompareTo((object)null));
+            Assert.AreEqual(-1, earlier.CompareTo((object)later));
+            Assert.AreEqual(-1, earlier.CompareTo(later));
+            Assert.AreEqual(1, later.CompareTo(earlier));
+            Assert.AreEqual(0, earlier.CompareTo(new DateTime(2024, 1, 1)));
+            Assert.AreEqual(-1, ((IComparable)boxed).CompareTo(later));
+            Assert.AreEqual(-1, ((IComparable<DateTime>)boxed).CompareTo(later));
+
+            Assert.IsTrue(earlier.Equals(new DateTime(2024, 1, 1)));
+            Assert.IsFalse(earlier.Equals(later));
+            Assert.IsTrue(earlier.Equals(boxed));
+            Assert.IsTrue(boxed.Equals((object)earlier));
+            Assert.IsFalse(earlier.Equals((object)later));
+            Assert.IsFalse(earlier.Equals((object)1));
+            Assert.IsFalse(earlier.Equals((object)earlier.Ticks));
+            Assert.IsFalse(earlier.Equals((object)null));
+        }
+
+        [TestMethod]
+        public void DateTime_UtcNow_And_Today()
+        {
+            DateTime before = DateTime.UtcNow;
+            DateTime today = DateTime.Today;
+            DateTime after = DateTime.UtcNow;
+
+            Assert.IsTrue(before.Kind == DateTimeKind.Utc);
+            Assert.IsTrue(before.Year >= 1601 && before <= after);
+            Assert.IsTrue(today.Ticks % TimeSpan.TicksPerDay == 0);
+            Assert.IsTrue(today >= before.Date && today <= after.Date);
+            Assert.AreEqual(new DateTime(before.Ticks).GetHashCode(), before.GetHashCode());
+            Assert.AreEqual(new DateTime(today.Ticks).GetHashCode(), today.GetHashCode());
+        }
+
         public void DaysInMonthTest(int yr, int mnth)
         {
             int daysInMonth = DateTime.DaysInMonth(yr, mnth);
