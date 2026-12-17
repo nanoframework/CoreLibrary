@@ -58,7 +58,6 @@
     <Compile Remove="..\nanoFramework.CoreLibrary\System\ReadOnlySpan.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Span.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\SpanDebugView.cs" />
-    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\Comparer.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollection.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollectionDebugView.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IComparer.cs" />

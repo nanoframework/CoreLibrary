@@ -90,6 +90,19 @@ namespace NFUnitTestSystemLib
         }
 
         [TestMethod]
+        public void Collection_CopyTo_InvalidDestination_Throws()
+        {
+            System.Collections.Generic.ICollection<int> collection = new int[] { 1, 2 };
+            int[] destination = new int[2];
+
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => collection.CopyTo(destination, -1));
+            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => collection.CopyTo(destination, 1));
+
+            // nothing is copied when the destination is too small
+            Assert.AreEqual(0, destination[1]);
+        }
+
+        [TestMethod]
         public void Collection_Members_BehaveForGenericElements()
         {
             SzhBox<int>[] array = new SzhBox<int>[] { new SzhBox<int>(), new SzhBox<int>() };
