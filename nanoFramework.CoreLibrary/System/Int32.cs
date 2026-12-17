@@ -10,6 +10,9 @@ namespace System
     /// </summary>
     [Serializable]
     public struct Int32
+#if NANOCLR_REFLECTION
+        : IFormattable
+#endif // NANOCLR_REFLECTION
     {
         // Do not rename (binary serialization)
         internal int m_value;
@@ -43,6 +46,16 @@ namespace System
         {
             return Number.Format(m_value, true, format, NumberFormatInfo.CurrentInfo);
         }
+
+#if NANOCLR_REFLECTION
+        /// <summary>
+        /// Converts the numeric value of this instance to its equivalent string representation, using the specified format.
+        /// </summary>
+        /// <param name="format">A numeric format string.</param>
+        /// <param name="formatProvider">Ignored: .NET nanoFramework only supports the invariant culture.</param>
+        /// <returns>The string representation of the value of this instance as specified by <paramref name="format"/>.</returns>
+        public string ToString(string format, IFormatProvider formatProvider) => ToString(format);
+#endif // NANOCLR_REFLECTION
 
         /// <summary>
         /// Converts the string representation of a number to its 32-bit signed integer equivalent.
