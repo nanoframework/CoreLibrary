@@ -10,6 +10,12 @@ using nanoFramework.TestFramework;
 namespace NFUnitTestSystemLib
 {
     // Each test uses its own types, so no test depends on a closed TypeSpec row that another one names.
+    // generic interface that no array implements
+    public interface ITestContract<T>
+    {
+        void Handle(T value);
+    }
+
     [TestClass]
     public class UnitTestGenericArgumentTests
     {
@@ -230,7 +236,7 @@ namespace NFUnitTestSystemLib
         {
             object value = new int[1];
 
-            Assert.IsFalse(value is IComparer<int>);
+            Assert.IsFalse(value is ITestContract<int>);
         }
 
         [TestMethod]

@@ -60,7 +60,6 @@
     <Compile Remove="..\nanoFramework.CoreLibrary\System\SpanDebugView.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollection.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollectionDebugView.cs" />
-    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IComparer.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerable.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerator.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Diagnostics\NativeProfiledAttribute.cs" />
