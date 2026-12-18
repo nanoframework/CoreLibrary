@@ -75,6 +75,29 @@ namespace NFUnitTestStruct
             Assert.AreSame(strings, strings.FromNew().Source);
         }
 
+        struct Cell<T>
+        {
+            public T Value;
+
+            public Cell<string> OfString(string text)
+            {
+                Cell<string> cell = default(Cell<string>);
+                cell.Value = text;
+                return cell;
+            }
+        }
+
+        [TestMethod]
+        public void Local_Of_The_Same_Struct_With_Other_Arguments_Test()
+        {
+            Cell<int> ints = new Cell<int>();
+
+            Cell<string> result = ints.OfString("text");
+
+            Assert.AreEqual("text", result.Value);
+            Assert.AreEqual(typeof(Cell<string>), ((object)result).GetType());
+        }
+
         [TestMethod]
         public void Local_Of_A_Generic_Struct_Over_The_Class_Parameter_Test()
         {
