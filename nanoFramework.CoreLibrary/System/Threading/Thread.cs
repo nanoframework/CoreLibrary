@@ -168,6 +168,15 @@ namespace System.Threading
             get;
         }
 
+        internal static extern object ThreadSlot
+        {
+            [MethodImpl(MethodImplOptions.InternalCall)]
+            get;
+
+            [MethodImpl(MethodImplOptions.InternalCall)]
+            set;
+        }
+
         /// <summary>
         /// Gets a value containing the states of the current thread.
         /// </summary>
