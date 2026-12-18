@@ -158,11 +158,16 @@ Every `.cs` file must begin with:
 
 ## CI/CD Pipeline
 
-CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. There is no GitHub Actions CI workflow for the main build. The pipeline stages:
-1. `Build`: builds `nanoFramework.CoreLibrary.sln` on Windows, runs all unit tests with the nanoCLR emulator and packs two NuGet packages
-2. `Release_Publish` (`develop` and `main`, not on PRs): signs the packages, pushes them to NuGet and Azure Artifacts and creates the GitHub release
-3. `Update_Dependents`: updates dependent repositories and the VS extension, on a version tag, with the `UPDATE_DEPENDENTS` variable or a `main` or `develop` commit flagged with `***UPDATE_DEPENDENTS***`
-4. `Report_Build_Failure`: notifies Discord when a stage fails
+CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. There is no GitHub Actions CI workflow for the main build.
+
+`azure-pipelines.yml` extends `azure-pipelines-templates/v2/class-lib-pipeline.yml` from [nanoframework/nf-tools](https://github.com/nanoframework/nf-tools) (`main` branch). The template holds the stage logic; this repo only passes parameters: solution, packages, test settings, dependent repositories and the VS extension update step (`azure-pipelines/update-vs-extension.ps1`). Change shared pipeline behaviour in nf-tools, not here.
+
+The pipeline stages:
+1. `Prepare_Release` (only with the `StartReleaseCandidate` variable): prepares a release candidate
+2. `Build`: builds `nanoFramework.CoreLibrary.sln` on Windows, runs all unit tests with the nanoCLR emulator and packs two NuGet packages. A PR description with `[tested against nanoframework/nf-interpreter#N]` runs the tests with the nanoCLR built by that nf-interpreter PR
+3. `Release_Publish` (`develop` and `main`, not on PRs): signs the packages, pushes them to NuGet and Azure Artifacts and creates the GitHub release
+4. `Update_Dependents`: updates dependent repositories and the VS extension, on a version tag, with the `UPDATE_DEPENDENTS` variable or a `main` or `develop` commit flagged with `***UPDATE_DEPENDENTS***`
+5. `Report_Build_Failure`: notifies Discord when a stage fails
 
 ## Important Notes for Contributions
 
