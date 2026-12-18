@@ -246,5 +246,18 @@ namespace NFUnitTestThread
             Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => WaitHandle.WaitObject(new Plain(), -2));
             Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.SignalObject(typeof(int)));
         }
+
+        [TestMethod]
+        public void Thread_Completion_Cannot_Be_Signaled_Test()
+        {
+            Thread worker = new Thread(() => Thread.Sleep(Timeout.Infinite));
+            worker.Start();
+
+            Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.SignalObject(worker));
+            Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.ResetObject(worker));
+            Assert.IsFalse(worker.Join(50));
+
+            worker.Abort();
+        }
     }
 }
