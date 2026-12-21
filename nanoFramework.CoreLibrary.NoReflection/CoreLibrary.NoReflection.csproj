@@ -62,6 +62,10 @@
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollectionDebugView.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerable.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerator.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IList.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IReadOnlyCollection.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IReadOnlyList.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\ObjectModel\ReadOnlyCollection.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Diagnostics\NativeProfiledAttribute.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Diagnostics\StackTraceHiddenAttribute.cs" />
     <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\CustomAttributesHelpers.cs" />
