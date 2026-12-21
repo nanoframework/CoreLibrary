@@ -433,7 +433,7 @@ namespace NFUnitTestSystemLib
         {
             object array = new int[1];
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IComparer<int>)array; });
+            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (ITestContract<int>)array; });
         }
 
         [TestMethod]
