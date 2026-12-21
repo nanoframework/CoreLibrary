@@ -120,6 +120,15 @@ namespace System.Collections.ObjectModel
                 return;
             }
 
+            Type targetType = array.GetType().GetElementType();
+            Type sourceType = typeof(T);
+
+            // also for an empty collection or null elements, which copy without a type check
+            if (!(targetType.IsAssignableFrom(sourceType) || sourceType.IsAssignableFrom(targetType)))
+            {
+                throw new ArgumentException();
+            }
+
             object[] objects = array as object[];
 
             if (objects == null)

@@ -212,6 +212,51 @@ namespace NFUnitTestArray
         }
 
         [TestMethod]
+        public void NonGenericCopyToElementType()
+        {
+            ICollection empty = new ReadOnlyCollection<string>(new string[0]);
+            Assert.ThrowsException(typeof(ArgumentException), () => { empty.CopyTo(new Exception[0], 0); });
+            Assert.ThrowsException(typeof(ArgumentException), () => { empty.CopyTo(new int[0], 0); });
+
+            ICollection nulls = new ReadOnlyCollection<string>(new string[] { null });
+            Assert.ThrowsException(typeof(ArgumentException), () => { nulls.CopyTo(new Exception[1], 0); });
+
+            ICollection numbers = new ReadOnlyCollection<int>(new int[0]);
+            Assert.ThrowsException(typeof(ArgumentException), () => { numbers.CopyTo(new string[0], 0); });
+
+            // unrelated elements, related element types
+            IComparable[] comparables = new IComparable[1];
+            new ReadOnlyCollectionCopy<string>("a").CopyTo(comparables, 0);
+            Assert.AreEqual("a", (string)comparables[0]);
+
+            ValueType[] values = new ValueType[1];
+            new ReadOnlyCollectionCopy<int>(5).CopyTo(values, 0);
+            Assert.AreEqual(5, (int)values[0]);
+
+            Exception[] bases = new Exception[1];
+            ArgumentException derived = new ArgumentException();
+            new ReadOnlyCollectionCopy<ArgumentException>(derived).CopyTo(bases, 0);
+            Assert.AreSame(derived, bases[0]);
+
+            ArgumentException[] narrowed = new ArgumentException[1];
+            new ReadOnlyCollectionCopy<Exception>(derived).CopyTo(narrowed, 0);
+            Assert.AreSame(derived, narrowed[0]);
+            Assert.ThrowsException(typeof(InvalidCastException), () => { new ReadOnlyCollectionCopy<Exception>(new Exception()).CopyTo(narrowed, 0); });
+        }
+
+        private class ReadOnlyCollectionCopy<T>
+        {
+            private readonly ICollection _collection;
+
+            public ReadOnlyCollectionCopy(T item)
+            {
+                _collection = new ReadOnlyCollection<T>(new T[] { item });
+            }
+
+            public void CopyTo(Array array, int index) => _collection.CopyTo(array, index);
+        }
+
+        [TestMethod]
         public void DerivedElements()
         {
             Exception[] array = new Exception[] { new ArgumentException() };
