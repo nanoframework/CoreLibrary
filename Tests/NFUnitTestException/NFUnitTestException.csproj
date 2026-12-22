@@ -1,4 +1,4 @@
-﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.34">
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.38">
   <PropertyGroup>
     <AssemblyName>NFUnitTest</AssemblyName>
     <RootNamespace>NFUnitTestException</RootNamespace>
