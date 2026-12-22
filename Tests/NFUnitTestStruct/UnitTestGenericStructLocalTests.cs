@@ -1,6 +1,7 @@
 ﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using System;
 using nanoFramework.TestFramework;
 
 namespace NFUnitTestStruct
@@ -116,15 +117,18 @@ namespace NFUnitTestStruct
         struct Probe<T> : IStep
         {
             public string Seen;
+            public Type SeenType;
 
             public Probe(int unused)
             {
                 Seen = null;
+                SeenType = null;
             }
 
             public void Step()
             {
                 Seen = typeof(T).Name;
+                SeenType = typeof(T);
             }
         }
 
@@ -206,11 +210,11 @@ namespace NFUnitTestStruct
             return pair.Seen;
         }
 
-        static string Nested<T>()
+        static Type Nested<T>()
         {
             Probe<Probe<T>> probe = default(Probe<Probe<T>>);
             Start(ref probe);
-            return probe.Seen;
+            return probe.SeenType;
         }
 
         static T Run<T>(T value)
@@ -249,8 +253,9 @@ namespace NFUnitTestStruct
         [TestMethod]
         public void Local_Of_A_Generic_Struct_Over_A_Generic_Struct_Test()
         {
-            Assert.AreEqual("Probe`1", Nested<string>());
-            Assert.AreEqual("Probe`1", Nested<int>());
+            Assert.AreEqual(typeof(Probe<string>), Nested<string>());
+            Assert.AreEqual(typeof(Probe<int>), Nested<int>());
+            Assert.AreNotEqual(typeof(Probe<string>), Nested<int>());
         }
 
         [TestMethod]
