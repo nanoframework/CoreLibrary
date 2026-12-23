@@ -14,6 +14,11 @@ namespace System
     /// </remarks>
     [Serializable]
     public struct TimeSpan
+#if NANOCLR_REFLECTION
+        : IComparable, IComparable<TimeSpan>, IFormattable
+#else
+        : IComparable
+#endif // NANOCLR_REFLECTION
     {
         internal long _ticks;
 
@@ -211,8 +216,28 @@ namespace System
         /// <para>0 if This instance is equal to value.</para>
         /// <para>1 if This instance is longer than value or value is null.</para>
         /// </returns>
+        /// <exception cref="ArgumentException"><paramref name="value"/> is not a <see cref="TimeSpan"/>.</exception>
         [MethodImpl(MethodImplOptions.InternalCall)]
         public extern int CompareTo(Object value);
+
+        /// <summary>
+        /// Compares this instance to a specified <see cref="TimeSpan"/> object and returns an integer that indicates whether this instance is shorter than, equal to, or longer than the <see cref="TimeSpan"/> object.
+        /// </summary>
+        /// <param name="value">An object to compare to this instance.</param>
+        /// <returns>One of the following values :
+        /// <para>-1 if This instance is shorter than value.</para>
+        /// <para>0 if This instance is equal to value.</para>
+        /// <para>1 if This instance is longer than value.</para>
+        /// </returns>
+        public int CompareTo(TimeSpan value)
+        {
+            if (_ticks > value._ticks)
+            {
+                return 1;
+            }
+
+            return _ticks < value._ticks ? -1 : 0;
+        }
 
         /// <summary>
         /// Returns a new <see cref="TimeSpan"/> object whose value is the absolute value of the current <see cref="TimeSpan"/> object.
@@ -227,6 +252,13 @@ namespace System
         /// <returns>true if value is a <see cref="TimeSpan"/> object that represents the same time interval as the current <see cref="TimeSpan"/> structure; otherwise, false.</returns>
         [MethodImpl(MethodImplOptions.InternalCall)]
         public override extern bool Equals(Object value);
+
+        /// <summary>
+        /// Returns a value indicating whether this instance is equal to the specified <see cref="TimeSpan"/> instance.
+        /// </summary>
+        /// <param name="obj">An object to compare with this instance.</param>
+        /// <returns><see langword="true"/> if <paramref name="obj"/> represents the same time interval as this instance; otherwise, <see langword="false"/>.</returns>
+        public bool Equals(TimeSpan obj) => _ticks == obj._ticks;
 
         /// <summary>
         /// Returns a value that indicates whether two specified instances of <see cref="TimeSpan"/> are equal.
@@ -299,6 +331,66 @@ namespace System
         /// <remarks>The returned string is formatted with the "c" format specifier and has the following format: [-][d.]hh:mm:ss[.fffffff]</remarks>
         [MethodImpl(MethodImplOptions.InternalCall)]
         public override extern String ToString();
+
+        /// <summary>
+        /// Converts the value of the current <see cref="TimeSpan"/> object to its equivalent string representation using the specified format.
+        /// </summary>
+        /// <param name="format">"c", "t", "T", an empty string or <see langword="null"/>, all meaning the constant format: [-][d.]hh:mm:ss[.fffffff].</param>
+        /// <returns>The string representation of the current <see cref="TimeSpan"/> value.</returns>
+        /// <exception cref="NotSupportedException"><paramref name="format"/> is any other format, including "g", "G" and custom formats, which aren't supported.</exception>
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        public extern string ToString(string format);
+
+#if NANOCLR_REFLECTION
+        /// <summary>
+        /// Converts the value of the current <see cref="TimeSpan"/> object to its equivalent string representation using the specified format.
+        /// </summary>
+        /// <param name="format">"c", "t", "T", an empty string or <see langword="null"/>.</param>
+        /// <param name="formatProvider">Ignored: .NET nanoFramework only supports the invariant culture.</param>
+        /// <returns>The string representation of the current <see cref="TimeSpan"/> value.</returns>
+        /// <exception cref="NotSupportedException"><paramref name="format"/> is any other format.</exception>
+        public string ToString(string format, IFormatProvider formatProvider) => ToString(format);
+#endif // NANOCLR_REFLECTION
+
+        /// <summary>
+        /// Converts the string representation of a time interval to its <see cref="TimeSpan"/> equivalent.
+        /// </summary>
+        /// <param name="s">A string in the form [-][d.]hh:mm[:ss[.fffffff]], or a plain number of days. Leading and trailing white space is ignored.</param>
+        /// <returns>A time interval that corresponds to <paramref name="s"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="s"/> is <see langword="null"/>.</exception>
+        /// <exception cref="FormatException"><paramref name="s"/> has an invalid format. This includes the d:hh:mm:ss form, which .NET accepts.</exception>
+        /// <exception cref="OverflowException">At least one of the components of <paramref name="s"/> is out of range.</exception>
+        public static TimeSpan Parse(string s)
+        {
+            // check for null string is carried out in native code
+            NativeParse(s,
+                true,
+                out _,
+                out TimeSpan result);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts the string representation of a time interval to its <see cref="TimeSpan"/> equivalent and returns a value that indicates whether the conversion succeeded.
+        /// </summary>
+        /// <param name="s">A string in one of the forms accepted by <see cref="Parse"/>.</param>
+        /// <param name="result">When this method returns, contains the time interval that corresponds to <paramref name="s"/>, or <see cref="Zero"/> if the conversion failed.</param>
+        /// <returns><see langword="true"/> if <paramref name="s"/> was converted successfully; otherwise, <see langword="false"/>.</returns>
+        public static bool TryParse(
+            string s,
+            out TimeSpan result)
+        {
+            NativeParse(s,
+                false,
+                out bool success,
+                out result);
+
+            return success;
+        }
+
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        private static extern void NativeParse(string value, bool throwOnFailure, out bool success, out TimeSpan result);
 
         /// <summary>
         /// Returns a <see cref="TimeSpan"/> whose value is the negated value of the specified instance.

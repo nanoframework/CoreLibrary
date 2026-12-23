@@ -2523,5 +2523,26 @@ namespace NFUnitTestDelegates
             }
         }
 
+
+        [TestMethod]
+        public void GenericEventHandler_PassesSenderAndTypedData()
+        {
+            object expectedSender = new object();
+            object receivedSender = null;
+            int sum = 0;
+
+            EventHandler<int> handler = (sender, e) =>
+            {
+                receivedSender = sender;
+                sum += e;
+            };
+
+            handler += (sender, e) => sum += e * 10;
+
+            handler(expectedSender, 2);
+
+            Assert.IsTrue(object.ReferenceEquals(expectedSender, receivedSender));
+            Assert.AreEqual(22, sum);
+        }
     }
 }

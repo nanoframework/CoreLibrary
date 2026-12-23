@@ -161,22 +161,6 @@ namespace System.Globalization
             }
         }
 
-        internal string GeneralShortTimePattern
-        {
-            get
-            {
-                return ShortDatePattern + " " + ShortTimePattern;
-            }
-        }
-
-        internal string GeneralLongTimePattern
-        {
-            get
-            {
-                return ShortDatePattern + " " + LongTimePattern;
-            }
-        }
-
         /// <summary>
         /// Gets the string that separates the components of time, that is, the hour, minutes, and seconds.
         /// </summary>

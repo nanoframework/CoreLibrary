@@ -11,6 +11,9 @@ namespace System
     /// </summary>
     [Serializable]
     public struct Double
+#if NANOCLR_REFLECTION
+        : IFormattable
+#endif // NANOCLR_REFLECTION
     {
         internal const string _naNSymbol = "NaN";
         internal const string _negativeInfinitySymbol = "-" + _positiveInfinitySymbol;
@@ -158,6 +161,16 @@ namespace System
 
             return Number.Format(m_value, false, format, NumberFormatInfo.CurrentInfo);
         }
+
+#if NANOCLR_REFLECTION
+        /// <summary>
+        /// Converts the numeric value of this instance to its equivalent string representation, using the specified format.
+        /// </summary>
+        /// <param name="format">A numeric format string.</param>
+        /// <param name="formatProvider">Ignored: .NET nanoFramework only supports the invariant culture.</param>
+        /// <returns>The string representation of the value of this instance as specified by <paramref name="format"/>.</returns>
+        public string ToString(string format, IFormatProvider formatProvider) => ToString(format);
+#endif // NANOCLR_REFLECTION
 
         /// <summary>
         /// Converts the string representation of a number to its double-precision floating-point number equivalent. A return value indicates whether the conversion succeeded or failed.

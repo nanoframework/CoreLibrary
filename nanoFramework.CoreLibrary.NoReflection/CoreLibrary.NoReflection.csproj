@@ -1,0 +1,94 @@
+﻿<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.38">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>mscorlib</AssemblyName>
+    <OutputName>mscorlib</OutputName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\nanoFramework.CoreLibrary\key.snk</AssemblyOriginatorKeyFile>
+    <DelaySign>false</DelaySign>
+    <Deterministic>true</Deterministic>
+    <DebugSymbols>true</DebugSymbols>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(TF_BUILD)' == 'true'">True</ContinuousIntegrationBuild>
+    <NanoIsMscorlib>true</NanoIsMscorlib>
+    <NoStdLib>true</NoStdLib>
+    <ExcludeMscorlibFacade>true</ExcludeMscorlibFacade>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NanoGenerateStubsDirectory>bin\$(Configuration)\Stubs</NanoGenerateStubsDirectory>
+    <NanoGenerateSkeletonProjectName>corlib_native</NanoGenerateSkeletonProjectName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>nanoFramework.CoreLibrary.NoReflection</PackageId>
+    <Title>nanoFramework.CoreLibrary.NoReflection</Title>
+    <Authors>nanoframework</Authors>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>docs\README.md</PackageReadmeFile>
+    <PackageIcon>images\nf-logo.png</PackageIcon>
+    <PackageProjectUrl>https://nanoframework.net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nanoframework/CoreLibrary</RepositoryUrl>
+    <Copyright>Copyright (c) .NET Foundation and Contributors</Copyright>
+    <PackageTags>nanoFramework C# csharp netmf netnf nanoFramework.CoreLibrary</PackageTags>
+    <PackageDescription>This package includes the CoreLibrary assembly for .NET nanoFramework C# projects **WITHOUT** the System.Reflection API.&#xA;There is another version that includes the System.Reflection API.</PackageDescription>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(OutputPath)mscorlib.dll;$(OutputPath)mscorlib.xml;$(OutputPath)mscorlib.pe;$(OutputPath)mscorlib.pdbx;$(OutputPath)mscorlib.pdb" Pack="true" PackagePath="lib\" />
+    <None Include="..\assets\readme.txt" Pack="true" PackagePath="" />
+    <None Include="..\README.md" Pack="true" PackagePath="docs\" />
+    <None Include="..\assets\nf-logo.png" Pack="true" PackagePath="images\" />
+    <None Include="..\LICENSE.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\nanoFramework.CoreLibrary\Friends.cs" Link="Friends.cs" />
+    <Compile Include="..\nanoFramework.CoreLibrary\System\**\*.cs" Link="System\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Activator.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Array.Enumerators.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Decimal.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\MemberAccessException.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\MemoryExtensions.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\MissingMemberException.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\MissingMethodException.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Nullable.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\ReadOnlySpan.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Span.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\SpanDebugView.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollection.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\ICollectionDebugView.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerable.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IEnumerator.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IList.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IReadOnlyCollection.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\Generic\IReadOnlyList.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Collections\ObjectModel\ReadOnlyCollection.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Diagnostics\NativeProfiledAttribute.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Diagnostics\StackTraceHiddenAttribute.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\CustomAttributesHelpers.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\GenericParameterAttributes.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\MemberTypes.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\MethodBase.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\ParameterInfo.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\TargetException.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Reflection\TargetParameterCountException.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Runtime\CompilerServices\DecimalConstantAttribute.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Runtime\CompilerServices\IsVolatile.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Runtime\CompilerServices\Unsafe.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Runtime\InteropServices\InAttribute.cs" />
+    <Compile Remove="..\nanoFramework.CoreLibrary\System\Threading\SpinWait.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.85">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>
