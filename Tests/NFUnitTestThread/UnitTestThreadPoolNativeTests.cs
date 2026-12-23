@@ -17,9 +17,16 @@ namespace NFUnitTestThread
             public int Count;
             public ManualResetEvent Done = new ManualResetEvent(false);
             public int Target;
+            public bool ValidatePayload;
+            public int InvalidPayloads;
 
             public void Run(object state)
             {
+                if (ValidatePayload && !IsValidPayload(state))
+                {
+                    Interlocked.Increment(ref InvalidPayloads);
+                }
+
                 if (Interlocked.Increment(ref Count) == Target)
                 {
                     Done.Set();
@@ -28,6 +35,38 @@ namespace NFUnitTestThread
         }
 
         static int s_sum;
+
+        static byte[] CreatePayload()
+        {
+            byte[] payload = new byte[16];
+
+            for (int i = 0; i < payload.Length; i++)
+            {
+                payload[i] = (byte)(0xA0 + i);
+            }
+
+            return payload;
+        }
+
+        static bool IsValidPayload(object state)
+        {
+            byte[] payload = state as byte[];
+
+            if (payload == null || payload.Length != 16)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < payload.Length; i++)
+            {
+                if (payload[i] != (byte)(0xA0 + i))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
 
         static void Churn()
         {
@@ -105,10 +144,11 @@ namespace NFUnitTestThread
 
             Counter counter = new Counter();
             counter.Target = 20;
+            counter.ValidatePayload = true;
 
             for (int i = 0; i < counter.Target; i++)
             {
-                ThreadPoolNative.Enqueue(new Work(counter.Run), new byte[16]);
+                ThreadPoolNative.Enqueue(new Work(counter.Run), CreatePayload());
             }
 
             Churn();
@@ -118,6 +158,8 @@ namespace NFUnitTestThread
             gate.Set();
 
             Assert.IsTrue(counter.Done.WaitOne(20000, false));
+            Assert.AreEqual(20, counter.Count);
+            Assert.AreEqual(0, counter.InvalidPayloads);
             Assert.AreEqual(0, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoPending));
         }
 
