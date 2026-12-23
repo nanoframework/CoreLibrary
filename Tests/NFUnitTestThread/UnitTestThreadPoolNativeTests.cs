@@ -36,6 +36,21 @@ namespace NFUnitTestThread
 
         static int s_sum;
 
+        static bool WaitFor(int what, int expected)
+        {
+            for (int i = 0; i < 200; i++)
+            {
+                if (ThreadPoolNative.GetInfo(what) == expected)
+                {
+                    return true;
+                }
+
+                Thread.Sleep(10);
+            }
+
+            return false;
+        }
+
         static byte[] CreatePayload()
         {
             byte[] payload = new byte[16];
@@ -174,13 +189,17 @@ namespace NFUnitTestThread
                 ThreadPoolNative.Enqueue(new Work(delegate (object s) { gate.WaitOne(20000, false); }), null);
             }
 
+            Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, max));
+
             Thread.Sleep(100);
 
-            Assert.IsTrue(ThreadPoolNative.GetInfo(ThreadPoolNative.InfoBusyThreads) <= max);
+            Assert.AreEqual(max, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoBusyThreads));
             Assert.IsTrue(ThreadPoolNative.GetInfo(ThreadPoolNative.InfoThreadCount) <= max);
 
             gate.Set();
-            Thread.Sleep(100);
+
+            Assert.IsTrue(WaitFor(ThreadPoolNative.InfoPending, 0));
+            Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, 0));
         }
 
         [TestMethod]
@@ -212,8 +231,45 @@ namespace NFUnitTestThread
             }
 
             Assert.IsTrue(counter.Done.WaitOne(10000, false));
-            Thread.Sleep(50);
-            Assert.IsTrue(ThreadPoolNative.GetInfo(ThreadPoolNative.InfoCompleted) - before >= 5);
+
+            long completed = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoCompleted);
+
+            for (int i = 0; i < 100 && completed - before < 5; i++)
+            {
+                Thread.Sleep(10);
+                completed = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoCompleted);
+            }
+
+            Assert.IsTrue(completed - before >= 5);
+        }
+
+        [TestMethod]
+        public void LocksHeldByWorkerAreReleased()
+        {
+            object resource = new object();
+            ManualResetEvent done = new ManualResetEvent(false);
+
+            ThreadPoolNative.Enqueue(
+                new Work(delegate (object s)
+                {
+                    Monitor.Enter(resource);
+                    done.Set();
+                }),
+                null);
+
+            Assert.IsTrue(done.WaitOne(10000, false));
+
+            ManualResetEvent acquired = new ManualResetEvent(false);
+
+            new Thread(() =>
+            {
+                lock (resource)
+                {
+                    acquired.Set();
+                }
+            }).Start();
+
+            Assert.IsTrue(acquired.WaitOne(10000, false));
         }
 
         [TestMethod]
