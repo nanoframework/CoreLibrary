@@ -138,39 +138,43 @@ namespace NFUnitTestThread
             int max = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads);
             ManualResetEvent gate = new ManualResetEvent(false);
             int started = 0;
-
-            for (int i = 0; i < max; i++)
-            {
-                ThreadPoolNative.Enqueue(
-                    new Work(delegate (object s)
-                    {
-                        Interlocked.Increment(ref started);
-                        gate.WaitOne(20000, false);
-                    }),
-                    null);
-            }
-
-            for (int i = 0; i < 100 && started < max; i++)
-            {
-                Thread.Sleep(10);
-            }
-
-            Assert.AreEqual(max, started);
-
             Counter counter = new Counter();
             counter.Target = 20;
             counter.ValidatePayload = true;
 
-            for (int i = 0; i < counter.Target; i++)
+            try
             {
-                ThreadPoolNative.Enqueue(new Work(counter.Run), CreatePayload());
+                for (int i = 0; i < max; i++)
+                {
+                    ThreadPoolNative.Enqueue(
+                        new Work(delegate (object s)
+                        {
+                            Interlocked.Increment(ref started);
+                            gate.WaitOne(20000, false);
+                        }),
+                        null);
+                }
+
+                for (int i = 0; i < 100 && started < max; i++)
+                {
+                    Thread.Sleep(10);
+                }
+
+                Assert.AreEqual(max, started);
+
+                for (int i = 0; i < counter.Target; i++)
+                {
+                    ThreadPoolNative.Enqueue(new Work(counter.Run), CreatePayload());
+                }
+
+                Churn();
+
+                Assert.AreEqual(20, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoPending));
             }
-
-            Churn();
-
-            Assert.AreEqual(20, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoPending));
-
-            gate.Set();
+            finally
+            {
+                gate.Set();
+            }
 
             Assert.IsTrue(counter.Done.WaitOne(20000, false));
             Assert.AreEqual(20, counter.Count);
@@ -184,19 +188,24 @@ namespace NFUnitTestThread
             int max = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads);
             ManualResetEvent gate = new ManualResetEvent(false);
 
-            for (int i = 0; i < max + 3; i++)
+            try
             {
-                ThreadPoolNative.Enqueue(new Work(delegate (object s) { gate.WaitOne(20000, false); }), null);
+                for (int i = 0; i < max + 3; i++)
+                {
+                    ThreadPoolNative.Enqueue(new Work(delegate (object s) { gate.WaitOne(20000, false); }), null);
+                }
+
+                Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, max));
+
+                Thread.Sleep(100);
+
+                Assert.AreEqual(max, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoBusyThreads));
+                Assert.IsTrue(ThreadPoolNative.GetInfo(ThreadPoolNative.InfoThreadCount) <= max);
             }
-
-            Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, max));
-
-            Thread.Sleep(100);
-
-            Assert.AreEqual(max, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoBusyThreads));
-            Assert.IsTrue(ThreadPoolNative.GetInfo(ThreadPoolNative.InfoThreadCount) <= max);
-
-            gate.Set();
+            finally
+            {
+                gate.Set();
+            }
 
             Assert.IsTrue(WaitFor(ThreadPoolNative.InfoPending, 0));
             Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, 0));
@@ -277,12 +286,19 @@ namespace NFUnitTestThread
         {
             int max = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads);
 
-            Assert.IsFalse(ThreadPoolNative.SetMaxThreads(0));
-            Assert.IsFalse(ThreadPoolNative.SetMaxThreads(-1));
-            Assert.IsFalse(ThreadPoolNative.SetMaxThreads(1000));
-            Assert.IsTrue(ThreadPoolNative.SetMaxThreads(1));
-            Assert.AreEqual(1, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads));
-            Assert.IsTrue(ThreadPoolNative.SetMaxThreads(max));
+            try
+            {
+                Assert.IsFalse(ThreadPoolNative.SetMaxThreads(0));
+                Assert.IsFalse(ThreadPoolNative.SetMaxThreads(-1));
+                Assert.IsFalse(ThreadPoolNative.SetMaxThreads(1000));
+                Assert.IsTrue(ThreadPoolNative.SetMaxThreads(1));
+                Assert.AreEqual(1, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads));
+            }
+            finally
+            {
+                ThreadPoolNative.SetMaxThreads(max);
+            }
+
             Assert.AreEqual(max, ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads));
         }
 
