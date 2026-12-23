@@ -212,6 +212,49 @@ namespace NFUnitTestThread
         }
 
         [TestMethod]
+        public void LoweredLimitCountsAllBusyWorkers()
+        {
+            int max = ThreadPoolNative.GetInfo(ThreadPoolNative.InfoMaxThreads);
+
+            if (max < 2)
+            {
+                return;
+            }
+
+            ManualResetEvent first = new ManualResetEvent(false);
+            ManualResetEvent second = new ManualResetEvent(false);
+            ManualResetEvent ran = new ManualResetEvent(false);
+
+            try
+            {
+                ThreadPoolNative.Enqueue(new Work(delegate (object s) { first.WaitOne(20000, false); }), null);
+                ThreadPoolNative.Enqueue(new Work(delegate (object s) { second.WaitOne(20000, false); }), null);
+
+                Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, 2));
+                Assert.IsTrue(ThreadPoolNative.SetMaxThreads(1));
+
+                ThreadPoolNative.Enqueue(new Work(delegate (object s) { ran.Set(); }), null);
+
+                first.Set();
+                Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, 1));
+
+                Assert.IsFalse(ran.WaitOne(300, false));
+
+                second.Set();
+
+                Assert.IsTrue(ran.WaitOne(10000, false));
+            }
+            finally
+            {
+                first.Set();
+                second.Set();
+                ThreadPoolNative.SetMaxThreads(max);
+            }
+
+            Assert.IsTrue(WaitFor(ThreadPoolNative.InfoBusyThreads, 0));
+        }
+
+        [TestMethod]
         public void WorkerSurvivesUnhandledException()
         {
             ManualResetEvent done = new ManualResetEvent(false);
