@@ -25,7 +25,7 @@ When adding or removing files, review the shared-source glob and exclusions in t
 The build and emulator-based test workflow is supported on Windows. Restore requires a feed containing the pinned nanoFramework SDK and its dependencies. CI is Azure Pipelines (`azure-pipelines.yml`), not GitHub Actions.
 
 ```powershell
-msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
+msbuild nanoFramework.CoreLibrary.slnx /restore /p:Configuration=Release /p:Platform="Any CPU"
 ```
 
 Tests run on the **nanoCLR Win32 emulator** with the .NET 10 SDK. Run a single suite:
