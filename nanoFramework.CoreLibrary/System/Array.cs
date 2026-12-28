@@ -424,6 +424,11 @@ namespace System
             {
                 get
                 {
+                    if (_index < _startIndex || _index >= _endIndex)
+                    {
+                        throw new InvalidOperationException();
+                    }
+
                     return _array.GetValue(_index % _arrayLength);
                 }
             }
