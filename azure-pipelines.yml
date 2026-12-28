@@ -38,7 +38,7 @@ resources:
 extends:
   template: azure-pipelines-templates/v2/class-lib-pipeline.yml@templates
   parameters:
-    solution: 'nanoFramework.CoreLibrary.sln'
+    solution: 'nanoFramework.CoreLibrary.slnx'
 
     packages:
       - project: 'nanoFramework.CoreLibrary\CoreLibrary.csproj'

@@ -55,7 +55,7 @@ Tests/                           # Unit tests (one folder per test suite)
 
 nanoFramework.TestFramework/     # Git submodule: test framework source
 azure-pipelines.yml              # CI/CD pipeline (Azure Pipelines, Windows)
-nanoFramework.CoreLibrary.sln    # Main solution (library + tests)
+nanoFramework.CoreLibrary.slnx   # Main solution (library + tests)
 nanoFramework.CoreLibrary.Benchmarks.sln  # Benchmarks solution
 version.json                     # Nerdbank.GitVersioning configuration
 ```
@@ -70,7 +70,7 @@ version.json                     # Nerdbank.GitVersioning configuration
 ### Building
 ```powershell
 # Restore and build the solution (Release)
-msbuild nanoFramework.CoreLibrary.sln /restore /p:Configuration=Release /p:Platform="Any CPU"
+msbuild nanoFramework.CoreLibrary.slnx /restore /p:Configuration=Release /p:Platform="Any CPU"
 
 # Build only CoreLibrary (Debug)
 msbuild nanoFramework.CoreLibrary\CoreLibrary.csproj /restore /p:Configuration=Debug
@@ -164,7 +164,7 @@ CI runs on **Azure Pipelines** (`azure-pipelines.yml`), not GitHub Actions. Ther
 
 The pipeline stages:
 1. `Prepare_Release` (only with the `StartReleaseCandidate` variable): prepares a release candidate
-2. `Build`: builds `nanoFramework.CoreLibrary.sln` on Windows, runs all unit tests with the nanoCLR emulator and packs two NuGet packages. A PR description with `[tested against nanoframework/nf-interpreter#N]` runs the tests with the nanoCLR built by that nf-interpreter PR
+2. `Build`: builds `nanoFramework.CoreLibrary.slnx` on Windows, runs all unit tests with the nanoCLR emulator and packs two NuGet packages. A PR description with `[tested against nanoframework/nf-interpreter#N]` runs the tests with the nanoCLR built by that nf-interpreter PR
 3. `Release_Publish` (`develop` and `main`, not on PRs): signs the packages, pushes them to NuGet and Azure Artifacts and creates the GitHub release
 4. `Update_Dependents`: updates dependent repositories and the VS extension, on a version tag, with the `UPDATE_DEPENDENTS` variable or a `main` or `develop` commit flagged with `***UPDATE_DEPENDENTS***`
 5. `Report_Build_Failure`: notifies Discord when a stage fails
