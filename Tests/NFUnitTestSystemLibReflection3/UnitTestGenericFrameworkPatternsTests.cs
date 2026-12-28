@@ -19,6 +19,16 @@ namespace NFUnitTestSystemLib
             }
         }
 
+        public class ThrowingStaticConstructor<T>
+        {
+            public static int Value = Fail();
+
+            private static int Fail()
+            {
+                throw new SameAssemblyException("static constructor");
+            }
+        }
+
         public class Source<T> : IEnumerable<T>
         {
             private readonly T[] _items;
@@ -164,6 +174,24 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(caught);
         }
 
+        [TestMethod]
+        public void StaticConstructorThrowingAtTryStart_IsCaughtByTheTry()
+        {
+            Assert.IsTrue(ReadFailsInTry<string>());
+        }
+
+        [TestMethod]
+        public void ExceptionFromHelperBeforeTry_DoesNotRunFinally()
+        {
+            _finallyRuns = 0;
+
+            Assert.ThrowsException(typeof(SameAssemblyException), () => RunWithFinally(null));
+            Assert.AreEqual(0, _finallyRuns);
+
+            RunWithFinally(() => { });
+            Assert.AreEqual(1, _finallyRuns);
+        }
+
         private static object Box<T>(T value)
         {
             object boxed = value;
@@ -268,6 +296,38 @@ namespace NFUnitTestSystemLib
             }
             catch (T)
             {
+            }
+        }
+
+        private static bool ReadFailsInTry<T>()
+        {
+            try
+            {
+                _sink = ThrowingStaticConstructor<T>.Value;
+            }
+            catch (Exception)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private static int _sink;
+
+        private static int _finallyRuns;
+
+        private static void RunWithFinally(Action action)
+        {
+            EnsureNotNull(action);
+
+            try
+            {
+                action();
+            }
+            finally
+            {
+                _finallyRuns++;
             }
         }
 
