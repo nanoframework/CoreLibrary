@@ -121,6 +121,8 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull(AsEnumerableOf<int>(numbers));
             Assert.IsNull(AsEnumerableOf<string>(numbers));
             Assert.AreEqual(2, CountOf<string>(new string[] { "a", "b" }));
+            Assert.AreEqual(6, Sum(direct));
+            Assert.AreEqual("ab", Join(new string[] { "a", "b" }));
         }
 
         [TestMethod]
@@ -178,6 +180,17 @@ namespace NFUnitTestSystemLib
         public void StaticConstructorThrowingAtTryStart_IsCaughtByTheTry()
         {
             Assert.IsTrue(ReadFailsInTry<string>());
+        }
+
+        [TestMethod]
+        public void Run_NonNullAction_CatchesTypeParameterOnly()
+        {
+            Run<ArgumentException>(() => { throw new ArgumentException("x"); });
+            Run<Exception>(() => { throw new SameAssemblyException("y"); });
+
+            Assert.ThrowsException(
+                typeof(InvalidOperationException),
+                () => Run<ArgumentException>(() => { throw new InvalidOperationException(); }));
         }
 
         [TestMethod]
