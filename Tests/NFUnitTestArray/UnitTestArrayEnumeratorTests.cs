@@ -64,17 +64,17 @@ namespace NFUnitTestArray
         public void ArrayEnumerator_EnumeratesAllElements()
         {
             int[] array = new int[] { 3, 5, 7 };
-            int sum = 0;
-            int count = 0;
 
-            foreach (int item in array)
-            {
-                sum += item;
-                count++;
-            }
+            // foreach over an array compiles to an indexed loop: go through IEnumerator to exercise Current
+            IEnumerator enumerator = array.GetEnumerator();
 
-            Assert.AreEqual(3, count);
-            Assert.AreEqual(15, sum);
+            Assert.IsTrue(enumerator.MoveNext());
+            Assert.AreEqual(3, (int)enumerator.Current);
+            Assert.IsTrue(enumerator.MoveNext());
+            Assert.AreEqual(5, (int)enumerator.Current);
+            Assert.IsTrue(enumerator.MoveNext());
+            Assert.AreEqual(7, (int)enumerator.Current);
+            Assert.IsFalse(enumerator.MoveNext());
         }
 
         [TestMethod]
