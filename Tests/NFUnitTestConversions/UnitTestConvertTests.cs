@@ -97,16 +97,16 @@ namespace NFUnitTestConversions
             int actualNumber = -12;
             sbyte value_sb = Convert.ToSByte(number);
             Assert.AreEqual(value_sb, (sbyte)actualNumber);
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Convert.ToByte(number); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Convert.ToByte(number); });
             short value_s16 = Convert.ToInt16(number);
             Assert.AreEqual(value_s16, (short)actualNumber);
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Convert.ToUInt16(number); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Convert.ToUInt16(number); });
             int value_s32 = Convert.ToInt32(number);
             Assert.AreEqual(value_s32, actualNumber);
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Convert.ToUInt32(number); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Convert.ToUInt32(number); });
             long value_s64 = Convert.ToInt32(number);
             Assert.AreEqual(value_s64, actualNumber);
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Convert.ToUInt64(number); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Convert.ToUInt64(number); });
         }
 
         [TestMethod]

@@ -152,11 +152,9 @@ namespace NFUnitTestClasses
         [TestMethod]
         public void Nesting_OverLimit_Closed_StaticFieldAccessThrows()
         {
-            Assert.ThrowsException(
-                typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () => IdentityCounterJ<IdentityInner<IdentityInner<IdentityInner<IdentityInner<int>>>>>.Count = 1);
-            Assert.ThrowsException(
-                typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () =>
                 {
                     int count = IdentityCounterJ<IdentityInner<IdentityInner<IdentityInner<IdentityInner<string>>>>>.Count;
@@ -166,8 +164,7 @@ namespace NFUnitTestClasses
         [TestMethod]
         public void Nesting_OverLimit_ThroughGenericMethod_StaticFieldAccessThrows()
         {
-            Assert.ThrowsException(
-                typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () => IdentityMethods.TouchOverLimitHolder<IdentityInner<IdentityInner<IdentityInner<IdentityInner<int>>>>>());
             Assert.AreEqual(0, IdentityCctorRuns.OverLimit);
         }
@@ -422,8 +419,7 @@ namespace NFUnitTestClasses
         [TestMethod]
         public void RuntimeClosed_OverLimit_CreateThrows()
         {
-            Assert.ThrowsException(
-                typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () => new IdentityRuntimeOverLimit<IdentityInner<int>>().Touch());
         }
     }

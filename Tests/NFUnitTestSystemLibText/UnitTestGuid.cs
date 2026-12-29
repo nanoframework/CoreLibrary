@@ -83,7 +83,7 @@ namespace NFUnitTestSystemLib
                 size = random.Next(100);
             }
             byte[] guidNot16 = GetRandomBytes(size);
-            Assert.ThrowsException(typeof(ArgumentException), () => { Guid myGuid1 = new Guid(guidNot16); });
+            Assert.ThrowsExactly<ArgumentException>(() => { Guid myGuid1 = new Guid(guidNot16); });
         }
 
         [TestMethod]
@@ -96,7 +96,7 @@ namespace NFUnitTestSystemLib
             ///
 
             byte[] nullByte = null;
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { Guid myGuid1 = new Guid(nullByte); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { Guid myGuid1 = new Guid(nullByte); });
         }
 
         public static Guid GetGuid()
@@ -394,8 +394,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Ctor_NullByteArray_ThrowsArgumentNullException()
         {
-            Assert.ThrowsException(
-                typeof(ArgumentNullException),
+            Assert.ThrowsExactly<ArgumentNullException>(
                 () => new Guid((byte[])null));
         }
 
@@ -404,8 +403,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Ctor_InvalidLengthByteArray_ThrowsArgumentException(int length)
         {
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                 () => new Guid(new byte[length]));
         }
 

@@ -156,8 +156,8 @@ namespace NFUnitTestSystemLib
 
             Assert.IsTrue(o is CiWithArgument);
             Assert.AreEqual(7, ((CiWithArgument)o).X);
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => constructor.Invoke(null));
-            Assert.ThrowsException(typeof(ArgumentException), () => constructor.Invoke(new object[] { "x" }));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => constructor.Invoke(null));
+            Assert.ThrowsExactly<ArgumentException>(() => constructor.Invoke(new object[] { "x" }));
         }
 
         [TestMethod]
@@ -250,8 +250,8 @@ namespace NFUnitTestSystemLib
         {
             object boxed = new CiParameterless();
 
-            Assert.ThrowsException(typeof(TargetException), () => Constructor(typeof(CiWithArgument), typeof(int)).Invoke(boxed, new object[] { 1 }));
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => Constructor(typeof(CiWithArgument), typeof(int)).Invoke(new CiWithArgument(1), new object[0]));
+            Assert.ThrowsExactly<TargetException>(() => Constructor(typeof(CiWithArgument), typeof(int)).Invoke(boxed, new object[] { 1 }));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => Constructor(typeof(CiWithArgument), typeof(int)).Invoke(new CiWithArgument(1), new object[0]));
         }
 
         [TestMethod]
@@ -259,8 +259,8 @@ namespace NFUnitTestSystemLib
         {
             ConstructorInfo constructor = Constructor(typeof(CiClass), typeof(int));
 
-            Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(null, new object[] { 2 }));
-            Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(new CiOther(), new object[] { 2 }));
+            Assert.ThrowsExactly<TargetException>(() => constructor.Invoke(null, new object[] { 2 }));
+            Assert.ThrowsExactly<TargetException>(() => constructor.Invoke(new CiOther(), new object[] { 2 }));
         }
 
         [TestMethod]

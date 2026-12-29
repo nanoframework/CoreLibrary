@@ -62,7 +62,7 @@ namespace NFUnitTestSystemLib
             Assembly assm1 = Assembly.Load("mscorlib, Version=" + v);
             Assert.IsNotNull(assm1);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { Assembly assm2 = Assembly.Load("mscorlib, <THIS SHOULD NOT BE HERE>,Version=" + v); });
+            Assert.ThrowsExactly<ArgumentException>(() => { Assembly assm2 = Assembly.Load("mscorlib, <THIS SHOULD NOT BE HERE>,Version=" + v); });
 
             // Test for extra parameters after assembly version.  The assembly version parser needs to handle this
             // because the VS debugger will identify in CultureInfo and PublicKeyToken when debugging.

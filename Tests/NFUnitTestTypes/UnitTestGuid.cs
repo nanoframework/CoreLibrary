@@ -88,7 +88,7 @@ namespace NFUnitTestTypes
         public void Guid_CompareTo_InvalidType_Throws()
         {
             Guid g1 = Guid.NewGuid();
-            Assert.ThrowsException(typeof(ArgumentException), () =>
+            Assert.ThrowsExactly<ArgumentException>(() =>
             {
                 g1.CompareTo("not a guid");
             });
@@ -126,7 +126,7 @@ namespace NFUnitTestTypes
         [TestMethod]
         public void Guid_Constructor_String_Invalid_Throws()
         {
-            Assert.ThrowsException(typeof(ArgumentException), () =>
+            Assert.ThrowsExactly<ArgumentException>(() =>
             {
                 Guid g = new Guid("invalid-guid");
             });

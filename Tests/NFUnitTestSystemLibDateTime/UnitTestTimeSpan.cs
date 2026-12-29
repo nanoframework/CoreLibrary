@@ -1264,7 +1264,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string format in formats)
             {
-                Assert.ThrowsException(typeof(NotSupportedException), () => OutputHelper.WriteLine(value.ToString(format)), $"format '{format}'");
+                Assert.ThrowsExactly<NotSupportedException>(() => OutputHelper.WriteLine(value.ToString(format)), $"format '{format}'");
             }
         }
 
@@ -1395,7 +1395,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string input in inputs)
             {
-                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.ThrowsExactly<FormatException>(() => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
                 Assert.IsFalse(TimeSpan.TryParse(input, out TimeSpan result), $"TryParse '{input}'");
                 Assert.AreEqual(0L, result.Ticks, $"TryParse result '{input}'");
             }
@@ -1424,7 +1424,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string input in inputs)
             {
-                Assert.ThrowsException(typeof(OverflowException), () => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.ThrowsExactly<OverflowException>(() => OutputHelper.WriteLine(TimeSpan.Parse(input).ToString()), $"Parse '{input}'");
                 Assert.IsFalse(TimeSpan.TryParse(input, out TimeSpan result), $"TryParse '{input}'");
                 Assert.AreEqual(0L, result.Ticks, $"TryParse result '{input}'");
             }
@@ -1433,7 +1433,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Parse_Null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => OutputHelper.WriteLine(TimeSpan.Parse(null).ToString()));
+            Assert.ThrowsExactly<ArgumentNullException>(() => OutputHelper.WriteLine(TimeSpan.Parse(null).ToString()));
             Assert.IsFalse(TimeSpan.TryParse(null, out TimeSpan result));
             Assert.AreEqual(0L, result.Ticks);
         }
@@ -1445,7 +1445,7 @@ namespace NFUnitTestSystemLib
             TimeSpan longer = new TimeSpan(2, 0, 0);
             object boxed = shorter;
 
-            Assert.ThrowsException(typeof(ArgumentException), () => OutputHelper.WriteLine(shorter.CompareTo((object)1).ToString()));
+            Assert.ThrowsExactly<ArgumentException>(() => OutputHelper.WriteLine(shorter.CompareTo((object)1).ToString()));
             Assert.AreEqual(1, shorter.CompareTo((object)null));
             Assert.AreEqual(-1, shorter.CompareTo(longer));
             Assert.AreEqual(1, longer.CompareTo(shorter));
@@ -1482,11 +1482,11 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Constructor_OverflowThrows()
         {
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, 0, 0, 0).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MinValue, 0, 0, 0).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(10675200, 0, 0, 0).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(10675199, 2, 48, 5, 478).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, int.MaxValue, int.MaxValue).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, 0, 0, 0).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new TimeSpan(int.MinValue, 0, 0, 0).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new TimeSpan(10675200, 0, 0, 0).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new TimeSpan(10675199, 2, 48, 5, 478).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new TimeSpan(int.MaxValue, int.MaxValue, int.MaxValue).ToString()));
 
             Assert.AreEqual(9223372036854770000L, new TimeSpan(10675199, 2, 48, 5, 477).Ticks);
             Assert.AreEqual(36000000000000000L, new TimeSpan(1000000, 0, 0).Ticks);

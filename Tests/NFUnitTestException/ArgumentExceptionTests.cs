@@ -44,13 +44,13 @@ namespace NFUnitTestException
         [TestMethod]
         public void ThrowIfNullOrEmpty_throws_ArgumentException_if_empty_string()
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => ArgumentException.ThrowIfNullOrEmpty(string.Empty));
+            Assert.ThrowsExactly<ArgumentException>(() => ArgumentException.ThrowIfNullOrEmpty(string.Empty));
         }
 
         [TestMethod]
         public void ThrowIfNullOrEmpty_throws_ArgumentNullException_if_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ArgumentException.ThrowIfNullOrEmpty(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ArgumentException.ThrowIfNullOrEmpty(null));
         }
     }
 }

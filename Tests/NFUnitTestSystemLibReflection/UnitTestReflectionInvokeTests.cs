@@ -9,6 +9,12 @@ using nanoFramework.TestFramework;
 
 namespace NFUnitTestSystemLib
 {
+    // generic interface that no array implements
+    public interface ITestContract<T>
+    {
+        void Handle(T value);
+    }
+
     [TestClass]
     public class UnitTestReflectionInvokeTests
     {
@@ -21,7 +27,7 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo mi = Target(method);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { arg }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { arg }); });
         }
 
         private static void AssertInvokeAccepted(string method, object arg)
@@ -115,10 +121,10 @@ namespace NFUnitTestSystemLib
             MethodInfo refFoo = Target("TakesRefFoo");
             MethodInfo refInt = Target("TakesRefInt");
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => { refFoo.Invoke(null, new object[] { new Foo() }); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { refFoo.Invoke(null, new object[] { "not a Foo" }); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { refFoo.Invoke(null, new object[] { null }); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { refInt.Invoke(null, new object[] { 1 }); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { refFoo.Invoke(null, new object[] { new Foo() }); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { refFoo.Invoke(null, new object[] { "not a Foo" }); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { refFoo.Invoke(null, new object[] { null }); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { refInt.Invoke(null, new object[] { 1 }); });
         }
 
         [TestMethod]
@@ -127,9 +133,9 @@ namespace NFUnitTestSystemLib
             MethodInfo instance = typeof(Foo).GetMethod("Instance");
             MethodInfo onInterface = typeof(IBase).GetMethod("OnBase");
 
-            Assert.ThrowsException(typeof(TargetException), () => { instance.Invoke("not a Foo", new object[0]); });
-            Assert.ThrowsException(typeof(TargetException), () => { instance.Invoke(new int[1], new object[0]); });
-            Assert.ThrowsException(typeof(TargetException), () => { onInterface.Invoke(new Foo(), new object[0]); });
+            Assert.ThrowsExactly<TargetException>(() => { instance.Invoke("not a Foo", new object[0]); });
+            Assert.ThrowsExactly<TargetException>(() => { instance.Invoke(new int[1], new object[0]); });
+            Assert.ThrowsExactly<TargetException>(() => { onInterface.Invoke(new Foo(), new object[0]); });
 
             Assert.AreEqual(1, (int)instance.Invoke(new Foo(), new object[0]));
             Assert.AreEqual(1, (int)instance.Invoke(new FooChild(), new object[0]));
@@ -142,8 +148,8 @@ namespace NFUnitTestSystemLib
             ConstructorInfo withFoo = typeof(CtorTarget).GetConstructor(new Type[] { typeof(Foo) });
             ConstructorInfo withArray = typeof(CtorTarget).GetConstructor(new Type[] { typeof(Foo[]) });
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { withFoo.Invoke(new object[] { "not a Foo" }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { withArray.Invoke(new object[] { new int[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { withFoo.Invoke(new object[] { "not a Foo" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { withArray.Invoke(new object[] { new int[1] }); });
 
             Assert.IsNotNull(withFoo.Invoke(new object[] { new Foo() }));
             Assert.IsNotNull(withFoo.Invoke(new object[] { null }));
@@ -183,7 +189,7 @@ namespace NFUnitTestSystemLib
 
         private static void AssertSetValueRejected(FieldInfo field, object holder, object value)
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => { field.SetValue(holder, value); });
+            Assert.ThrowsExactly<ArgumentException>(() => { field.SetValue(holder, value); });
         }
 
         [TestMethod]
@@ -214,10 +220,10 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull((ICollection)array);
             Assert.IsNotNull((IEnumerable)array);
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (string)array; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (Foo)array; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (object[])array; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (int[][])array; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (string)array; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (Foo)array; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (object[])array; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (int[][])array; });
         }
 
         [TestMethod]
@@ -304,7 +310,7 @@ namespace NFUnitTestSystemLib
 
             source[2] = new int[1];
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { Array.Copy(source, destination, 3); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { Array.Copy(source, destination, 3); });
         }
 
         [TestMethod]
@@ -315,8 +321,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new G<int>(), "x" }));
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { null, "x" }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new G<int>(), new Foo() }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new G<int>(), new int[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new G<int>(), new Foo() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new G<int>(), new int[1] }); });
         }
 
         [TestMethod]
@@ -326,7 +332,7 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull(mi.Invoke(null, new object[] { "x" }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new Foo() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new Foo() }); });
         }
 
         [TestMethod]
@@ -336,7 +342,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new G<G<int>>(), "x" }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new G<G<int>>(), new Foo() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new G<G<int>>(), new Foo() }); });
         }
 
         [TestMethod]
@@ -347,8 +353,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new G<int>() }));
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { "x" }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new Foo() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new Foo() }); });
         }
 
         [TestMethod]
@@ -359,7 +365,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new G<int>[1] }));
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new int[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new int[1] }); });
         }
 
         [TestMethod]
@@ -392,9 +398,9 @@ namespace NFUnitTestSystemLib
             MethodInfo onMethod = typeof(GenericTargets).GetMethod("TakesMethodT");
 
             Assert.AreEqual(1, (int)onType.Invoke(new G<int>(), new object[] { 5 }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { onType.Invoke(new G<int>(), new object[] { "x" }); });
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { onMethod.Invoke(null, new object[] { 5 }); });
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { onMethod.Invoke(null, new object[] { null }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { onType.Invoke(new G<int>(), new object[] { "x" }); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { onMethod.Invoke(null, new object[] { 5 }); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { onMethod.Invoke(null, new object[] { null }); });
         }
 
         [TestMethod]
@@ -403,10 +409,10 @@ namespace NFUnitTestSystemLib
             MethodInfo mi = typeof(G<int>).GetMethod("TakesTArray");
 
             Assert.AreEqual(1, (int)mi.Invoke(new G<int>(), new object[] { new int[1] }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(new G<int>(), new object[] { new string[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(new G<int>(), new object[] { new string[1] }); });
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(new G<int>(), new object[] { "x" }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(new G<int>(), new object[] { new Foo() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(new G<int>(), new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(new G<int>(), new object[] { new Foo() }); });
         }
 
         [TestMethod]
@@ -414,8 +420,8 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo instance = typeof(G<int>).GetMethod("Instance");
 
-            Assert.ThrowsException(typeof(TargetException), () => { instance.Invoke("not a G", new object[0]); });
-            Assert.ThrowsException(typeof(TargetException), () => { instance.Invoke(new Foo(), new object[0]); });
+            Assert.ThrowsExactly<TargetException>(() => { instance.Invoke("not a G", new object[0]); });
+            Assert.ThrowsExactly<TargetException>(() => { instance.Invoke(new Foo(), new object[0]); });
 
             Assert.AreEqual(1, (int)instance.Invoke(new G<int>(), new object[0]));
         }
@@ -433,7 +439,7 @@ namespace NFUnitTestSystemLib
         {
             object array = new int[1];
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (ITestContract<int>)array; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (ITestContract<int>)array; });
         }
 
         [TestMethod]

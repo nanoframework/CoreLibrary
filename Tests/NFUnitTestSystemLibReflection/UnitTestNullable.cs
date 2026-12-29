@@ -18,11 +18,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(n.HasValue);
 
             // TODO replace with Assert.ThrowsException<InvalidOperationException> when available
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => _ = n.Value);
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => _ = (int)n);
 
             Assert.IsNull(n);
@@ -74,8 +72,7 @@ namespace NFUnitTestSystemLib
 
             nullable = null;
             // TODO replace with Assert.Throws<InvalidOperationException>(() => (int)nullable); when available
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => _ = (int)nullable);
         }
 
@@ -91,8 +88,7 @@ namespace NFUnitTestSystemLib
         public static void GetUnderlyingType_NullType_ThrowsArgumentNullException()
         {
             // TODO replace with Assert.Throws<ArgumentNullException>("nullableType", () => Nullable.GetUnderlyingType(null)); when available
-            Assert.ThrowsException(
-                typeof(ArgumentNullException),
+            Assert.ThrowsExactly<ArgumentNullException>(
                 () => Nullable.GetUnderlyingType(null)
             );
         }

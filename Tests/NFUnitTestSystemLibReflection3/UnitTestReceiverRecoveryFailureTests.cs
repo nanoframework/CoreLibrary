@@ -114,13 +114,13 @@ namespace ReceiverRecoveryTypes
         [TestMethod]
         public void OverLimitBase_FromGenericCaller_DoesNotUseCallerArguments()
         {
-            Assert.ThrowsException(typeof(NotSupportedException), () => new GenericCaller<string>().CallPlain(new GdNested4()));
+            Assert.ThrowsExactly<NotSupportedException>(() => new GenericCaller<string>().CallPlain(new GdNested4()));
         }
 
         [TestMethod]
         public void OverLimitBase_FromNonGenericCaller_Throws()
         {
-            Assert.ThrowsException(typeof(NotSupportedException), () => ((IGdPlain)new GdNested4()).G());
+            Assert.ThrowsExactly<NotSupportedException>(() => ((IGdPlain)new GdNested4()).G());
         }
 
         [TestMethod]
@@ -132,7 +132,7 @@ namespace ReceiverRecoveryTypes
         [TestMethod]
         public void OverLimitBase_DelegateOverInheritedMethod_Throws()
         {
-            Assert.ThrowsException(typeof(NotSupportedException), () =>
+            Assert.ThrowsExactly<NotSupportedException>(() =>
             {
                 Func<string> d = new GdNested4().G;
                 d();
@@ -149,21 +149,21 @@ namespace ReceiverRecoveryTypes
         public void OverLimitBase_MethodNotInlined_FromGenericCaller_Throws()
         {
             Assert.AreEqual("GdBox`1GdBox`1", new GenericCaller<string>().CallLooping(new LoopingBaseThreeDeep()));
-            Assert.ThrowsException(typeof(NotSupportedException), () => new GenericCaller<string>().CallLooping(new LoopingBaseFourDeep()));
+            Assert.ThrowsExactly<NotSupportedException>(() => new GenericCaller<string>().CallLooping(new LoopingBaseFourDeep()));
         }
 
         [TestMethod]
         public void OverLimitBase_VirtualToString_Throws()
         {
             Assert.AreEqual("GdBox`1", new GenericCaller<string>().CallToString(new ToStringBaseThreeDeep()));
-            Assert.ThrowsException(typeof(NotSupportedException), () => new GenericCaller<string>().CallToString(new ToStringBaseFourDeep()));
+            Assert.ThrowsExactly<NotSupportedException>(() => new GenericCaller<string>().CallToString(new ToStringBaseFourDeep()));
         }
 
         [TestMethod]
         public void OverLimitBase_DelegateOverInterfaceMethod_Throws()
         {
             Assert.AreEqual("GdBox`1", new GenericCaller<string>().CallDelegate(new GdNested3()));
-            Assert.ThrowsException(typeof(NotSupportedException), () => new GenericCaller<string>().CallDelegate(new GdNested4()));
+            Assert.ThrowsExactly<NotSupportedException>(() => new GenericCaller<string>().CallDelegate(new GdNested4()));
         }
 
         [TestMethod]
@@ -175,7 +175,7 @@ namespace ReceiverRecoveryTypes
         [TestMethod]
         public void DeepHierarchy_BeyondTheSearchLimit_Throws()
         {
-            Assert.ThrowsException(typeof(NotSupportedException), () => ((IGd<int>)new Deep33<int>()).G());
+            Assert.ThrowsExactly<NotSupportedException>(() => ((IGd<int>)new Deep33<int>()).G());
         }
     }
 }

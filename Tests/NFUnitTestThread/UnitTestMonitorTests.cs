@@ -124,7 +124,7 @@ namespace NFUnitTestThread
             ///
             // Verify SynchronizationLockException exception is thrown
             // Calling Monitor.Exit without first calling Monitor.Enter should throw an exception
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(locker1); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(locker1); });
         }
 
         [TestMethod]
@@ -138,7 +138,7 @@ namespace NFUnitTestThread
 
             // verify ArgumentNullException exception is thrown 
             // Calling Monitor.Enter passing null reference parameter should throw exception
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { Monitor.Enter(null); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { Monitor.Enter(null); });
 
         }
 
@@ -152,7 +152,7 @@ namespace NFUnitTestThread
             ///
             // verify ArgumentNullException exception is thrown 
             // Calling Monitor.Exit passing 'null' reference parameter should throw exception
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { Monitor.Exit(null); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { Monitor.Exit(null); });
         }
 
         static ManualResetEvent flag = new ManualResetEvent(false);
@@ -357,7 +357,7 @@ namespace NFUnitTestThread
             Assert.AreEqual(3, holder.Get());
 
             // fully released, so one more Exit has to throw
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(holder); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(holder); });
         }
 
         [TestMethod]
@@ -367,7 +367,7 @@ namespace NFUnitTestThread
             // a lock pointer would make this look locked instead of throwing.
             GenericHolder<int> holder = new GenericHolder<int>(0);
 
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(holder); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(holder); });
         }
 
         [TestMethod]
@@ -426,8 +426,8 @@ namespace NFUnitTestThread
             Monitor.Enter(first);
 
             // neither of the other two is owned, so releasing them has to throw
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(second); });
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(other); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(second); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(other); });
 
             Monitor.Exit(first);
 
@@ -473,7 +473,7 @@ namespace NFUnitTestThread
             }
 
             Assert.AreEqual(1, numbers[0]);
-            Assert.ThrowsException(typeof(Exception), () => { Monitor.Exit(numbers); });
+            Assert.ThrowsExactly<Exception>(() => { Monitor.Exit(numbers); });
         }
 
         [TestMethod]

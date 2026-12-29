@@ -84,9 +84,9 @@ namespace NFUnitTestSystemLib
         {
             System.Collections.Generic.ICollection<string> collection = new string[] { "a" };
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => collection.Add("b"));
-            Assert.ThrowsException(typeof(NotSupportedException), () => collection.Clear());
-            Assert.ThrowsException(typeof(NotSupportedException), () => collection.Remove("a"));
+            Assert.ThrowsExactly<NotSupportedException>(() => collection.Add("b"));
+            Assert.ThrowsExactly<NotSupportedException>(() => collection.Clear());
+            Assert.ThrowsExactly<NotSupportedException>(() => collection.Remove("a"));
         }
 
         [TestMethod]
@@ -95,8 +95,8 @@ namespace NFUnitTestSystemLib
             System.Collections.Generic.ICollection<int> collection = new int[] { 1, 2 };
             int[] destination = new int[2];
 
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => collection.CopyTo(destination, -1));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => collection.CopyTo(destination, 1));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => collection.CopyTo(destination, -1));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => collection.CopyTo(destination, 1));
 
             // nothing is copied when the destination is too small
             Assert.AreEqual(0, destination[1]);
@@ -153,12 +153,12 @@ namespace NFUnitTestSystemLib
             System.Collections.Generic.IEnumerator<string> enumerator =
                 ((System.Collections.Generic.IEnumerable<string>)new string[] { "a" }).GetEnumerator();
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { _ = enumerator.Current; });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { _ = enumerator.Current; });
 
             Assert.IsTrue(enumerator.MoveNext());
             Assert.IsFalse(enumerator.MoveNext());
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { _ = enumerator.Current; });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { _ = enumerator.Current; });
         }
 
         [TestMethod]

@@ -348,8 +348,8 @@ namespace NFUnitTestThread
         [TestMethod]
         public void RejectsInvalidCallbacks()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ThreadPoolNative.Enqueue(null, null));
-            Assert.ThrowsException(typeof(ArgumentException), () => ThreadPoolNative.Enqueue(new object(), null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ThreadPoolNative.Enqueue(null, null));
+            Assert.ThrowsExactly<ArgumentException>(() => ThreadPoolNative.Enqueue(new object(), null));
         }
     }
 }

@@ -44,8 +44,7 @@ namespace NFUnitTestSystemLibReflection3
 
             Assert.IsTrue(many is GenericWith15Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int>);
             Assert.IsFalse(many is GenericWith15Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>);
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => { var other = (GenericWith15Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>)many; });
 
             Assert.IsTrue(box is NestableBox<NestableBox<NestableBox<NestableBox<int>>>>);
@@ -59,17 +58,13 @@ namespace NFUnitTestSystemLibReflection3
         {
             object many = new GenericWith16Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int>();
 
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => Assert.IsFalse(many is GenericWith16Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => { var other = (GenericWith16Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>)many; });
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => GenericCastHelper.Is<GenericWith16Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>>(many));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => GenericCastHelper.Cast<GenericWith16Arguments<int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, string>>(many));
         }
 
@@ -78,8 +73,8 @@ namespace NFUnitTestSystemLibReflection3
         {
             object box = new NestableBox<NestableBox<NestableBox<NestableBox<string>>>>();
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => GenericCastHelper.Is<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>>(box));
-            Assert.ThrowsException(typeof(NotSupportedException), () => GenericCastHelper.Cast<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>>(box));
+            Assert.ThrowsExactly<NotSupportedException>(() => GenericCastHelper.Is<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>>(box));
+            Assert.ThrowsExactly<NotSupportedException>(() => GenericCastHelper.Cast<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>>(box));
         }
 
         [TestMethod]
@@ -87,14 +82,11 @@ namespace NFUnitTestSystemLibReflection3
         {
             object boxes = new NestableBox<NestableBox<NestableBox<NestableBox<string>>>>[1];
 
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => Assert.IsFalse(boxes is NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>[]));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => GenericCastHelper.Is<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>[]>(boxes));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => GenericCastHelper.Cast<NestableBox<NestableBox<NestableBox<NestableBox<NestableBox<int>>>>>[]>(boxes));
             Assert.IsFalse(boxes is NestableBox<NestableBox<NestableBox<NestableBox<int>>>>[]);
         }
@@ -109,7 +101,7 @@ namespace NFUnitTestSystemLibReflection3
                 sixteen[i] = typeof(int);
             }
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(GenericWith16Arguments<,,,,,,,,,,,,,,,>).MakeGenericType(sixteen));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(GenericWith16Arguments<,,,,,,,,,,,,,,,>).MakeGenericType(sixteen));
 
             Type deep = typeof(int);
 
@@ -120,7 +112,7 @@ namespace NFUnitTestSystemLibReflection3
 
             Type tooDeep = deep;
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(NestableBox<>).MakeGenericType(tooDeep));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(NestableBox<>).MakeGenericType(tooDeep));
         }
     }
 }

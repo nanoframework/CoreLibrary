@@ -141,7 +141,7 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(derived is IVarOut<VarOther>);
             Assert.IsNotNull((IVarOut<VarBase>)derived);
             Assert.IsNull(@base as IVarOut<VarDerived>);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { IVarOut<VarDerived> d = (IVarOut<VarDerived>)@base; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { IVarOut<VarDerived> d = (IVarOut<VarDerived>)@base; });
         }
 
         [TestMethod]
@@ -241,8 +241,7 @@ namespace NFUnitTestSystemLib
             items[1] = new VarCOut<VarBase>();
 
             Assert.IsNotNull(items[0]);
-            Assert.ThrowsException(
-                typeof(ArrayTypeMismatchException),
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(
                 () =>
                 {
                     object[] objects = new IVarOut<VarDerived>[1];
@@ -263,7 +262,7 @@ namespace NFUnitTestSystemLib
             IVarOut<VarBase>[] wide = new IVarOut<VarBase>[1] { new VarCOut<VarBase>() };
             IVarOut<VarDerived>[] narrow = new IVarOut<VarDerived>[1];
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(wide, narrow, 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(wide, narrow, 1));
         }
 
         [TestMethod]
@@ -288,8 +287,8 @@ namespace NFUnitTestSystemLib
             take.Invoke(target, new object[] { new VarCOut<VarBase>() });
 
             Assert.AreEqual(before + 2, VarTake.Count);
-            Assert.ThrowsException(typeof(ArgumentException), () => take.Invoke(target, new object[] { new VarCOut<VarOther>() }));
-            Assert.ThrowsException(typeof(ArgumentException), () => take.Invoke(target, new object[] { new VarCOut<int>() }));
+            Assert.ThrowsExactly<ArgumentException>(() => take.Invoke(target, new object[] { new VarCOut<VarOther>() }));
+            Assert.ThrowsExactly<ArgumentException>(() => take.Invoke(target, new object[] { new VarCOut<int>() }));
         }
 
         [TestMethod]
@@ -301,7 +300,7 @@ namespace NFUnitTestSystemLib
             field.SetValue(target, new VarCOut<VarDerived>());
 
             Assert.IsNotNull(target.Field);
-            Assert.ThrowsException(typeof(ArgumentException), () => field.SetValue(target, new VarCOut<VarOther>()));
+            Assert.ThrowsExactly<ArgumentException>(() => field.SetValue(target, new VarCOut<VarOther>()));
         }
 
         [TestMethod]

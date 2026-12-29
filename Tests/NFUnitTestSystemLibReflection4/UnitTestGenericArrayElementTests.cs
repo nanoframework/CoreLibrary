@@ -17,8 +17,7 @@ namespace NFUnitTestSystemLib
             object value = new ElemCastBox<int>[2];
 
             Assert.IsNotNull((System.Collections.Generic.IEnumerable<ElemCastBox<int>>)value);
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => { _ = (System.Collections.Generic.IEnumerable<ElemCastBox<string>>)value; });
             Assert.IsNotNull((object[])value);
             Assert.IsNotNull((Array)value);
@@ -39,7 +38,7 @@ namespace NFUnitTestSystemLib
             object value = new ElemArrayCastBox<int>[1];
 
             Assert.IsNotNull((ElemArrayCastBox<int>[])value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (ElemArrayCastBox<string>[])value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (ElemArrayCastBox<string>[])value; });
             Assert.IsNull(value as ElemArrayCastBox<string>[]);
             Assert.IsNotNull(value as ElemArrayCastBox<int>[]);
         }
@@ -75,7 +74,7 @@ namespace NFUnitTestSystemLib
             setter.Invoke(instance, new object[] { 5 });
 
             Assert.AreEqual(5, instance.Value);
-            Assert.ThrowsException(typeof(ArgumentException), () => setter.Invoke(instance, new object[] { "x" }));
+            Assert.ThrowsExactly<ArgumentException>(() => setter.Invoke(instance, new object[] { "x" }));
         }
 
         [TestMethod]
@@ -104,7 +103,7 @@ namespace NFUnitTestSystemLib
 
             array[0] = new ElemStoreBox<int>();
 
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => { array[0] = new ElemStoreBox<string>(); });
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => { array[0] = new ElemStoreBox<string>(); });
         }
 
         [TestMethod]
@@ -117,7 +116,7 @@ namespace NFUnitTestSystemLib
             Array.Copy(source, same, 1);
 
             Assert.IsNotNull(same[0]);
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(source, other, 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(source, other, 1));
         }
 
         [TestMethod]
@@ -127,7 +126,7 @@ namespace NFUnitTestSystemLib
 
             jagged[0] = new ElemJaggedStoreBox<string>[1];
 
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => { jagged[0] = new ElemJaggedStoreBox<int>[1]; });
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => { jagged[0] = new ElemJaggedStoreBox<int>[1]; });
         }
 
         [TestMethod]
@@ -140,7 +139,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(typeof(ElemBaseBox<int>[]).IsInstanceOfType(value));
             Assert.IsFalse(value is ElemBaseBox<string>[]);
             Assert.IsFalse(typeof(ElemBaseBox<string>[]).IsInstanceOfType(value));
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (ElemBaseBox<string>[])value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (ElemBaseBox<string>[])value; });
         }
 
         [TestMethod]
@@ -168,7 +167,7 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull(same[1]);
             Assert.IsNotNull(objects[1]);
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(source, other, 2));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(source, other, 2));
         }
 
         [TestMethod]

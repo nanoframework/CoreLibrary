@@ -150,17 +150,16 @@ namespace NFUnitTestSystemLib
             ArgumentException other = new ArgumentException("other");
 
             Assert.IsTrue(object.ReferenceEquals(other, Capture<ArgumentException>(() => { throw other; })));
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => CastTo<SameAssemblyException>(other));
         }
 
         [TestMethod]
         public void ExceptionFromSharedHelper_IsCaughtByCaller()
         {
-            Assert.ThrowsException(typeof(SameAssemblyException), () => Run<Exception>(null));
-            Assert.ThrowsException(typeof(SameAssemblyException), () => Run<SameAssemblyException>(null));
-            Assert.ThrowsException(typeof(SameAssemblyException), () => Run<ArgumentException>(null));
+            Assert.ThrowsExactly<SameAssemblyException>(() => Run<Exception>(null));
+            Assert.ThrowsExactly<SameAssemblyException>(() => Run<SameAssemblyException>(null));
+            Assert.ThrowsExactly<SameAssemblyException>(() => Run<ArgumentException>(null));
 
             bool caught = false;
 
@@ -188,8 +187,7 @@ namespace NFUnitTestSystemLib
             Run<ArgumentException>(() => { throw new ArgumentException("x"); });
             Run<Exception>(() => { throw new SameAssemblyException("y"); });
 
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => Run<ArgumentException>(() => { throw new InvalidOperationException(); }));
         }
 
@@ -198,7 +196,7 @@ namespace NFUnitTestSystemLib
         {
             _finallyRuns = 0;
 
-            Assert.ThrowsException(typeof(SameAssemblyException), () => RunWithFinally(null));
+            Assert.ThrowsExactly<SameAssemblyException>(() => RunWithFinally(null));
             Assert.AreEqual(0, _finallyRuns);
 
             RunWithFinally(() => { });

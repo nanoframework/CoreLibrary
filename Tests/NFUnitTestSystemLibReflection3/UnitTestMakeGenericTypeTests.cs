@@ -112,29 +112,25 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void MakeGenericType_ArgumentErrors()
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Pair<,>).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Pair<,>).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(
                 () => typeof(Pair<,>).MakeGenericType(typeof(int), typeof(int), typeof(int)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Box<>).MakeGenericType(new Type[0]));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(Box<>).MakeGenericType(null));
-            Assert.ThrowsException(
-                typeof(ArgumentNullException),
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Box<>).MakeGenericType(new Type[0]));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(Box<>).MakeGenericType(null));
+            Assert.ThrowsExactly<ArgumentNullException>(
                 () => typeof(Box<>).MakeGenericType(new Type[] { null }));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Box<>).MakeGenericType(typeof(void)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Box<>).MakeGenericType(typeof(void)));
         }
 
         [TestMethod]
         public void MakeGenericType_NotADefinition_Throws()
         {
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => typeof(Box<int>).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => typeof(int).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => typeof(int[]).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => typeof(object).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(() => typeof(int).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<InvalidOperationException>(() => typeof(int[]).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<InvalidOperationException>(() => typeof(object).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => typeof(Box<>).GetGenericArguments()[0].MakeGenericType(typeof(int)));
         }
 
@@ -149,9 +145,9 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(typeof(RequiresClass<>).MakeGenericType(typeof(IMarker)) == typeof(RequiresClass<IMarker>));
             Assert.IsTrue(typeof(RequiresClass<>).MakeGenericType(typeof(int[])) == typeof(RequiresClass<int[]>));
             Assert.IsTrue(typeof(RequiresClass<>).MakeGenericType(typeof(Enum)) == typeof(RequiresClass<Enum>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresClass<>).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresClass<>).MakeGenericType(typeof(int?)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresClass<>).MakeGenericType(typeof(PointStruct)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresClass<>).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresClass<>).MakeGenericType(typeof(int?)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresClass<>).MakeGenericType(typeof(PointStruct)));
         }
 
         [TestMethod]
@@ -160,14 +156,14 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(typeof(RequiresStruct<>).MakeGenericType(typeof(int)) == typeof(RequiresStruct<int>));
             Assert.IsTrue(typeof(RequiresStruct<>).MakeGenericType(typeof(PointStruct)) == typeof(RequiresStruct<PointStruct>));
             Assert.IsTrue(typeof(RequiresStruct<>).MakeGenericType(typeof(DayOfWeek)) == typeof(RequiresStruct<DayOfWeek>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(string)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(int?)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(object)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(ValueType)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(Enum)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresStruct<>).MakeGenericType(typeof(int[])));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Nullable<>).MakeGenericType(typeof(string)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Nullable<>).MakeGenericType(typeof(int?)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(string)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(int?)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(object)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(ValueType)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(Enum)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresStruct<>).MakeGenericType(typeof(int[])));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Nullable<>).MakeGenericType(typeof(string)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Nullable<>).MakeGenericType(typeof(int?)));
         }
 
         [TestMethod]
@@ -180,14 +176,14 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(object)) == typeof(RequiresDefaultConstructor<object>));
             Assert.IsTrue(typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(DayOfWeek)) == typeof(RequiresDefaultConstructor<DayOfWeek>));
             Assert.IsTrue(typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(Box<int>)) == typeof(RequiresDefaultConstructor<Box<int>>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ClassWithoutDefaultConstructor)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ClassWithPrivateConstructor)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(AbstractClass)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(IMarker)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(string)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(int[])));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(Enum)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ValueType)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ClassWithoutDefaultConstructor)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ClassWithPrivateConstructor)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(AbstractClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(IMarker)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(string)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(int[])));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(Enum)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDefaultConstructor<>).MakeGenericType(typeof(ValueType)));
         }
 
         [TestMethod]
@@ -196,40 +192,38 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(typeof(RequiresMarker<>).MakeGenericType(typeof(MarkedClass)) == typeof(RequiresMarker<MarkedClass>));
             Assert.IsTrue(typeof(RequiresMarker<>).MakeGenericType(typeof(MarkedStruct)) == typeof(RequiresMarker<MarkedStruct>));
             Assert.IsTrue(typeof(RequiresMarker<>).MakeGenericType(typeof(IMarker)) == typeof(RequiresMarker<IMarker>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresMarker<>).MakeGenericType(typeof(PlainClass)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresMarker<>).MakeGenericType(typeof(int)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresMarker<>).MakeGenericType(typeof(int[])));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresMarker<>).MakeGenericType(typeof(PlainClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresMarker<>).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresMarker<>).MakeGenericType(typeof(int[])));
 
             Assert.IsTrue(typeof(RequiresBaseClass<>).MakeGenericType(typeof(DerivedClass)) == typeof(RequiresBaseClass<DerivedClass>));
             Assert.IsTrue(typeof(RequiresBaseClass<>).MakeGenericType(typeof(BaseClass)) == typeof(RequiresBaseClass<BaseClass>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresBaseClass<>).MakeGenericType(typeof(PlainClass)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresBaseClass<>).MakeGenericType(typeof(object)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresBaseClass<>).MakeGenericType(typeof(PlainClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresBaseClass<>).MakeGenericType(typeof(object)));
 
             Assert.IsTrue(typeof(RequiresEnum<>).MakeGenericType(typeof(DayOfWeek)) == typeof(RequiresEnum<DayOfWeek>));
             Assert.IsTrue(typeof(RequiresEnum<>).MakeGenericType(typeof(Enum)) == typeof(RequiresEnum<Enum>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresEnum<>).MakeGenericType(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresEnum<>).MakeGenericType(typeof(int)));
 
             Assert.IsTrue(typeof(RequiresDelegate<>).MakeGenericType(typeof(Action)) == typeof(RequiresDelegate<Action>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresDelegate<>).MakeGenericType(typeof(object)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresDelegate<>).MakeGenericType(typeof(object)));
         }
 
         [TestMethod]
         public void MakeGenericType_ConstraintsNamingTheParameter()
         {
             Assert.IsTrue(typeof(RequiresSelfConstraint<>).MakeGenericType(typeof(SelfConstrained)) == typeof(RequiresSelfConstraint<SelfConstrained>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresSelfConstraint<>).MakeGenericType(typeof(PlainClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresSelfConstraint<>).MakeGenericType(typeof(PlainClass)));
 
             Assert.IsTrue(typeof(RequiresComparable<>).MakeGenericType(typeof(ComparableClass)) == typeof(RequiresComparable<ComparableClass>));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(RequiresComparable<>).MakeGenericType(typeof(PointStruct)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(RequiresComparable<>).MakeGenericType(typeof(PointStruct)));
 
             Assert.IsTrue(
                 typeof(RequiresChain<,>).MakeGenericType(typeof(DerivedClass), typeof(BaseClass)) ==
                 typeof(RequiresChain<DerivedClass, BaseClass>));
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                 () => typeof(RequiresChain<,>).MakeGenericType(typeof(PlainClass), typeof(BaseClass)));
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                 () => typeof(RequiresChain<,>).MakeGenericType(typeof(BaseClass), typeof(DerivedClass)));
         }
 
@@ -249,10 +243,10 @@ namespace NFUnitTestSystemLib
         {
             Type[] pair = typeof(Pair<,>).GetGenericArguments();
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(Pair<,>).MakeGenericType(pair[1], pair[0]));
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(Box<>).MakeGenericType(pair[0]));
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(Box<>).MakeGenericType(typeof(Box<>)));
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(Pair<,>).MakeGenericType(pair[0], typeof(int)));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(Pair<,>).MakeGenericType(pair[1], pair[0]));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(Box<>).MakeGenericType(pair[0]));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(Box<>).MakeGenericType(typeof(Box<>)));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(Pair<,>).MakeGenericType(pair[0], typeof(int)));
         }
 
         [TestMethod]
@@ -261,9 +255,8 @@ namespace NFUnitTestSystemLib
             Type deep = typeof(Box<Box<Box<Box<int>>>>);
             Type pair = typeof(Pair<int, int>);
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(Box<>).MakeGenericType(deep));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(Box<>).MakeGenericType(deep));
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => typeof(SixArguments<,,,,,>).MakeGenericType(pair, pair, pair, pair, pair, pair));
         }
 
@@ -272,8 +265,8 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void MakeGenericType_ByRefLikeArgument_Throws()
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Box<>).MakeGenericType(typeof(Span<int>)));
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Box<>).MakeGenericType(typeof(ReadOnlySpan<byte>)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Box<>).MakeGenericType(typeof(Span<int>)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Box<>).MakeGenericType(typeof(ReadOnlySpan<byte>)));
         }
 
         #region GenericTypeArguments and parameter kinds

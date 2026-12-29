@@ -218,7 +218,7 @@ namespace NFUnitTestSystemLib
 
             // Since NoneSuch does not exist in this assembly, 
             // GetType throws a TypeLoadException.
-            Assert.ThrowsException(typeof(NullReferenceException), () =>
+            Assert.ThrowsExactly<NullReferenceException>(() =>
             {
                 Type myType5 = Type.GetType("NoneSuch");
                 OutputHelper.WriteLine("The full name is " + myType5.FullName);

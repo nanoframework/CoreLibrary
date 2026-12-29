@@ -116,8 +116,8 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull(CastTo<AaBox<int>[]>(ints));
             Assert.IsNull(CastTo<AaBox<int>[]>(null));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<AaBox<int>[]>(strings));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<AaBox<int>[][]>(new AaBox<string>[0][]));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<AaBox<int>[]>(strings));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<AaBox<int>[][]>(new AaBox<string>[0][]));
         }
 
         [TestMethod]
@@ -143,7 +143,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(new AaCheck<AaBox<int>[]>().Is(ints));
             Assert.IsFalse(new AaCheck<AaBox<int>[]>().Is(strings));
             Assert.IsNotNull(new AaCheck<AaBox<int>[]>().Cast(ints));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new AaCheck<AaBox<int>[]>().Cast(strings));
+            Assert.ThrowsExactly<InvalidCastException>(() => new AaCheck<AaBox<int>[]>().Cast(strings));
             Assert.IsFalse(new AaCheck<AaBox<int>[][]>().Is(new AaBox<string>[0][]));
             Assert.IsTrue(new AaCheck<AaBox<int>>().IsArray(ints));
             Assert.IsFalse(new AaCheck<AaBox<int>>().IsArray(strings));
@@ -175,7 +175,7 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(IsOf<IEnumerable<AaBox<int>>[][]>(strings3));
             Assert.IsFalse(IsOf<IEnumerable<AaBox<int>>[]>(new AaBox<int>[0]));
             Assert.IsNotNull(CastTo<IEnumerable<AaBox<int>>[]>(ints));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<IEnumerable<AaBox<int>>[]>(strings));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<IEnumerable<AaBox<int>>[]>(strings));
             Assert.IsTrue(ints is IEnumerable<AaBox<int>>[]);
             Assert.IsFalse(strings is IEnumerable<AaBox<int>>[]);
         }
@@ -189,7 +189,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(ints is AaBox<int>[][]);
             Assert.IsFalse(strings is AaBox<int>[][]);
             Assert.IsFalse(strings is AaBox<int>[]);
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 object cast = (AaBox<int>[][])strings;
             });

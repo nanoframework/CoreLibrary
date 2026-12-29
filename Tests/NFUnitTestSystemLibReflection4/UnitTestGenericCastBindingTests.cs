@@ -15,7 +15,7 @@ namespace NFUnitTestSystemLib
             IBindAdd h = new BindHolderString<string>();
 
             Assert.AreEqual(1, h.Add("a"));
-            Assert.ThrowsException(typeof(InvalidCastException), () => { h.Add(new BindPlain()); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { h.Add(new BindPlain()); });
         }
 
         [TestMethod]
@@ -24,7 +24,7 @@ namespace NFUnitTestSystemLib
             IBindAdd h = new BindHolderClass<BindInner<int>>();
 
             Assert.AreEqual(1, h.Add(new BindInner<int>()));
-            Assert.ThrowsException(typeof(InvalidCastException), () => { h.Add("a"); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { h.Add("a"); });
         }
 
         [TestMethod]
@@ -61,7 +61,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull(value as IElemFoo<int>[]);
             Assert.IsTrue(typeof(IElemFoo<int>[]).IsInstanceOfType(value));
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IElemFoo<string>[])value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IElemFoo<string>[])value; });
             Assert.IsFalse(value is IElemFoo<string>[]);
             Assert.IsNull(value as IElemFoo<string>[]);
             Assert.IsFalse(typeof(IElemFoo<string>[]).IsInstanceOfType(value));
@@ -76,7 +76,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(value is IElemFoo<int>[]);
             Assert.IsTrue(typeof(IElemFoo<int>[]).IsInstanceOfType(value));
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IElemFoo<string>[])value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IElemFoo<string>[])value; });
             Assert.IsFalse(value is IElemFoo<string>[]);
             Assert.IsNull(value as IElemFoo<string>[]);
             Assert.IsFalse(typeof(IElemFoo<string>[]).IsInstanceOfType(value));
@@ -90,8 +90,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull((IElemFoo<ElemFooImpl<string>>[])value);
             Assert.IsTrue(value is IElemFoo<ElemFooImpl<string>>[]);
 
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => { _ = (IElemFoo<ElemFooImpl<int>>[])value; });
             Assert.IsFalse(value is IElemFoo<ElemFooImpl<int>>[]);
             Assert.IsNull(value as IElemFoo<ElemFooImpl<int>>[]);
@@ -104,7 +103,7 @@ namespace NFUnitTestSystemLib
 
             holder[0] = new ElemFooImpl<int>[1];
 
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => { holder[0] = new ElemFooImpl<string>[1]; });
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => { holder[0] = new ElemFooImpl<string>[1]; });
         }
 
         [TestMethod]
@@ -117,7 +116,7 @@ namespace NFUnitTestSystemLib
             Array.Copy(source, same, 1);
 
             Assert.IsNotNull(same[0]);
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(source, other, 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(source, other, 1));
         }
     }
 

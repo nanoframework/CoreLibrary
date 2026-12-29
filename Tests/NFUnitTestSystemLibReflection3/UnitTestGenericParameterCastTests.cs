@@ -61,8 +61,8 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(CastTo<CastBox<int>>(box) == box);
             Assert.IsNull(CastTo<CastBox<int>>(null));
             Assert.IsTrue(CastTo<object>(box) == box);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<CastBox<string>>(box));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<CastBox<int>>("text"));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<CastBox<string>>(box));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<CastBox<int>>("text"));
         }
 
         [TestMethod]
@@ -75,7 +75,7 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(IsOf<int[]>(new string[1]));
             Assert.IsTrue(IsOf<CastBox<int>[]>(new CastBox<int>[1]));
             Assert.IsTrue(CastTo<int[]>(numbers) == numbers);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<string[]>(numbers));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<string[]>(numbers));
         }
 
         [TestMethod]
@@ -86,7 +86,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(IsOf<Action<int>>(action));
             Assert.IsFalse(IsOf<Action<string>>(action));
             Assert.IsTrue(CastTo<Action<int>>(action) == action);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<Action<string>>(action));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<Action<string>>(action));
         }
 
         [TestMethod]
@@ -96,7 +96,7 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(IsOf<string>(5));
             Assert.AreEqual(5, CastTo<int>(5));
             Assert.AreEqual("text", CastTo<string>("text"));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<int>("text"));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<int>("text"));
         }
 
         [TestMethod]
@@ -108,7 +108,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(new CastHolder<int[]>().Is(new int[1]));
             Assert.IsFalse(new CastHolder<int[]>().Is(new string[1]));
             Assert.IsNotNull(new CastHolder<CastBox<int>>().As(new CastBox<int>()));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new CastHolder<int[]>().As(new string[1]));
+            Assert.ThrowsExactly<InvalidCastException>(() => new CastHolder<int[]>().As(new string[1]));
         }
     }
 }

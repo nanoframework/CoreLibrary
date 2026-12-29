@@ -143,11 +143,11 @@ namespace NFUnitTestSystemLibReflection3
             ConstructorInfo constructor = typeof(AbstractClassWithPublicConstructor).GetConstructor(new Type[0]);
 
             Assert.IsNotNull(constructor);
-            Assert.ThrowsException(typeof(MemberAccessException), () => constructor.Invoke(null));
+            Assert.ThrowsExactly<MemberAccessException>(() => constructor.Invoke(null));
 
             ConstructorInfo closed = typeof(AbstractGenericClass<int>).GetConstructor(new Type[0]);
 
-            Assert.ThrowsException(typeof(MemberAccessException), () => closed.Invoke(null));
+            Assert.ThrowsExactly<MemberAccessException>(() => closed.Invoke(null));
         }
 
         [TestMethod]
@@ -156,11 +156,11 @@ namespace NFUnitTestSystemLibReflection3
             ConstructorInfo open = typeof(GenericClassWithPublicConstructor<>).GetConstructor(new Type[0]);
 
             Assert.IsNotNull(open);
-            Assert.ThrowsException(typeof(MemberAccessException), () => open.Invoke(null));
+            Assert.ThrowsExactly<MemberAccessException>(() => open.Invoke(null));
 
             ConstructorInfo openAbstract = typeof(AbstractGenericClass<>).GetConstructor(new Type[0]);
 
-            Assert.ThrowsException(typeof(MemberAccessException), () => openAbstract.Invoke(null));
+            Assert.ThrowsExactly<MemberAccessException>(() => openAbstract.Invoke(null));
         }
 
         [TestMethod]
@@ -173,9 +173,9 @@ namespace NFUnitTestSystemLibReflection3
         [TestMethod]
         public void Activator_AbstractOrNonPublic_ThrowsMissingMethodException()
         {
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<AbstractClassWithPublicConstructor>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<ClassWithPrivateConstructors>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<IMarkerInterface>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<AbstractClassWithPublicConstructor>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<ClassWithPrivateConstructors>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<IMarkerInterface>());
             Assert.IsNotNull(Activator.CreateInstance<ClassWithPublicConstructor>());
         }
     }

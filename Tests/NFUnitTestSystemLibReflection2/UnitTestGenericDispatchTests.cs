@@ -629,11 +629,11 @@ namespace NFUnitTestSystemLib
             MethodInfo n = typeof(MismatchTarget).GetMethod("N");
             MethodInfo o = typeof(MismatchTarget).GetMethod("O");
 
-            Assert.ThrowsException(typeof(ArgumentException), () => m.Invoke(target, new object[] { "x" }));
-            Assert.ThrowsException(typeof(ArgumentException), () => m.Invoke(target, new object[] { 5L }));
-            Assert.ThrowsException(typeof(ArgumentException), () => n.Invoke(target, new object[] { 5 }));
-            Assert.ThrowsException(typeof(ArgumentException), () => o.Invoke(target, new object[] { new VarBase() }));
-            Assert.ThrowsException(typeof(ArgumentException), () => o.Invoke(target, new object[] { "s" }));
+            Assert.ThrowsExactly<ArgumentException>(() => m.Invoke(target, new object[] { "x" }));
+            Assert.ThrowsExactly<ArgumentException>(() => m.Invoke(target, new object[] { 5L }));
+            Assert.ThrowsExactly<ArgumentException>(() => n.Invoke(target, new object[] { 5 }));
+            Assert.ThrowsExactly<ArgumentException>(() => o.Invoke(target, new object[] { new VarBase() }));
+            Assert.ThrowsExactly<ArgumentException>(() => o.Invoke(target, new object[] { "s" }));
         }
 
         [TestMethod]
@@ -643,9 +643,9 @@ namespace NFUnitTestSystemLib
             MethodInfo m = typeof(MismatchTarget).GetMethod("M");
             ConstructorInfo ctor = typeof(MismatchConstructed).GetConstructor(new Type[] { typeof(int) });
 
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => m.Invoke(target, new object[] { 1, 2 }));
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => m.Invoke(target, null));
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => ctor.Invoke(new object[] { 1, 2 }));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => m.Invoke(target, new object[] { 1, 2 }));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => m.Invoke(target, null));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => ctor.Invoke(new object[] { 1, 2 }));
         }
 
         [TestMethod]
@@ -653,7 +653,7 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo m = typeof(MismatchTarget).GetMethod("M");
 
-            Assert.ThrowsException(typeof(TargetException), () => m.Invoke("notTarget", new object[] { 1 }));
+            Assert.ThrowsExactly<TargetException>(() => m.Invoke("notTarget", new object[] { 1 }));
         }
 
         [TestMethod]
@@ -661,7 +661,7 @@ namespace NFUnitTestSystemLib
         {
             ConstructorInfo ctor = typeof(MismatchConstructed).GetConstructor(new Type[] { typeof(int) });
 
-            Assert.ThrowsException(typeof(ArgumentException), () => ctor.Invoke(new object[] { "x" }));
+            Assert.ThrowsExactly<ArgumentException>(() => ctor.Invoke(new object[] { "x" }));
         }
 
         [TestMethod]
@@ -672,10 +672,10 @@ namespace NFUnitTestSystemLib
             FieldInfo s = typeof(MismatchTarget).GetField("S");
             FieldInfo d = typeof(MismatchTarget).GetField("D");
 
-            Assert.ThrowsException(typeof(ArgumentException), () => f.SetValue(target, "x"));
-            Assert.ThrowsException(typeof(ArgumentException), () => f.SetValue(target, 5L));
-            Assert.ThrowsException(typeof(ArgumentException), () => s.SetValue(target, 5));
-            Assert.ThrowsException(typeof(ArgumentException), () => d.SetValue(target, new VarBase()));
+            Assert.ThrowsExactly<ArgumentException>(() => f.SetValue(target, "x"));
+            Assert.ThrowsExactly<ArgumentException>(() => f.SetValue(target, 5L));
+            Assert.ThrowsExactly<ArgumentException>(() => s.SetValue(target, 5));
+            Assert.ThrowsExactly<ArgumentException>(() => d.SetValue(target, new VarBase()));
         }
 
         [TestMethod]
@@ -683,8 +683,8 @@ namespace NFUnitTestSystemLib
         {
             FieldInfo f = typeof(MismatchTarget).GetField("F");
 
-            Assert.ThrowsException(typeof(ArgumentException), () => f.SetValue("x", 1));
-            Assert.ThrowsException(typeof(ArgumentException), () => f.GetValue("x"));
+            Assert.ThrowsExactly<ArgumentException>(() => f.SetValue("x", 1));
+            Assert.ThrowsExactly<ArgumentException>(() => f.GetValue("x"));
         }
 
         [TestMethod]
@@ -693,17 +693,17 @@ namespace NFUnitTestSystemLib
             object[] strings = new string[1];
             VarBase[] derived = new VarDerived[1];
 
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => { strings[0] = 5; });
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => { derived[0] = new VarBase(); });
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => { strings[0] = 5; });
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => { derived[0] = new VarBase(); });
         }
 
         [TestMethod]
         public void ArrayCopy_NotAssignable_IsArrayTypeMismatchException()
         {
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(new string[1], new int[1], 1));
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(new int[1], new string[1], 1));
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(new long[] { 1 }, new int[1], 1));
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => Array.Copy(new VarBase[1], new string[1], 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(new string[1], new int[1], 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(new int[1], new string[1], 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(new long[] { 1 }, new int[1], 1));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => Array.Copy(new VarBase[1], new string[1], 1));
         }
 
         [TestMethod]
@@ -719,16 +719,16 @@ namespace NFUnitTestSystemLib
 
             source[0] = new OneFace();
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(source, target, 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(source, target, 1));
         }
 
         [TestMethod]
         public void ArrayCopy_ElementFailure_IsInvalidCastException()
         {
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(new object[] { 5 }, new string[1], 1));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(new object[] { new VarBase() }, new VarDerived[1], 1));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(new VarBase[] { new VarBase() }, new VarDerived[1], 1));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Array.Copy(new object[] { "x" }, new int[1], 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(new object[] { 5 }, new string[1], 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(new object[] { new VarBase() }, new VarDerived[1], 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(new VarBase[] { new VarBase() }, new VarDerived[1], 1));
+            Assert.ThrowsExactly<InvalidCastException>(() => Array.Copy(new object[] { "x" }, new int[1], 1));
         }
     }
 }

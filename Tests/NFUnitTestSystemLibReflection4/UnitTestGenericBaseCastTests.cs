@@ -16,7 +16,7 @@ namespace NFUnitTestSystemLib
             object value = new CastDerived();
 
             Assert.IsNotNull((CastBase<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (CastBase<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (CastBase<string>)value; });
         }
 
         [TestMethod]
@@ -35,7 +35,7 @@ namespace NFUnitTestSystemLib
             object value = new Child<int>();
 
             Assert.IsNotNull((ChildBase<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (ChildBase<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (ChildBase<string>)value; });
         }
 
         [TestMethod]
@@ -45,8 +45,8 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull((DeepBase<int>)value);
             Assert.IsNotNull((DeepMiddle<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (DeepBase<string>)value; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (DeepMiddle<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (DeepBase<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (DeepMiddle<string>)value; });
         }
 
         [TestMethod]
@@ -78,7 +78,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull((IParentInterface<int>)value);
             Assert.IsTrue(value is IParentInterface<int>);
             Assert.IsFalse(value is IParentInterface<string>);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IParentInterface<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IParentInterface<string>)value; });
         }
 
         [TestMethod]
@@ -87,7 +87,7 @@ namespace NFUnitTestSystemLib
             MethodInfo mi = typeof(InvokeTarget).GetMethod("Take");
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new InvokeIntDerived() }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new InvokeStringDerived() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new InvokeStringDerived() }); });
         }
 
         [TestMethod]
@@ -101,7 +101,7 @@ namespace NFUnitTestSystemLib
 
             holder.Item = null;
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { field.SetValue(holder, new FieldStringDerived()); });
+            Assert.ThrowsExactly<ArgumentException>(() => { field.SetValue(holder, new FieldStringDerived()); });
             Assert.IsNull(holder.Item);
         }
 

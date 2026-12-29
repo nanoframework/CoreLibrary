@@ -45,14 +45,14 @@ namespace NFUnitTestArithmetic
         {
             // catch an exception if the format string is null
             string nullFormat = null;
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { string.Format(nullFormat, 12345.67); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { string.Format(nullFormat, 12345.67); });
         }
 
         [TestMethod]
         public void StringFormat_NullArgs()
         {
             // passing a null params array should throw ArgumentNullException
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { string.Format("{0}", (object[])null); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { string.Format("{0}", (object[])null); });
         }
 
         [TestMethod]
@@ -75,7 +75,7 @@ namespace NFUnitTestArithmetic
         {
             OutputHelper.WriteLine("formatString is" + formatString);
             // invalid alignment cases
-            Assert.ThrowsException(typeof(ArgumentException), () => { string.Format(formatString, value); }, outcomeMessage);
+            Assert.ThrowsExactly<ArgumentException>(() => { string.Format(formatString, value); }, outcomeMessage);
         }
 
         [TestMethod]

@@ -101,8 +101,8 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void MakeArrayType_WithoutAnArrayTypeHere_IsNotSupported()
         {
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(void).MakeArrayType());
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(ArBox<>).MakeArrayType());
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(void).MakeArrayType());
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(ArBox<>).MakeArrayType());
         }
 
         [TestMethod]
@@ -139,12 +139,12 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void GetArrayRank_OfANonArray_ThrowsArgumentException()
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(int).GetArrayRank());
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(Array).GetArrayRank());
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(ArBox<int>).GetArrayRank());
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(ArBox<>).GetGenericArguments()[0].GetArrayRank());
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(object).GetArrayRank());
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(string).GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(int).GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(Array).GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(ArBox<int>).GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(ArBox<>).GetGenericArguments()[0].GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(object).GetArrayRank());
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(string).GetArrayRank());
         }
 
         [TestMethod]

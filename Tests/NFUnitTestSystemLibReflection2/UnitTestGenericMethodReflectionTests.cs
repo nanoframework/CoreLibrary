@@ -78,8 +78,7 @@ namespace NFUnitTestSystemLib
             arguments[0] = typeof(string);
 
             Assert.IsTrue(id.MakeGenericMethod(typeof(int)).GetGenericArguments()[0] == typeof(int));
-            Assert.ThrowsException(
-                typeof(NotSupportedException),
+            Assert.ThrowsExactly<NotSupportedException>(
                 () => typeof(GenericMethodSamples).GetConstructor(new Type[0]).GetGenericArguments());
         }
 
@@ -93,8 +92,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(object.ReferenceEquals(id.GetGenericMethodDefinition(), id));
             Assert.IsTrue(id.MakeGenericMethod(typeof(int)).GetGenericMethodDefinition() == id);
             Assert.IsTrue(conv.MakeGenericMethod(typeof(string)).GetGenericMethodDefinition() == conv);
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => Method(typeof(GenericMethodSamples), "NonGeneric").GetGenericMethodDefinition());
         }
 
@@ -146,46 +144,42 @@ namespace NFUnitTestSystemLib
             MethodInfo id = Method(typeof(GenericMethodSamples), "Id");
             MethodInfo two = Method(typeof(GenericMethodSamples), "Two");
 
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => Method(typeof(GenericMethodSamples), "NonGeneric").MakeGenericMethod(typeof(int)));
-            Assert.ThrowsException(
-                typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => id.MakeGenericMethod(typeof(int)).MakeGenericMethod(typeof(string)));
-            Assert.ThrowsException(typeof(ArgumentException), () => two.MakeGenericMethod(typeof(int)));
-            Assert.ThrowsException(typeof(ArgumentException), () => two.MakeGenericMethod(new Type[0]));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => two.MakeGenericMethod(null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => two.MakeGenericMethod(typeof(int), null));
-            Assert.ThrowsException(typeof(ArgumentException), () => id.MakeGenericMethod(typeof(void)));
+            Assert.ThrowsExactly<ArgumentException>(() => two.MakeGenericMethod(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => two.MakeGenericMethod(new Type[0]));
+            Assert.ThrowsExactly<ArgumentNullException>(() => two.MakeGenericMethod(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => two.MakeGenericMethod(typeof(int), null));
+            Assert.ThrowsExactly<ArgumentException>(() => id.MakeGenericMethod(typeof(void)));
         }
 
         [TestMethod]
         public void MakeGenericMethod_Constraints()
         {
             Assert.AreEqual("ConsClass", Method(typeof(GenericMethodSamples), "ConsClass").MakeGenericMethod(typeof(string)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => Method(typeof(GenericMethodSamples), "ConsClass").MakeGenericMethod(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => Method(typeof(GenericMethodSamples), "ConsClass").MakeGenericMethod(typeof(int)));
             Assert.AreEqual("ConsStruct", Method(typeof(GenericMethodSamples), "ConsStruct").MakeGenericMethod(typeof(int)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => Method(typeof(GenericMethodSamples), "ConsStruct").MakeGenericMethod(typeof(string)));
+            Assert.ThrowsExactly<ArgumentException>(() => Method(typeof(GenericMethodSamples), "ConsStruct").MakeGenericMethod(typeof(string)));
             Assert.AreEqual("ConsNew", Method(typeof(GenericMethodSamples), "ConsNew").MakeGenericMethod(typeof(UnmarkedClass)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => Method(typeof(GenericMethodSamples), "ConsNew").MakeGenericMethod(typeof(NoDefaultConstructor)));
+            Assert.ThrowsExactly<ArgumentException>(() => Method(typeof(GenericMethodSamples), "ConsNew").MakeGenericMethod(typeof(NoDefaultConstructor)));
             Assert.AreEqual("ConsMark", Method(typeof(GenericMethodSamples), "ConsMark").MakeGenericMethod(typeof(ReflectedMarkerClass)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => Method(typeof(GenericMethodSamples), "ConsMark").MakeGenericMethod(typeof(UnmarkedClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => Method(typeof(GenericMethodSamples), "ConsMark").MakeGenericMethod(typeof(UnmarkedClass)));
             Assert.AreEqual("ConsSelf", Method(typeof(GenericMethodSamples), "ConsSelf").MakeGenericMethod(typeof(SelfReferencingClass)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => Method(typeof(GenericMethodSamples), "ConsSelf").MakeGenericMethod(typeof(UnmarkedClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => Method(typeof(GenericMethodSamples), "ConsSelf").MakeGenericMethod(typeof(UnmarkedClass)));
             Assert.AreEqual(
                 "ConsBase",
                 Method(typeof(GenericMethodSamples), "ConsBase").MakeGenericMethod(typeof(ConstraintDerived), typeof(ConstraintBase)).Name);
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                 () => Method(typeof(GenericMethodSamples), "ConsBase").MakeGenericMethod(typeof(UnmarkedClass), typeof(ConstraintBase)));
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                 () => Method(typeof(GenericMethodSamples), "ConsBase").MakeGenericMethod(typeof(ConstraintBase), typeof(ConstraintDerived)));
 
             MethodInfo owned = typeof(OwnerConstrainedMethods<ConstraintBase>).GetMethod("Take");
 
             Assert.AreEqual("Take", owned.MakeGenericMethod(typeof(ConstraintDerived)).Name);
-            Assert.ThrowsException(typeof(ArgumentException), () => owned.MakeGenericMethod(typeof(UnmarkedClass)));
+            Assert.ThrowsExactly<ArgumentException>(() => owned.MakeGenericMethod(typeof(UnmarkedClass)));
         }
 
         [TestMethod]
@@ -193,9 +187,9 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo id = Method(typeof(GenericMethodSamples), "Id");
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => id.MakeGenericMethod(typeof(GenericMethodHolder<>).GetGenericArguments()[0]));
-            Assert.ThrowsException(typeof(NotSupportedException), () => id.MakeGenericMethod(typeof(GenericMethodHolder<>)));
-            Assert.ThrowsException(typeof(NotSupportedException), () => typeof(GenericMethodHolder<>).GetMethod("Conv").MakeGenericMethod(typeof(string)));
+            Assert.ThrowsExactly<NotSupportedException>(() => id.MakeGenericMethod(typeof(GenericMethodHolder<>).GetGenericArguments()[0]));
+            Assert.ThrowsExactly<NotSupportedException>(() => id.MakeGenericMethod(typeof(GenericMethodHolder<>)));
+            Assert.ThrowsExactly<NotSupportedException>(() => typeof(GenericMethodHolder<>).GetMethod("Conv").MakeGenericMethod(typeof(string)));
         }
 
         #endregion
@@ -272,7 +266,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual("s", (string)face.MakeGenericMethod(typeof(string)).Invoke(new GenericMethodInterfaceImpl(), new object[] { "s" }));
             Assert.AreEqual("derInt32", (string)typeof(AbstractGenericMethods).GetMethod("Who").MakeGenericMethod(typeof(int)).Invoke(new ConcreteGenericMethods(), null));
             Assert.AreEqual("derString", (string)typeof(AbstractGenericMethods).GetMethod("Virt").MakeGenericMethod(typeof(string)).Invoke(new ConcreteGenericMethods(), null));
-            Assert.ThrowsException(typeof(TargetException), () => face.MakeGenericMethod(typeof(int)).Invoke(new object(), new object[] { 3 }));
+            Assert.ThrowsExactly<TargetException>(() => face.MakeGenericMethod(typeof(int)).Invoke(new object(), new object[] { 3 }));
         }
 
         [TestMethod]
@@ -280,19 +274,19 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo idInt = Method(typeof(GenericMethodSamples), "Id").MakeGenericMethod(typeof(int));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => idInt.Invoke(null, new object[] { "x" }));
-            Assert.ThrowsException(typeof(TargetParameterCountException), () => idInt.Invoke(null, new object[0]));
+            Assert.ThrowsExactly<ArgumentException>(() => idInt.Invoke(null, new object[] { "x" }));
+            Assert.ThrowsExactly<TargetParameterCountException>(() => idInt.Invoke(null, new object[0]));
         }
 
         [TestMethod]
         public void Invoke_OpenMethods_ThrowInvalidOperation()
         {
-            Assert.ThrowsException(typeof(InvalidOperationException), () => Method(typeof(GenericMethodSamples), "Id").Invoke(null, new object[] { 5 }));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => Method(typeof(GenericMethodSamples), "Id").Invoke(null, new object[] { null }));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => Method(typeof(GenericMethodSamples), "None").Invoke(null, null));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => Method(typeof(GenericMethodSamples), "None").Invoke(null, new object[] { 1 }));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => typeof(GenericMethodHolder<>).GetMethod("Static").Invoke(null, new object[] { 5 }));
-            Assert.ThrowsException(typeof(InvalidOperationException), () => typeof(GenericMethodHolder<>).GetField("Shared").GetValue(null));
+            Assert.ThrowsExactly<InvalidOperationException>(() => Method(typeof(GenericMethodSamples), "Id").Invoke(null, new object[] { 5 }));
+            Assert.ThrowsExactly<InvalidOperationException>(() => Method(typeof(GenericMethodSamples), "Id").Invoke(null, new object[] { null }));
+            Assert.ThrowsExactly<InvalidOperationException>(() => Method(typeof(GenericMethodSamples), "None").Invoke(null, null));
+            Assert.ThrowsExactly<InvalidOperationException>(() => Method(typeof(GenericMethodSamples), "None").Invoke(null, new object[] { 1 }));
+            Assert.ThrowsExactly<InvalidOperationException>(() => typeof(GenericMethodHolder<>).GetMethod("Static").Invoke(null, new object[] { 5 }));
+            Assert.ThrowsExactly<InvalidOperationException>(() => typeof(GenericMethodHolder<>).GetField("Shared").GetValue(null));
         }
 
         #endregion
