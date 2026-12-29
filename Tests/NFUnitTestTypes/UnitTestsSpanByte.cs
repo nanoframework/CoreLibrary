@@ -304,7 +304,7 @@ namespace NFUnitTestTypes
 
             byte[] toArray = span.ToArray();
 
-            CollectionAssert.AreEqual(array, toArray, "Original array and SpanByte.ToArray should be the same");
+            CollectionAssert.AreEqual(array, toArray, "Original array and Span<byte>.ToArray should be the same");
         }
 
         [TestMethod]
@@ -335,38 +335,38 @@ namespace NFUnitTestTypes
             // Empty span
             Span<byte> span = new Span<byte>();
 
-            Assert.AreEqual(span.Length, 0, "Empty SpanByte should have length of 0");
-            Assert.IsTrue(span.IsEmpty, "Empty SpanByte should be IsEmpty");
+            Assert.AreEqual(span.Length, 0, "Empty Span<byte> should have length of 0");
+            Assert.IsTrue(span.IsEmpty, "Empty Span<byte> should be IsEmpty");
 
             // Empty span from null with zero start and length (tests nullable _array)
             span = new Span<byte>(null, 0, 0);
 
-            Assert.AreEqual(span.Length, 0, "Empty SpanByte should have length of 0");
-            Assert.IsTrue(span.IsEmpty, "Empty SpanByte should be IsEmpty");
+            Assert.AreEqual(span.Length, 0, "Empty Span<byte> should have length of 0");
+            Assert.IsTrue(span.IsEmpty, "Empty Span<byte> should be IsEmpty");
 
             // Empty span
             span = Span<byte>.Empty;
 
-            Assert.AreEqual(span.Length, 0, "Empty SpanByte should have length of 0");
-            Assert.IsTrue(span.IsEmpty, "Empty SpanByte should be IsEmpty");
+            Assert.AreEqual(span.Length, 0, "Empty Span<byte> should have length of 0");
+            Assert.IsTrue(span.IsEmpty, "Empty Span<byte> should be IsEmpty");
 
             // Span<byte>from normal array
             byte[] array = new byte[16] { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F };
             span = new Span<byte>(array);
 
-            Assert.AreEqual(span.Length, array.Length, $"SpanByte should have length of the array it takes: {array.Length}");
-            Assert.IsFalse(span.IsEmpty, "SpanByte should NOT be IsEmpty");
+            Assert.AreEqual(span.Length, array.Length, $"Span<byte> should have length of the array it takes: {array.Length}");
+            Assert.IsFalse(span.IsEmpty, "Span<byte> should NOT be IsEmpty");
 
             // Span<byte>from normal array with different start and length
             span = new Span<byte>(array, 2, 8);
 
-            Assert.AreEqual(span.Length, 8, $"SpanByte should have length of 8");
-            Assert.IsFalse(span.IsEmpty, "SpanByte should NOT be IsEmpty");
+            Assert.AreEqual(span.Length, 8, $"Span<byte> should have length of 8");
+            Assert.IsFalse(span.IsEmpty, "Span<byte> should NOT be IsEmpty");
 
             // Span<byte> from array initializer
             span = new byte[] { 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19 };
 
-            Assert.AreEqual(span.Length, 10, $"SpanByte should have length of 10");
+            Assert.AreEqual(span.Length, 10, $"Span<byte> should have length of 10");
             Assert.IsFalse(span.IsEmpty, "Span<byte> should NOT be IsEmpty");
 
             Assert.AreEqual(span[0], (byte)0x10, "First element must be value 0x10");
@@ -405,7 +405,7 @@ namespace NFUnitTestTypes
 
             for (int i = 0; i < sliced.Length; i++)
             {
-                Assert.AreEqual(sliced[i], span[i + 4], "SpanByte value should be the same as from the original span");
+                Assert.AreEqual(sliced[i], span[i + 4], "Span<byte> value should be the same as from the original span");
             }
 
             // Slice of slice
@@ -415,7 +415,7 @@ namespace NFUnitTestTypes
 
             for (int i = 0; i < secondSliced.Length; i++)
             {
-                Assert.AreEqual(secondSliced[i], sliced[i + 2], "SpanByte value should be the same as from the original span");
+                Assert.AreEqual(secondSliced[i], sliced[i + 2], "Span<byte> value should be the same as from the original span");
             }
 
             // Should be an empty one
@@ -436,7 +436,7 @@ namespace NFUnitTestTypes
 
             span.CopyTo(toCopy);
 
-            CollectionAssert.AreEqual(array, toCopy.ToArray(), "Original array and SpanByte.CopyTo should be the same");
+            CollectionAssert.AreEqual(array, toCopy.ToArray(), "Original array and Span<byte>.CopyTo should be the same");
 
             // Now create a larger span
             toCopy = new Span<byte>(new byte[span.Length + 1]);
@@ -447,7 +447,7 @@ namespace NFUnitTestTypes
             byte[] tempArray = new byte[span.Length + 1];
             Array.Copy(array, tempArray, array.Length);
 
-            CollectionAssert.AreEqual(tempArray, toCopy.ToArray(), "Original array and SpanByte.CopyTo should be the same with larger destination");
+            CollectionAssert.AreEqual(tempArray, toCopy.ToArray(), "Original array and Span<byte>.CopyTo should be the same with larger destination");
 
             Assert.AreEqual(toCopy[toCopy.Length - 1], (byte)0, "Last byte should be 0 (byte default)");
         }
@@ -460,14 +460,14 @@ namespace NFUnitTestTypes
             Span<byte> span = new Span<byte>(array);
             for (int i = 0; i < span.Length; i++)
             {
-                Assert.AreEqual(span[i], array[i], "SpanByte value should be the same as from the original array");
+                Assert.AreEqual(span[i], array[i], "Span<byte> value should be the same as from the original array");
             }
 
             // Partial span
             span = new Span<byte>(array, 2, 8);
             for (int i = 0; i < span.Length; i++)
             {
-                Assert.AreEqual(span[i], array[i + 2], "SpanByte value should be the same as from the original array");
+                Assert.AreEqual(span[i], array[i + 2], "Span<byte> value should be the same as from the original array");
             }
         }
 
@@ -480,7 +480,7 @@ namespace NFUnitTestTypes
             // All should be 0
             for (int i = 0; i < span.Length; i++)
             {
-                Assert.AreEqual(span[i], (byte)0, "SpanByte value should be 0");
+                Assert.AreEqual(span[i], (byte)0, "Span<byte> value should be 0");
 
                 // Set a value
                 span[i] = (byte)i;
@@ -489,7 +489,7 @@ namespace NFUnitTestTypes
             for (int i = 0; i < span.Length; i++)
             {
                 // Check the value
-                Assert.AreEqual(span[i], (byte)i, "SpanByte value should be the same as setup in the set method");
+                Assert.AreEqual(span[i], (byte)i, "Span<byte> value should be the same as setup in the set method");
             }
         }
 

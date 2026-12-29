@@ -51,7 +51,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="System\Decimal.cs" />
-    <Compile Remove="System\SpanByte.cs" />
     <Compile Remove="System\Runtime\CompilerServices\DecimalConstantAttribute.cs" />
     <Compile Remove="System\Runtime\CompilerServices\IsVolatile.cs" />
   </ItemGroup>
