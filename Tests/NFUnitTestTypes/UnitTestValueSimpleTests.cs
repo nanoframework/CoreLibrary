@@ -110,56 +110,56 @@ namespace NFUnitTestTypes
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Byte"), typeof(byte));
+                Assert.AreEqual(typeof(byte), Type.GetType("System.Byte"));
             }
         }
         public class ValueSimpleTestClass02
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Char"), typeof(char));
+                Assert.AreEqual(typeof(char), Type.GetType("System.Char"));
             }
         }
         public class ValueSimpleTestClass03
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Int16"), typeof(short));
+                Assert.AreEqual(typeof(short), Type.GetType("System.Int16"));
             }
         }
         public class ValueSimpleTestClass04
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Int32"), typeof(int));
+                Assert.AreEqual(typeof(int), Type.GetType("System.Int32"));
             }
         }
         public class ValueSimpleTestClass05
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Int64"), typeof(long));
+                Assert.AreEqual(typeof(long), Type.GetType("System.Int64"));
             }
         }
         public class ValueSimpleTestClass06
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Single"), typeof(float));
+                Assert.AreEqual(typeof(float), Type.GetType("System.Single"));
             }
         }
         public class ValueSimpleTestClass07
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Double"), typeof(double));
+                Assert.AreEqual(typeof(double), Type.GetType("System.Double"));
             }
         }
         public class ValueSimpleTestClass09
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.Boolean"), typeof(bool));
+                Assert.AreEqual(typeof(bool), Type.GetType("System.Boolean"));
             }
         }
         public class ValueSimpleTestClass11
@@ -189,21 +189,21 @@ namespace NFUnitTestTypes
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.SByte"), typeof(sbyte));
+                Assert.AreEqual(typeof(sbyte), Type.GetType("System.SByte"));
             }
         }
         public class ValueSimpleTestClass14
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.UInt16"), typeof(ushort));
+                Assert.AreEqual(typeof(ushort), Type.GetType("System.UInt16"));
             }
         }
         public class ValueSimpleTestClass15
         {
             public static void testMethod()
             {
-                Assert.IsInstanceOfType(Type.GetType("System.UInt32"), typeof(uint));
+                Assert.AreEqual(typeof(uint), Type.GetType("System.UInt32"));
             }
         }
 

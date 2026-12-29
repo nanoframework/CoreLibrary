@@ -33,6 +33,14 @@ namespace NFUnitTestSystemLib
         }
 
         [TestMethod]
+        public void AssemblyToString_ReturnsFullName()
+        {
+            Assembly assm = Assembly.GetExecutingAssembly();
+
+            Assert.AreEqual(assm.FullName, assm.ToString());
+        }
+
+        [TestMethod]
         public void AssemblyVersion_Test2()
         {
             // get the version

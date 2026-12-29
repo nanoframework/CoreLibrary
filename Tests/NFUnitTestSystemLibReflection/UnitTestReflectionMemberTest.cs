@@ -24,9 +24,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsFalse(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(object));
+            Assert.AreEqual(typeof(object), mi.ReturnType);
             Assert.IsTrue(mi.Invoke(tst, new object[] { 3 }) == null);
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(AbsTestClass));
+            Assert.AreEqual(typeof(AbsTestClass), mi.DeclaringType);
 
             mi = typeof(AbsTestClass).GetMethod("AbstractPublicMethod", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsTrue(mi.IsAbstract);
@@ -34,9 +34,9 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsTrue(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(float));
+            Assert.AreEqual(typeof(float), mi.ReturnType);
             Assert.IsTrue((float)mi.Invoke(tst, new object[] { 3 }) == 38.4f);
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(AbsTestClass));
+            Assert.AreEqual(typeof(AbsTestClass), mi.DeclaringType);
 
             mi = typeof(TestClass).GetMethod("VirtualInternalMethod", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsFalse(mi.IsAbstract);
@@ -44,9 +44,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsTrue(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(int));
+            Assert.AreEqual(typeof(int), mi.ReturnType);
             Assert.IsTrue((int)mi.Invoke(tst, new object[] { true }) == 34);
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), mi.DeclaringType);
 
             mi = typeof(TestClass).GetMethod("SealedPublicMethod", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsFalse(mi.IsAbstract);
@@ -54,9 +54,9 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsTrue(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(bool));
+            Assert.AreEqual(typeof(bool), mi.ReturnType);
             Assert.IsTrue((bool)mi.Invoke(tst, new object[] { }));
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), mi.DeclaringType);
 
             mi = typeof(AbsTestClass).GetMethod("StaticPrivateAbsMethod", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             Assert.IsFalse(mi.IsAbstract);
@@ -64,11 +64,11 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsPublic);
             Assert.IsTrue(mi.IsStatic);
             Assert.IsFalse(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(void));
+            Assert.AreEqual(typeof(void), mi.ReturnType);
             TestClass.s_WasStaticMethodCalled = false;
             mi.Invoke(tst, new object[] { });
             Assert.IsTrue(TestClass.s_WasStaticMethodCalled);
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(AbsTestClass));
+            Assert.AreEqual(typeof(AbsTestClass), mi.DeclaringType);
 
             mi = typeof(TestClass).GetMethod("PublicMethod", BindingFlags.Instance | BindingFlags.Public);
             Assert.IsFalse(mi.IsAbstract);
@@ -76,9 +76,9 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsTrue(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(void));
+            Assert.AreEqual(typeof(void), mi.ReturnType);
             mi.Invoke(tst, new object[] { });
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), mi.DeclaringType);
 
             mi = typeof(TestClass).GetMethod("InternalMethod", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.IsFalse(mi.IsAbstract);
@@ -86,9 +86,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsFalse(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(int));
+            Assert.AreEqual(typeof(int), mi.ReturnType);
             Assert.IsTrue(1 == (int)mi.Invoke(tst, new object[] { 90.3f }));
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), mi.DeclaringType);
 
             mi = typeof(TestClass).GetMethod("PrivateMethod", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.IsFalse(mi.IsAbstract);
@@ -96,9 +96,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsPublic);
             Assert.IsFalse(mi.IsStatic);
             Assert.IsFalse(mi.IsVirtual);
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(float));
+            Assert.AreEqual(typeof(float), mi.ReturnType);
             Assert.IsTrue(3.3f == (float)mi.Invoke(tst, new object[] { 92 }));
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), mi.DeclaringType);
         }
 
         [TestMethod]
@@ -117,9 +117,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(mi.IsAbstract);
             Assert.IsFalse(mi.IsFinal);
             Assert.AreEqual(mi.Name, "MyDelegateImpl");
-            Assert.IsInstanceOfType(mi.ReturnType, typeof(bool));
+            Assert.AreEqual(typeof(bool), mi.ReturnType);
             Assert.IsTrue((bool)mi.Invoke(null, new object[] { 1, 3.3f }));
-            Assert.IsInstanceOfType(mi.DeclaringType, typeof(UnitTestReflectionMemberTest));
+            Assert.AreEqual(typeof(UnitTestReflectionMemberTest), mi.DeclaringType);
         }
 
         [TestMethod]
@@ -145,20 +145,20 @@ namespace NFUnitTestSystemLib
 
             Type t = typeof(TestClass);
             FieldInfo fi = t.GetField("AbsPrivateField", BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsInstanceOfType(fi.FieldType, typeof(int));
-            Assert.IsInstanceOfType(fi.DeclaringType, typeof(AbsTestClass));
+            Assert.AreEqual(typeof(int), fi.FieldType);
+            Assert.AreEqual(typeof(AbsTestClass), fi.DeclaringType);
 
             fi = t.GetField("PublicField");
-            Assert.IsInstanceOfType(fi.FieldType, typeof(int));
-            Assert.IsInstanceOfType(fi.DeclaringType, typeof(TestClass));
+            Assert.AreEqual(typeof(int), fi.FieldType);
+            Assert.AreEqual(typeof(TestClass), fi.DeclaringType);
 
             fi = t.GetField("IntProtectedField", BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsInstanceOfType(fi.FieldType, typeof(float));
-            Assert.IsInstanceOfType(fi.DeclaringType, t);
+            Assert.AreEqual(typeof(float), fi.FieldType);
+            Assert.AreEqual(t, fi.DeclaringType);
 
             fi = t.GetField("BoolPrivateField", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.IsInstanceOfType(fi.FieldType, typeof(bool));
-            Assert.IsInstanceOfType(fi.DeclaringType, t);
+            Assert.AreEqual(typeof(bool), fi.FieldType);
+            Assert.AreEqual(t, fi.DeclaringType);
 
         }
 

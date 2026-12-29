@@ -23,7 +23,7 @@ namespace NFUnitTestSystemLib
             OutputHelper.WriteLine(dt.ToString());
             Type type = dt.GetType();
             // Verifying its type
-            Assert.IsInstanceOfType(type, Type.GetType("System.DateTime"));
+            Assert.AreEqual(Type.GetType("System.DateTime"), type);
         }
 
         [TestMethod]
@@ -49,7 +49,7 @@ namespace NFUnitTestSystemLib
                         dt.Hour + ":" + dt.Minute + ":" + dt.Second + ":" + dt.Millisecond + "'");
                 }
                 Type t = dt.GetType();
-                Assert.IsInstanceOfType(t, Type.GetType("System.DateTime"));
+                Assert.AreEqual(Type.GetType("System.DateTime"), t);
             }
         }
 

@@ -69,6 +69,9 @@ namespace System.Reflection
     [Serializable]
     public class Assembly
     {
+        /// <inheritdoc/>
+        public override string ToString() => FullName;
+
         /// <summary>
         /// Gets the display name of the assembly.
         /// </summary>

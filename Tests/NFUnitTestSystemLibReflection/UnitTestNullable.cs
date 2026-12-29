@@ -60,8 +60,7 @@ namespace NFUnitTestSystemLib
         {
             Type t = o.GetType();
 
-            // TOOD: replace with Assert.IsNotType<int?>(t); when available
-            Assert.IsNotInstanceOfType(typeof(int?), t);
+            Assert.AreNotEqual(typeof(int?), t);
 
             Assert.AreEqual(typeof(int), t);
         }
