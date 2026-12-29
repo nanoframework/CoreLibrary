@@ -78,6 +78,9 @@
     <Project Path="Tests/NFUnitTestSystemLibReflection3/NFUnitTestSystemLibReflection3.csproj">
       <Deploy />
     </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection4/NFUnitTestSystemLibReflection4.csproj">
+      <Deploy />
+    </Project>
     <Project Path="Tests/NFUnitTestSystemLibRuntime/NFUnitTestSystemLibRuntime.csproj">
       <Deploy />
     </Project>

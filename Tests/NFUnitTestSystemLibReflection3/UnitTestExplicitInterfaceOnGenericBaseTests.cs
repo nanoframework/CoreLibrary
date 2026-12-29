@@ -124,9 +124,9 @@ namespace NFUnitTestSystemLib
         {
             IValueGetSet value = new BoolValue();
 
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue("x"));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(1));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(null));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue("x"));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(1));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(null));
         }
 
         [TestMethod]
@@ -145,9 +145,9 @@ namespace NFUnitTestSystemLib
         {
             IValueGetSet value = new IntValue();
 
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(true));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue("5"));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(null));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(true));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue("5"));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(null));
         }
 
         [TestMethod]
@@ -168,7 +168,7 @@ namespace NFUnitTestSystemLib
 
             value.SetValue("a");
 
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(null));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(null));
             Assert.AreEqual("a", (string)value.GetValue());
         }
 
@@ -177,8 +177,8 @@ namespace NFUnitTestSystemLib
         {
             IValueGetSet value = new StringValue();
 
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(1));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(true));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(1));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(true));
         }
 
         [TestMethod]
@@ -203,8 +203,8 @@ namespace NFUnitTestSystemLib
         {
             IValueGetSet value = new PointValue();
 
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(1));
-            Assert.ThrowsException(typeof(ArgumentException), () => value.SetValue(null));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(1));
+            Assert.ThrowsExactly<ArgumentException>(() => value.SetValue(null));
         }
 
         [TestMethod]

@@ -35,33 +35,33 @@ namespace NFUnitTestTypes
         public void RaisingExceptionsOfAllKindsTests()
         {
             // Should raise an exception on creation
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => Assert.IsTrue(new ReadOnlySpan<byte>(null, 1, 2).Length >= 0), "ArgumentOutOfRangeException when array is null, start is 1 and length is 2");
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 1, 2).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 1 and length is 2");
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 0, 2).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 0 and length is 2");
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 2, 0).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 2 and length is 0");
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => Assert.IsTrue(new ReadOnlySpan<byte>(null, 1, 2).Length >= 0), "ArgumentOutOfRangeException when array is null, start is 1 and length is 2");
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 1, 2).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 1 and length is 2");
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 0, 2).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 0 and length is 2");
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => Assert.IsTrue(new ReadOnlySpan<byte>(new byte[1], 2, 0).Length >= 0), "ArgumentOutOfRangeException when array is new byte[1], start is 2 and length is 0");
 
             // Exception on index access
             byte[] array = new byte[16] { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F };
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span[span.Length];
             }, "IndexOutOfRangeException when accessing index equal to Length");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span[-1];
             }, "IndexOutOfRangeException when accessing negative index");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span[span.Length + 1];
             }, "IndexOutOfRangeException when accessing index beyond Length");
 
             // CopyTo with too small destination
-            Assert.ThrowsException(typeof(ArgumentException), () =>
+            Assert.ThrowsExactly<ArgumentException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 Span<byte> destination = new Span<byte>(new byte[span.Length - 1]);
@@ -70,25 +70,25 @@ namespace NFUnitTestTypes
             });
 
             // Slicing arguments
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span.Slice(span.Length + 1);
             });
 
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span.Slice(1, span.Length);
             });
 
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span.Slice(-1, span.Length);
             });
 
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
                 _ = span.Slice(1, -1);
@@ -103,24 +103,24 @@ namespace NFUnitTestTypes
             ReadOnlySpan<byte> span = new ReadOnlySpan<byte>(array);
 
             // Test reading at exact boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetReadOnlySpanElement(array, 10);
             }, "Should throw IndexOutOfRangeException at index equal to Length");
 
             // Test reading beyond boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetReadOnlySpanElement(array, 100);
             }, "Should throw IndexOutOfRangeException at large index");
 
             // Test negative index
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetReadOnlySpanElement(array, -1);
             }, "Should throw IndexOutOfRangeException at negative index");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetReadOnlySpanElement(array, -100);
             }, "Should throw IndexOutOfRangeException at large negative index");
@@ -191,19 +191,19 @@ namespace NFUnitTestTypes
             value = span[9];
 
             // Invalid access - at boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetPartialReadOnlySpanElement(array, 5, 10, 10);
             }, "Should throw IndexOutOfRangeException at index equal to partial span Length");
 
             // Invalid access - negative index
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetPartialReadOnlySpanElement(array, 5, 10, -1);
             }, "Should throw IndexOutOfRangeException at negative index in partial span");
 
             // Invalid access - beyond boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetPartialReadOnlySpanElement(array, 5, 10, 15);
             }, "Should throw IndexOutOfRangeException at index beyond partial span Length");
@@ -218,17 +218,17 @@ namespace NFUnitTestTypes
             Assert.AreEqual(0, emptySpan.Length, "Empty ReadOnlySpan should have length 0");
 
             // Any index access should throw
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetEmptyReadOnlySpanElement(0);
             }, "Should throw IndexOutOfRangeException on empty span at index 0");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetEmptyReadOnlySpanElement(-1);
             }, "Should throw IndexOutOfRangeException on empty span at negative index");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetEmptyReadOnlySpanElement(1);
             }, "Should throw IndexOutOfRangeException on empty span at index 1");
@@ -244,12 +244,12 @@ namespace NFUnitTestTypes
             Assert.IsTrue(nullSpan.IsEmpty, "ReadOnlySpan from null should be empty");
 
             // Any index access should throw
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetNullReadOnlySpanElement(0);
             }, "Should throw IndexOutOfRangeException when accessing null-based span at index 0");
 
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetNullReadOnlySpanElement(-1);
             }, "Should throw IndexOutOfRangeException when accessing null-based span at negative index");
@@ -274,19 +274,19 @@ namespace NFUnitTestTypes
             Assert.AreEqual((byte)0x0B, value, "Last element of slice should be 0x0B");
 
             // Invalid access at boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetSlicedReadOnlySpanElement(array, 4, 8, 8);
             }, "Should throw IndexOutOfRangeException at sliced span boundary");
 
             // Invalid access beyond boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetSlicedReadOnlySpanElement(array, 4, 8, 10);
             }, "Should throw IndexOutOfRangeException beyond sliced span boundary");
 
             // Invalid negative access
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetSlicedReadOnlySpanElement(array, 4, 8, -1);
             }, "Should throw IndexOutOfRangeException at negative index in sliced span");
@@ -308,13 +308,13 @@ namespace NFUnitTestTypes
             Assert.AreEqual((byte)0x80, value, "Last element should be 0x80");
 
             // Invalid access at boundary
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetStackAllocReadOnlySpanElement(8, 8);
             }, "Should throw IndexOutOfRangeException at stack-allocated span boundary");
 
             // Invalid negative access
-            Assert.ThrowsException(typeof(IndexOutOfRangeException), () =>
+            Assert.ThrowsExactly<IndexOutOfRangeException>(() =>
             {
                 _ = GetStackAllocReadOnlySpanElement(8, -1);
             }, "Should throw IndexOutOfRangeException at negative index in stack-allocated span");

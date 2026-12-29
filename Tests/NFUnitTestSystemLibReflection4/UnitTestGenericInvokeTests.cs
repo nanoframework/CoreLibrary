@@ -19,8 +19,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { "x" }));
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { 5 }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { new RefParameterTarget<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { new RefParameterTarget<string>() }); });
         }
 
         [TestMethod]
@@ -31,8 +31,8 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(7, (int)mi.Invoke(target, new object[] { 7 }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { "x" }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { 7L }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { 7L }); });
         }
 
         [TestMethod]
@@ -44,7 +44,7 @@ namespace NFUnitTestSystemLib
             SamplePoint result = (SamplePoint)mi.Invoke(new StructParameterTarget<SamplePoint>(), new object[] { point });
 
             Assert.AreEqual(3, result.X);
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(new StructParameterTarget<SamplePoint>(), new object[] { 3 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(new StructParameterTarget<SamplePoint>(), new object[] { 3 }); });
         }
 
         [TestMethod]
@@ -56,8 +56,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { new int[1] }));
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { new string[1] }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { new string[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { 5 }); });
         }
 
         [TestMethod]
@@ -69,8 +69,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { new Box<int>() }));
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { new Box<string>() }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { new Box<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { "x" }); });
         }
 
         [TestMethod]
@@ -81,8 +81,8 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(target, new object[] { new Box<Box<int>>() }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { new Box<Box<string>>() }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(target, new object[] { new Box<int>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { new Box<Box<string>>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(target, new object[] { new Box<int>() }); });
         }
 
         [TestMethod]
@@ -91,7 +91,7 @@ namespace NFUnitTestSystemLib
             MethodInfo mi = typeof(StaticMethodTarget<int>).GetMethod("Echo");
 
             Assert.AreEqual(5, (int)mi.Invoke(null, new object[] { 5 }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { "x" }); });
         }
 
         [TestMethod]
@@ -103,7 +103,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual("x", created.Value);
             Assert.IsFalse((object)created is ConstructorTarget<int>);
-            Assert.ThrowsException(typeof(ArgumentException), () => { ci.Invoke(new object[] { 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { ci.Invoke(new object[] { 5 }); });
         }
 
         [TestMethod]
@@ -114,7 +114,7 @@ namespace NFUnitTestSystemLib
             ValueConstructorTarget<int> created = (ValueConstructorTarget<int>)ci.Invoke(new object[] { 9 });
 
             Assert.AreEqual(9, created.Value);
-            Assert.ThrowsException(typeof(ArgumentException), () => { ci.Invoke(new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { ci.Invoke(new object[] { "x" }); });
         }
 
         [TestMethod]
@@ -122,8 +122,8 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo mi = typeof(MethodTypeParameterTarget).GetMethod("Take");
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { mi.Invoke(null, new object[] { 5 }); });
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { mi.Invoke(null, new object[] { null }); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { mi.Invoke(null, new object[] { 5 }); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { mi.Invoke(null, new object[] { null }); });
         }
 
         [TestMethod]
@@ -131,7 +131,7 @@ namespace NFUnitTestSystemLib
         {
             MethodInfo mi = typeof(OpenDefinitionTarget<>).GetMethod("Take");
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { mi.Invoke(null, new object[] { 5 }); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { mi.Invoke(null, new object[] { 5 }); });
         }
 
         [TestMethod]
@@ -146,7 +146,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(echo.ReturnType == typeof(int));
             Assert.IsTrue(take.GetParameters()[0].ParameterType == typeof(int));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { take.Invoke(target, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { take.Invoke(target, new object[] { "x" }); });
         }
 
         [TestMethod]
@@ -158,7 +158,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(1, (int)take.Invoke(target, new object[] { "x" }));
             Assert.AreEqual(1, (int)take.Invoke(target, new object[] { null }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { take.Invoke(target, new object[] { 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { take.Invoke(target, new object[] { 5 }); });
         }
 
         [TestMethod]
@@ -172,7 +172,7 @@ namespace NFUnitTestSystemLib
             field.SetValue(target, 4);
             Assert.AreEqual(4, target.Value);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { field.SetValue(target, "x"); });
+            Assert.ThrowsExactly<ArgumentException>(() => { field.SetValue(target, "x"); });
         }
 
         [TestMethod]
@@ -183,10 +183,10 @@ namespace NFUnitTestSystemLib
             MethodInfo box = typeof(ShapesDerived).GetMethod("TakeBox");
 
             Assert.AreEqual(1, (int)array.Invoke(target, new object[] { new int[1] }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { array.Invoke(target, new object[] { new string[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { array.Invoke(target, new object[] { new string[1] }); });
 
             Assert.AreEqual(1, (int)box.Invoke(target, new object[] { new Box<int>() }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { box.Invoke(target, new object[] { new Box<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { box.Invoke(target, new object[] { new Box<string>() }); });
         }
 
         [TestMethod]
@@ -196,7 +196,7 @@ namespace NFUnitTestSystemLib
             OpenChild<string> target = new OpenChild<string>();
 
             Assert.AreEqual(1, (int)take.Invoke(target, new object[] { "x" }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { take.Invoke(target, new object[] { 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { take.Invoke(target, new object[] { 5 }); });
         }
 
         [TestMethod]
@@ -206,7 +206,7 @@ namespace NFUnitTestSystemLib
             DeepChild<int> target = new DeepChild<int>();
 
             Assert.AreEqual(8, (int)echo.Invoke(target, new object[] { 8 }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { echo.Invoke(target, new object[] { "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { echo.Invoke(target, new object[] { "x" }); });
         }
 
         [TestMethod]
@@ -223,7 +223,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(dateTimeTarget.Value == moment);
             Assert.IsTrue(timeSpanTarget.Value == span);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { typeof(DateTimeDerived).GetField("Value").SetValue(dateTimeTarget, 5); });
+            Assert.ThrowsExactly<ArgumentException>(() => { typeof(DateTimeDerived).GetField("Value").SetValue(dateTimeTarget, 5); });
         }
 
         [TestMethod]
@@ -238,7 +238,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(3, target.Value.X);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { field.SetValue(target, 5); });
+            Assert.ThrowsExactly<ArgumentException>(() => { field.SetValue(target, 5); });
         }
 
         [TestMethod]

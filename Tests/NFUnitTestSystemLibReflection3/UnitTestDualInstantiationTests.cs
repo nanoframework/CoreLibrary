@@ -825,7 +825,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual("String2", ((IDiM2<DiA>)o).N<string>(new string[2]));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => typeof(IDiM2<DiA>).GetMethod("N").MakeGenericMethod(typeof(int)));
+            Assert.ThrowsExactly<ArgumentException>(() => typeof(IDiM2<DiA>).GetMethod("N").MakeGenericMethod(typeof(int)));
         }
     }
 }

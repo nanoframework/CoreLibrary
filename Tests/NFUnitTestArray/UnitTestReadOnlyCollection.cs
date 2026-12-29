@@ -29,9 +29,9 @@ namespace NFUnitTestArray
             list[0] = 7;
             Assert.AreEqual(7, array[0]);
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Add(4); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Insert(0, 4); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.RemoveAt(0); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Add(4); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Insert(0, 4); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.RemoveAt(0); });
 
             int sum = 0;
 
@@ -102,7 +102,7 @@ namespace NFUnitTestArray
         [TestMethod]
         public void NullListThrows()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { Assert.IsNotNull(new ReadOnlyCollection<int>(null)); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { Assert.IsNotNull(new ReadOnlyCollection<int>(null)); });
         }
 
         [TestMethod]
@@ -138,7 +138,7 @@ namespace NFUnitTestArray
             collection.CopyTo(target, 1);
             Assert.AreEqual(0, target[0]);
             Assert.AreEqual(3, target[3]);
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Assert.AreEqual(0, new ReadOnlyCollection<int>(new int[0])[0]); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Assert.AreEqual(0, new ReadOnlyCollection<int>(new int[0])[0]); });
         }
 
         [TestMethod]
@@ -150,12 +150,12 @@ namespace NFUnitTestArray
 
             Assert.IsTrue(list.IsReadOnly);
             Assert.AreEqual(1, list[0]);
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list[0] = 2; });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Add(2); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Clear(); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Insert(0, 2); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { Assert.IsTrue(list.Remove(1)); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.RemoveAt(0); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list[0] = 2; });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Add(2); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Clear(); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Insert(0, 2); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { Assert.IsTrue(list.Remove(1)); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.RemoveAt(0); });
             Assert.AreEqual(1, array[0]);
         }
 
@@ -177,12 +177,12 @@ namespace NFUnitTestArray
             Assert.AreEqual(1, list.IndexOf(2));
             Assert.AreEqual(-1, list.IndexOf("2"));
             Assert.AreEqual(-1, list.IndexOf(null));
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list[0] = 2; });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { Assert.AreEqual(0, list.Add(2)); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Clear(); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Insert(0, 2); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.Remove(1); });
-            Assert.ThrowsException(typeof(NotSupportedException), () => { list.RemoveAt(0); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list[0] = 2; });
+            Assert.ThrowsExactly<NotSupportedException>(() => { Assert.AreEqual(0, list.Add(2)); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Clear(); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Insert(0, 2); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.Remove(1); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { list.RemoveAt(0); });
 
             IList strings = new ReadOnlyCollection<string>(new string[] { "a", null });
             Assert.IsTrue(strings.Contains(null));
@@ -202,27 +202,27 @@ namespace NFUnitTestArray
             numbers.CopyTo(objects, 0);
             Assert.AreEqual(2, (int)objects[1]);
 
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { numbers.CopyTo(null, 0); });
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { numbers.CopyTo(new int[2], -1); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { numbers.CopyTo(new int[2], 1); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { numbers.CopyTo(new string[2], 0); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { numbers.CopyTo(null, 0); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { numbers.CopyTo(new int[2], -1); });
+            Assert.ThrowsExactly<ArgumentException>(() => { numbers.CopyTo(new int[2], 1); });
+            Assert.ThrowsExactly<ArgumentException>(() => { numbers.CopyTo(new string[2], 0); });
 
             ICollection names = new ReadOnlyCollection<object>(new object[] { "a", 1 });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { names.CopyTo(new string[2], 0); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { names.CopyTo(new string[2], 0); });
         }
 
         [TestMethod]
         public void NonGenericCopyToElementType()
         {
             ICollection empty = new ReadOnlyCollection<string>(new string[0]);
-            Assert.ThrowsException(typeof(ArgumentException), () => { empty.CopyTo(new Exception[0], 0); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { empty.CopyTo(new int[0], 0); });
+            Assert.ThrowsExactly<ArgumentException>(() => { empty.CopyTo(new Exception[0], 0); });
+            Assert.ThrowsExactly<ArgumentException>(() => { empty.CopyTo(new int[0], 0); });
 
             ICollection nulls = new ReadOnlyCollection<string>(new string[] { null });
-            Assert.ThrowsException(typeof(ArgumentException), () => { nulls.CopyTo(new Exception[1], 0); });
+            Assert.ThrowsExactly<ArgumentException>(() => { nulls.CopyTo(new Exception[1], 0); });
 
             ICollection numbers = new ReadOnlyCollection<int>(new int[0]);
-            Assert.ThrowsException(typeof(ArgumentException), () => { numbers.CopyTo(new string[0], 0); });
+            Assert.ThrowsExactly<ArgumentException>(() => { numbers.CopyTo(new string[0], 0); });
 
             // unrelated elements, related element types
             IComparable[] comparables = new IComparable[1];
@@ -241,7 +241,7 @@ namespace NFUnitTestArray
             ArgumentException[] narrowed = new ArgumentException[1];
             new ReadOnlyCollectionCopy<Exception>(derived).CopyTo(narrowed, 0);
             Assert.AreSame(derived, narrowed[0]);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { new ReadOnlyCollectionCopy<Exception>(new Exception()).CopyTo(narrowed, 0); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { new ReadOnlyCollectionCopy<Exception>(new Exception()).CopyTo(narrowed, 0); });
         }
 
         private class ReadOnlyCollectionCopy<T>

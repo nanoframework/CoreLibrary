@@ -53,7 +53,7 @@ namespace NFUnitTestSystemLib
         public void CopyTo_WithSmallerDestination_ShouldThrowArgumentException()
         {
             // Arrange, Act & Assert
-            Assert.ThrowsException(typeof(ArgumentException), () =>
+            Assert.ThrowsExactly<ArgumentException>(() =>
             {
                 int[] source = new int[] { 1, 2, 3, 4, 5 };
                 Span<int> destination = new Span<int>(new int[3]);

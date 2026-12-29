@@ -101,7 +101,7 @@ namespace NFUnitTestSystemLib
 
         private static void AssertTargetException(MethodInfo method, object target, object[] arguments = null)
         {
-            Assert.ThrowsException(typeof(TargetException), () => method.Invoke(target, arguments));
+            Assert.ThrowsExactly<TargetException>(() => method.Invoke(target, arguments));
         }
 
         [TestMethod]
@@ -196,7 +196,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual("gg", (string)closed.Invoke(new ItGeneric<int>(), null));
             AssertTargetException(closed, null);
-            Assert.ThrowsException(typeof(InvalidOperationException), () => open.Invoke(new ItGeneric<int>(), null));
+            Assert.ThrowsExactly<InvalidOperationException>(() => open.Invoke(new ItGeneric<int>(), null));
         }
 
         [TestMethod]
@@ -204,8 +204,8 @@ namespace NFUnitTestSystemLib
         {
             ConstructorInfo constructor = typeof(ItInstance).GetConstructor(new Type[0]);
 
-            Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(null, null));
-            Assert.ThrowsException(typeof(TargetException), () => constructor.Invoke(new ItOther(), null));
+            Assert.ThrowsExactly<TargetException>(() => constructor.Invoke(null, null));
+            Assert.ThrowsExactly<TargetException>(() => constructor.Invoke(new ItOther(), null));
         }
     }
 }

@@ -168,9 +168,9 @@ namespace NFUnitTestSystemLib
             SzbItem<int>[] boxes = new SzbItem<int>[] { new SzbItem<int>(1) };
             string[] strings = new string[] { "a" };
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => ((ICollection<int[]>)jagged).Clear());
-            Assert.ThrowsException(typeof(NotSupportedException), () => ((ICollection<SzbItem<int>>)boxes).Clear());
-            Assert.ThrowsException(typeof(NotSupportedException), () => ((ICollection<string>)strings).Clear());
+            Assert.ThrowsExactly<NotSupportedException>(() => ((ICollection<int[]>)jagged).Clear());
+            Assert.ThrowsExactly<NotSupportedException>(() => ((ICollection<SzbItem<int>>)boxes).Clear());
+            Assert.ThrowsExactly<NotSupportedException>(() => ((ICollection<string>)strings).Clear());
 
             Assert.IsNotNull(jagged[0]);
             Assert.IsNotNull(boxes[0]);

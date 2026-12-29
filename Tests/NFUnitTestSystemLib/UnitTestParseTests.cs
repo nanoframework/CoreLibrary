@@ -510,7 +510,7 @@ namespace NFUnitTestSystemLib
             {
                 OutputHelper.WriteLine($"parse {strArr[i]}");
 
-                Assert.ThrowsException(typeof(FormatException),
+                Assert.ThrowsExactly<FormatException>(
                               () => { double.Parse(strArr[i]); },
                               $"Should throw exception of type FormatExeception while parsing string: '{strArr[i]}'");
 
@@ -679,7 +679,7 @@ namespace NFUnitTestSystemLib
             {
                 OutputHelper.WriteLine($"parse {strArr[i]}");
 
-                Assert.ThrowsException(typeof(FormatException),
+                Assert.ThrowsExactly<FormatException>(
                               () => { float.Parse(strArr[i]); },
                               $"Should throw exception of type FormatExeception while parsing string: '{strArr[i]}'");
 
@@ -837,7 +837,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void SByte_ArgumentNullException_Test_17()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { sbyte.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { sbyte.Parse(str); });
         }
 
         [TestMethod]
@@ -849,7 +849,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Byte_ArgumentNullException_Test_18()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { byte.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { byte.Parse(str); });
         }
 
         [TestMethod]
@@ -861,7 +861,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Int16_ArgumentNullException_Test_19()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { short.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { short.Parse(str); });
         }
 
         [TestMethod]
@@ -873,7 +873,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void UInt16_ArgumentNullException_Test_20()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { ushort.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { ushort.Parse(str); });
         }
 
         [TestMethod]
@@ -885,7 +885,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Int32_ArgumentNullException_Test_21()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { int.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { int.Parse(str); });
         }
 
         [TestMethod]
@@ -897,7 +897,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void UInt32_ArgumentNullException_Test_22()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { uint.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { uint.Parse(str); });
         }
 
         [TestMethod]
@@ -909,7 +909,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Int64_ArgumentNullException_Test_23()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { long.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { long.Parse(str); });
         }
 
         [TestMethod]
@@ -921,7 +921,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void UInt64_ArgumentNullException_Test_24()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { ulong.Parse(str); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { ulong.Parse(str); });
         }
 
         [TestMethod]
@@ -974,7 +974,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = sbyte.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = sbyte.Parse(strArr[i]); });
 
                 Assert.IsFalse(sbyte.TryParse(strArr[i], out _));
             }
@@ -982,7 +982,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = sbyte.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = sbyte.Parse(rdmString); });
 
                 Assert.IsFalse(sbyte.TryParse(rdmString, out _));
             }
@@ -994,7 +994,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = byte.Parse(strArr[i]); }, $"Value '{strArr[i]}' did not throw exception of type FormatException");
+                Assert.ThrowsExactly<FormatException>(() => { _ = byte.Parse(strArr[i]); }, $"Value '{strArr[i]}' did not throw exception of type FormatException");
 
                 Assert.IsFalse(byte.TryParse(strArr[i], out _));
             }
@@ -1003,7 +1003,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = byte.Parse(rdmString); }, $"Random string '{rdmString}' did not throw exception of FormatException");
+                Assert.ThrowsExactly<FormatException>(() => { _ = byte.Parse(rdmString); }, $"Random string '{rdmString}' did not throw exception of FormatException");
 
                 Assert.IsFalse(byte.TryParse(rdmString, out _));
             }
@@ -1015,7 +1015,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = short.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = short.Parse(strArr[i]); });
 
                 Assert.IsFalse(short.TryParse(strArr[i], out _));
             }
@@ -1023,7 +1023,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = short.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = short.Parse(rdmString); });
 
                 Assert.IsFalse(short.TryParse(rdmString, out _));
             }
@@ -1035,7 +1035,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = ushort.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = ushort.Parse(strArr[i]); });
 
                 Assert.IsFalse(ushort.TryParse(strArr[i], out _));
             }
@@ -1043,7 +1043,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = ushort.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = ushort.Parse(rdmString); });
 
                 Assert.IsFalse(ushort.TryParse(rdmString, out _));
             }
@@ -1055,7 +1055,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = int.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = int.Parse(strArr[i]); });
 
                 Assert.IsFalse(int.TryParse(strArr[i], out _));
             }
@@ -1063,7 +1063,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = int.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = int.Parse(rdmString); });
 
                 Assert.IsFalse(int.TryParse(rdmString, out _));
             }
@@ -1075,7 +1075,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = uint.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = uint.Parse(strArr[i]); });
 
                 Assert.IsFalse(uint.TryParse(strArr[i], out _));
             }
@@ -1083,7 +1083,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = uint.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = uint.Parse(rdmString); });
 
                 Assert.IsFalse(uint.TryParse(rdmString, out _));
             }
@@ -1095,7 +1095,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = long.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = long.Parse(strArr[i]); });
 
                 Assert.IsFalse(long.TryParse(strArr[i], out _));
             }
@@ -1103,7 +1103,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = long.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = long.Parse(rdmString); });
 
                 Assert.IsFalse(long.TryParse(rdmString, out _));
             }
@@ -1115,7 +1115,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "", "1,234", "123e5", "a", "3.14159265358979" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(FormatException), () => { _ = ulong.Parse(strArr[i]); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = ulong.Parse(strArr[i]); });
 
                 Assert.IsFalse(ulong.TryParse(strArr[i], out _));
             }
@@ -1123,7 +1123,7 @@ namespace NFUnitTestSystemLib
             {
                 string rdmString = GetRandomString();
 
-                Assert.ThrowsException(typeof(FormatException), () => { _ = ulong.Parse(rdmString); });
+                Assert.ThrowsExactly<FormatException>(() => { _ = ulong.Parse(rdmString); });
 
                 Assert.IsFalse(ulong.TryParse(rdmString, out _));
             }
@@ -1141,7 +1141,7 @@ namespace NFUnitTestSystemLib
                                              ((long)sbyte.MaxValue + 1).ToString(), ((long)sbyte.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = sbyte.Parse(strArr[i]); }, $"The value '{strArr[i]}' did not produce an exception type of ArgumentOutOfRange");
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = sbyte.Parse(strArr[i]); }, $"The value '{strArr[i]}' did not produce an exception type of ArgumentOutOfRange");
 
                 Assert.IsFalse(sbyte.TryParse(strArr[i], out _));
             }
@@ -1154,7 +1154,7 @@ namespace NFUnitTestSystemLib
                                              ((long)byte.MaxValue + 1).ToString(), ((long)byte.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = byte.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = byte.Parse(strArr[i]); });
 
                 Assert.IsFalse(byte.TryParse(strArr[i], out _));
             }
@@ -1167,7 +1167,7 @@ namespace NFUnitTestSystemLib
                                              ((long)short.MaxValue + 1).ToString(), ((long)short.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = short.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = short.Parse(strArr[i]); });
 
                 Assert.IsFalse(short.TryParse(strArr[i], out _));
             }
@@ -1180,7 +1180,7 @@ namespace NFUnitTestSystemLib
                                              ((long)ushort.MaxValue + 1).ToString(), ((long)ushort.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = ushort.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = ushort.Parse(strArr[i]); });
 
                 Assert.IsFalse(ushort.TryParse(strArr[i], out _));
             }
@@ -1193,7 +1193,7 @@ namespace NFUnitTestSystemLib
                                              ((long)int.MaxValue + 1).ToString(), ((long)int.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = int.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = int.Parse(strArr[i]); });
 
                 Assert.IsFalse(int.TryParse(strArr[i], out _));
             }
@@ -1206,7 +1206,7 @@ namespace NFUnitTestSystemLib
                                              ((long)uint.MaxValue + 1).ToString(), ((long)uint.MaxValue + 100).ToString() };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = uint.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = uint.Parse(strArr[i]); });
 
                 Assert.IsFalse(uint.TryParse(strArr[i], out _));
             }
@@ -1220,7 +1220,7 @@ namespace NFUnitTestSystemLib
                                              "9223372036854775808", "9223372036854775900" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = long.Parse(strArr[i]); }, $"An exception of type ArgumentOutOfRangeException was not thrown when values was {strArr[i]}");
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = long.Parse(strArr[i]); }, $"An exception of type ArgumentOutOfRangeException was not thrown when values was {strArr[i]}");
 
                 Assert.IsFalse(long.TryParse(strArr[i], out _));
             }
@@ -1232,7 +1232,7 @@ namespace NFUnitTestSystemLib
             string[] strArr = new string[] { "-1", "-100", "18446744073709551616", "18446744073709551700" };
             for (int i = 0; i < strArr.Length; i++)
             {
-                Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = ulong.Parse(strArr[i]); });
+                Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = ulong.Parse(strArr[i]); });
 
                 Assert.IsFalse(ulong.TryParse(strArr[i], out _));
             }
@@ -1299,31 +1299,31 @@ namespace NFUnitTestSystemLib
             Guid guid = (Guid)o_guid;
 
             // Now casts that should throw exception. Any cast that does not throw - means error.
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 MyEnum1 e1 = (MyEnum1)o_enum;
             }, "Trying to cast incompatible enums - should throw InvalidCastException");
 
             // Now casts that should throw exception. Any cast that does not throw - means error.
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 int i = (int)o_long;
             }, "Trying to cast long to int - should throw InvalidCastException");
 
             // Now casts that should throw exception. Any cast that does not throw - means error.
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 int i = (int)o_class;
             }, "Trying to cast object to int - should throw InvalidCastException");
 
             // Now casts that should throw exception. Any cast that does not throw - means error.
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 int i = (int)o_enum;
             }, "Trying to cast enum to int - should throw InvalidCastException");
 
             // Now casts that should throw exception. Any cast that does not throw - means error.
-            Assert.ThrowsException(typeof(InvalidCastException), () =>
+            Assert.ThrowsExactly<InvalidCastException>(() =>
             {
                 int i = (int)o_guid;
             }, "Trying to cast Guid to int - should throw InvalidCastException");

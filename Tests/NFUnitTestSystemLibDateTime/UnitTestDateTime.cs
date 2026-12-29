@@ -2270,7 +2270,7 @@ namespace NFUnitTestSystemLib
         {
             // Creating a DateTime with -ve Ticks and,
             // verifying ArgumentOutOfRangeException is thrown
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = new DateTime(-(new Random().Next(10) + 1)); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = new DateTime(-(new Random().Next(10) + 1)); });
         }
 
         [TestMethod]
@@ -2278,8 +2278,8 @@ namespace NFUnitTestSystemLib
         {
             // Creating a DateTime later than DateTime.MaxValue and,
             // verifying ArgumentOutOfRangeException is thrown
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = new DateTime(DateTime.MaxValue.Ticks + 1); });
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { _ = new DateTime(10000, 1, 1, 0, 0, 0, 0); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = new DateTime(DateTime.MaxValue.Ticks + 1); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { _ = new DateTime(10000, 1, 1, 0, 0, 0, 0); });
         }
 
         [TestMethod]
@@ -2992,7 +2992,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string format in formats)
             {
-                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
+                Assert.ThrowsExactly<FormatException>(() => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
             }
         }
 
@@ -3022,7 +3022,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string format in formats)
             {
-                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
+                Assert.ThrowsExactly<FormatException>(() => OutputHelper.WriteLine(dateTime.ToString(format)), $"format '{format}'");
             }
         }
 
@@ -3209,7 +3209,7 @@ namespace NFUnitTestSystemLib
 
             foreach (string input in inputs)
             {
-                Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(DateTime.Parse(input).ToString()), $"Parse '{input}'");
+                Assert.ThrowsExactly<FormatException>(() => OutputHelper.WriteLine(DateTime.Parse(input).ToString()), $"Parse '{input}'");
                 Assert.IsFalse(DateTime.TryParse(input, out DateTime result), $"TryParse '{input}'");
                 Assert.AreEqual(DateTime.MinValue.Ticks, result.Ticks, $"TryParse result '{input}'");
             }
@@ -3218,7 +3218,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void DateTime_Parse_Null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => OutputHelper.WriteLine(DateTime.Parse(null).ToString()));
+            Assert.ThrowsExactly<ArgumentNullException>(() => OutputHelper.WriteLine(DateTime.Parse(null).ToString()));
             Assert.IsFalse(DateTime.TryParse(null, out DateTime result));
             Assert.AreEqual(DateTime.MinValue.Ticks, result.Ticks);
             Assert.AreEqual(DateTime.MinValue.Ticks, Convert.ToDateTime((string)null).Ticks);
@@ -3242,9 +3242,9 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void DateTime_Constructor_OutOfRangeComponentThrows()
         {
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2024, 1, 1, 0, 0, 0, 1000).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2024, 2, 31).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(new DateTime(2023, 2, 29, 0, 0, 0, 0).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new DateTime(2024, 1, 1, 0, 0, 0, 1000).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new DateTime(2024, 2, 31).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(new DateTime(2023, 2, 29, 0, 0, 0, 0).ToString()));
             Assert.AreEqual(999, new DateTime(2024, 1, 1, 0, 0, 0, 999).Millisecond);
             Assert.AreEqual(29, new DateTime(2024, 2, 29).Day);
         }
@@ -3252,8 +3252,8 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void DateTime_DaysInMonth_InvalidMonthThrows()
         {
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 0).ToString()));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 13).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 0).ToString()));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => OutputHelper.WriteLine(DateTime.DaysInMonth(2024, 13).ToString()));
             Assert.AreEqual(29, DateTime.DaysInMonth(2024, 2));
         }
 
@@ -3264,7 +3264,7 @@ namespace NFUnitTestSystemLib
             DateTime later = new DateTime(2024, 1, 2);
             object boxed = earlier;
 
-            Assert.ThrowsException(typeof(ArgumentException), () => OutputHelper.WriteLine(earlier.CompareTo((object)1).ToString()));
+            Assert.ThrowsExactly<ArgumentException>(() => OutputHelper.WriteLine(earlier.CompareTo((object)1).ToString()));
             Assert.AreEqual(1, earlier.CompareTo((object)null));
             Assert.AreEqual(-1, earlier.CompareTo((object)later));
             Assert.AreEqual(-1, earlier.CompareTo(later));

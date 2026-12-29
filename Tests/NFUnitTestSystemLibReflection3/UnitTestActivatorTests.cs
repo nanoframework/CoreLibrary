@@ -167,20 +167,20 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void CreateInstanceOfT_WithoutAPublicParameterlessConstructor_ThrowsMissingMethodException_Deviation()
         {
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<string>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<AcAbstract>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<AcOnlyArgument>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<AcPrivate>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<AcProtected>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<IAcMark>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<int[]>());
-            Assert.ThrowsException(typeof(MissingMethodException), () => Activator.CreateInstance<Action>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<string>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<AcAbstract>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<AcOnlyArgument>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<AcPrivate>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<AcProtected>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<IAcMark>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<int[]>());
+            Assert.ThrowsExactly<MissingMethodException>(() => Activator.CreateInstance<Action>());
         }
 
         [TestMethod]
         public void CreateInstanceOfT_ConstructorThatThrows_IsNotWrapped_Deviation()
         {
-            Assert.ThrowsException(typeof(InvalidOperationException), () => Activator.CreateInstance<AcThrower>());
+            Assert.ThrowsExactly<InvalidOperationException>(() => Activator.CreateInstance<AcThrower>());
         }
 
         [TestMethod]
@@ -193,7 +193,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull(new AcFactory<AcBox<int>>().Make());
             Assert.IsTrue(new AcFactory<AcBox<int>>().Make() is AcBox<int>);
             Assert.AreEqual(9, new AcFactory<AcPlain>().Make().Value);
-            Assert.ThrowsException(typeof(InvalidOperationException), () => new AcFactory<AcThrower>().Make());
+            Assert.ThrowsExactly<InvalidOperationException>(() => new AcFactory<AcThrower>().Make());
         }
     }
 }

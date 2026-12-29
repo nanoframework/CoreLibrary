@@ -168,12 +168,12 @@ namespace NFUnitTestSystemLibReflection3
         [TestMethod]
         public void NullArgumentsThrowArgumentNullException()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetConstructor(null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetMethod(null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetMethod(null, new Type[0]));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetMethod("Who", (Type[])null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetMethod(null, BindingFlags.Public | BindingFlags.Instance));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => typeof(ListLeaf).GetField(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetConstructor(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetMethod(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetMethod(null, new Type[0]));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetMethod("Who", (Type[])null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetMethod(null, BindingFlags.Public | BindingFlags.Instance));
+            Assert.ThrowsExactly<ArgumentNullException>(() => typeof(ListLeaf).GetField(null));
         }
     }
 }

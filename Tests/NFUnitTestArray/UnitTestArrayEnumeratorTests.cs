@@ -16,7 +16,7 @@ namespace NFUnitTestArray
             int[] array = new int[] { 1, 2 };
             IEnumerator enumerator = array.GetEnumerator();
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
         }
 
         [TestMethod]
@@ -30,7 +30,7 @@ namespace NFUnitTestArray
             Assert.AreEqual(2, (int)enumerator.Current);
             Assert.IsFalse(enumerator.MoveNext());
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
         }
 
         [TestMethod]
@@ -44,7 +44,7 @@ namespace NFUnitTestArray
 
             enumerator.Reset();
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
 
             Assert.IsTrue(enumerator.MoveNext());
             Assert.AreEqual("a", (string)enumerator.Current);
@@ -57,7 +57,7 @@ namespace NFUnitTestArray
             IEnumerator enumerator = array.GetEnumerator();
 
             Assert.IsFalse(enumerator.MoveNext());
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
         }
 
         [TestMethod]
@@ -85,11 +85,11 @@ namespace NFUnitTestArray
 
             IEnumerator enumerator = list.GetEnumerator();
 
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
             Assert.IsTrue(enumerator.MoveNext());
             Assert.AreEqual(1, (int)enumerator.Current);
             Assert.IsFalse(enumerator.MoveNext());
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { Assert.IsNotNull(enumerator.Current); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { Assert.IsNotNull(enumerator.Current); });
         }
     }
 }

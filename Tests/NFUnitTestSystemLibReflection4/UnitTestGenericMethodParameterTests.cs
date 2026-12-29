@@ -121,9 +121,9 @@ namespace NFUnitTestSystemLib
         [TestMethod] public void MethodIsBoxOfU() { Assert.IsTrue(new MpHolder<int>().IsBoxOfU<string>(new MpBox<string>())); Assert.IsFalse(new MpHolder<int>().IsBoxOfU<string>(new MpBox<int>())); }
         [TestMethod] public void MethodIsBox() { Assert.IsTrue(MpMethods.IsBoxOf<int>(new MpBox<int>())); Assert.IsFalse(MpMethods.IsBoxOf<int>(new MpBox<string>())); }
         [TestMethod] public void CastArray_Ok() { Assert.IsNotNull(MpMethods.CastArray<int>(new int[1])); }
-        [TestMethod] public void CastArray_Wrong() { Assert.ThrowsException(typeof(InvalidCastException), () => { MpMethods.CastArray<string>(new int[1]); }); }
+        [TestMethod] public void CastArray_Wrong() { Assert.ThrowsExactly<InvalidCastException>(() => { MpMethods.CastArray<string>(new int[1]); }); }
         [TestMethod] public void CastBox_Ok() { Assert.IsNotNull(MpMethods.CastBox<int>(new MpBox<int>())); }
-        [TestMethod] public void CastBox_Wrong() { Assert.ThrowsException(typeof(InvalidCastException), () => { MpMethods.CastBox<string>(new MpBox<int>()); }); }
+        [TestMethod] public void CastBox_Wrong() { Assert.ThrowsExactly<InvalidCastException>(() => { MpMethods.CastBox<string>(new MpBox<int>()); }); }
         [TestMethod] public void ClassMethodIsArrayOfU() { Assert.IsTrue(new MpHolder<int>().IsArrayOfU<string>(new string[1])); Assert.IsFalse(new MpHolder<int>().IsArrayOfU<string>(new int[1])); }
 
         [TestMethod]

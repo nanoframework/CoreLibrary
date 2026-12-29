@@ -362,7 +362,7 @@ namespace NFUnitTestThread
             statusChecker.m_result = false;
             // Changing period to -ve
             // period is negative and is not equal to Infinite (or -1) should throw an exception
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 stateTimer.Change(0, -2);
                 // Waiting and verifying
@@ -403,7 +403,7 @@ namespace NFUnitTestThread
             statusChecker.m_result = false;
             // Changing period -ve
             // duetime is negative and is not equal to Infinite(or -1) should throw an exception
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () =>
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
                 stateTimer.Change(-2, 500);
                 // Waiting and verifying
@@ -429,7 +429,7 @@ namespace NFUnitTestThread
 
             OutputHelper.WriteLine("Creating timer: " +
                 DateTime.UtcNow.ToString());
-            Assert.ThrowsException(typeof(ArgumentNullException), () =>
+            Assert.ThrowsExactly<ArgumentNullException>(() =>
             {
                 // Passing a 'null' callback parameter to a timer should throw exception
                 Timer stateTimer = new Timer(null, autoEvent, 1000, 250);

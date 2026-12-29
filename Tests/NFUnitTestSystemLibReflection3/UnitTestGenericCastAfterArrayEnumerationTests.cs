@@ -177,7 +177,7 @@ namespace NFUnitTestSystemLib
             Assert.IsTrue(cast.HasValue);
             VerifyPoint(cast.Value);
             Assert.IsFalse(CastToNullable<Point>(null).HasValue);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastToNullable<Point>(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastToNullable<Point>(5));
 
             Point? local = ThroughNullableLocal<Point>(point);
 
@@ -210,7 +210,7 @@ namespace NFUnitTestSystemLib
             Assert.AreSame(names, OuterThroughLocal<string[]>(names));
 
             Assert.IsFalse(OuterIsOf<Item>(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => OuterCastTo<Item>(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => OuterCastTo<Item>(5));
         }
 
         [TestMethod]
@@ -262,10 +262,10 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(new Holder<Item>().Is("text"));
             Assert.IsFalse(new Holder<Point>().Is(5));
             Assert.IsFalse(new Holder<string[]>().Is(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new Holder<Item>().As(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new Holder<Item>().As("text"));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new Holder<Point>().As(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => new Holder<string[]>().As(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => new Holder<Item>().As(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => new Holder<Item>().As("text"));
+            Assert.ThrowsExactly<InvalidCastException>(() => new Holder<Point>().As(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => new Holder<string[]>().As(5));
         }
 
         private static void EnumerateNumbers(bool throughGenericCollection)
@@ -333,11 +333,11 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(IsOf<Point>(5));
             Assert.IsFalse(IsOf<string[]>(5));
             Assert.IsFalse(IsOf<ArgumentException>(new InvalidOperationException()));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<Item>(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<Item>("text"));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<Point>(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<string[]>(5));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<ArgumentException>(new InvalidOperationException()));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<Item>(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<Item>("text"));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<Point>(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<string[]>(5));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<ArgumentException>(new InvalidOperationException()));
         }
 
         private static void VerifyPoint(Point point)

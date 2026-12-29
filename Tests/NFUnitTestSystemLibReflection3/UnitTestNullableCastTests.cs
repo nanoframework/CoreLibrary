@@ -76,9 +76,9 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse((seven as Point?).HasValue);
             Assert.IsFalse(seven is long?);
             Assert.IsFalse(text is int?);
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((Point?)seven).HasValue));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((long?)seven).HasValue));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((int?)text).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((Point?)seven).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((long?)seven).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((int?)text).HasValue));
         }
 
         [TestMethod]
@@ -100,8 +100,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual((int)Color.Green, (int)((Color?)color).Value);
             Assert.IsFalse(color is int?);
             Assert.IsFalse(one is Color?);
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((int?)color).HasValue));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((Color?)one).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((int?)color).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((Color?)one).HasValue));
         }
 
         [TestMethod]
@@ -133,7 +133,7 @@ namespace NFUnitTestSystemLib
             Assert.IsFalse(CastToNullable<Point>(null).HasValue);
             Assert.AreEqual(7, AsNullable<int>(seven).Value);
             Assert.IsFalse(AsNullable<int>(point).HasValue);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastToNullable<Point>(7));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastToNullable<Point>(7));
         }
 
         [TestMethod]
@@ -148,8 +148,8 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(7, CastTo<int?>(seven).Value);
             Assert.IsFalse(CastTo<int?>(null).HasValue);
             Assert.AreEqual(3, CastTo<Point?>(NewPoint()).Value.X);
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<int?>("text"));
-            Assert.ThrowsException(typeof(InvalidCastException), () => CastTo<Point?>(7));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<int?>("text"));
+            Assert.ThrowsExactly<InvalidCastException>(() => CastTo<Point?>(7));
         }
 
         [TestMethod]
@@ -191,7 +191,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNull(numbers.Box(null));
             Assert.AreEqual(5, (int)numbers.Box(5));
             Assert.AreEqual(3, points.Cast(NewPoint()).Value.X);
-            Assert.ThrowsException(typeof(InvalidCastException), () => points.Cast(7));
+            Assert.ThrowsExactly<InvalidCastException>(() => points.Cast(7));
         }
 
         [TestMethod]
@@ -204,7 +204,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual(4, ((Pair<int>?)boxed).Value.Value);
             Assert.IsTrue(IsNullableOf<Pair<int>>(boxed));
             Assert.IsFalse(IsNullableOf<Pair<string>>(boxed));
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((Pair<string>?)boxed).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((Pair<string>?)boxed).HasValue));
         }
 
         [TestMethod]
@@ -213,7 +213,7 @@ namespace NFUnitTestSystemLib
             object numbers = new int[1];
 
             Assert.IsFalse(numbers is int?);
-            Assert.ThrowsException(typeof(InvalidCastException), () => Assert.IsTrue(((int?)numbers).HasValue));
+            Assert.ThrowsExactly<InvalidCastException>(() => Assert.IsTrue(((int?)numbers).HasValue));
         }
 
         [TestMethod]

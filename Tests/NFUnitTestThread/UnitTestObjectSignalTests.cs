@@ -240,11 +240,11 @@ namespace NFUnitTestThread
         [TestMethod]
         public void Signal_Arguments_Are_Checked_Test()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => WaitHandle.SignalObject(null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => WaitHandle.ResetObject(null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => WaitHandle.WaitObject(null, 0));
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => WaitHandle.WaitObject(new Plain(), -2));
-            Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.SignalObject(typeof(int)));
+            Assert.ThrowsExactly<ArgumentNullException>(() => WaitHandle.SignalObject(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => WaitHandle.ResetObject(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => WaitHandle.WaitObject(null, 0));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => WaitHandle.WaitObject(new Plain(), -2));
+            Assert.ThrowsExactly<NotSupportedException>(() => WaitHandle.SignalObject(typeof(int)));
         }
 
         [TestMethod]
@@ -253,8 +253,8 @@ namespace NFUnitTestThread
             Thread worker = new Thread(() => Thread.Sleep(Timeout.Infinite));
             worker.Start();
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.SignalObject(worker));
-            Assert.ThrowsException(typeof(NotSupportedException), () => WaitHandle.ResetObject(worker));
+            Assert.ThrowsExactly<NotSupportedException>(() => WaitHandle.SignalObject(worker));
+            Assert.ThrowsExactly<NotSupportedException>(() => WaitHandle.ResetObject(worker));
             Assert.IsFalse(worker.Join(50));
 
             worker.Abort();

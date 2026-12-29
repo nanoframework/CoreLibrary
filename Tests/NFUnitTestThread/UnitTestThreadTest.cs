@@ -911,7 +911,7 @@ namespace NFUnitTestThread
 
             Thread newThread1 = new Thread(Work.DoWork);
             newThread1.Start();
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { newThread1.Join(-77); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { newThread1.Join(-77); });
         }
 
         [TestMethod]
@@ -925,7 +925,7 @@ namespace NFUnitTestThread
 
             // Verify ArgumentOutOfRangeException exception is thrown
             // Why not for -1 ?
-            Assert.ThrowsException(typeof(ArgumentOutOfRangeException), () => { Thread.Sleep(-2); });
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => { Thread.Sleep(-2); });
         }
 
         [TestMethod]
@@ -939,7 +939,7 @@ namespace NFUnitTestThread
 
             // The type of exception thrown should be ThreadStateException
             Thread newThread1 = new Thread(Work.DoWork);
-            Assert.ThrowsException(typeof(Exception), () => { newThread1.Join(); });
+            Assert.ThrowsExactly<Exception>(() => { newThread1.Join(); });
         }
 
         [TestMethod]
@@ -953,7 +953,7 @@ namespace NFUnitTestThread
 
             // The type of exception thrown should be ThreadStateException
             Thread newThread1 = new Thread(Work.DoWork);
-            Assert.ThrowsException(typeof(Exception), () => { newThread1.Suspend(); });
+            Assert.ThrowsExactly<Exception>(() => { newThread1.Suspend(); });
         }
 
         [TestMethod]
@@ -968,7 +968,7 @@ namespace NFUnitTestThread
 
             // The type of exception thrown should be ThreadStateException
             Thread newThread1 = new Thread(Work.DoWork);
-            Assert.ThrowsException(typeof(Exception), () => { newThread1.Resume(); });
+            Assert.ThrowsExactly<Exception>(() => { newThread1.Resume(); });
         }
 
         static bool sleepZero = false;

@@ -393,7 +393,7 @@ namespace NFUnitTestSystemLib
         [TestMethod]
         public void Format_ToStringThrows()
         {
-            Assert.ThrowsException(typeof(InvalidOperationException), () => { string.Format("{0} {1}", DateTime.UtcNow, new FormatThrows()); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => { string.Format("{0} {1}", DateTime.UtcNow, new FormatThrows()); });
         }
 
         [TestMethod]
@@ -420,8 +420,8 @@ namespace NFUnitTestSystemLib
             DateTime dateTime = new DateTime(638448087090070089L);
             TimeSpan timeSpan = new TimeSpan(0, 5, 0);
 
-            Assert.ThrowsException(typeof(FormatException), () => OutputHelper.WriteLine(string.Format("{0:K}", dateTime)));
-            Assert.ThrowsException(typeof(NotSupportedException), () => OutputHelper.WriteLine(string.Format("{0:g}", timeSpan)));
+            Assert.ThrowsExactly<FormatException>(() => OutputHelper.WriteLine(string.Format("{0:K}", dateTime)));
+            Assert.ThrowsExactly<NotSupportedException>(() => OutputHelper.WriteLine(string.Format("{0:g}", timeSpan)));
         }
 
         [TestMethod]
@@ -694,7 +694,7 @@ namespace NFUnitTestSystemLib
             string s = "Hello";
 
             // Value is null
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { s.StartsWith(null); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { s.StartsWith(null); });
         }
 
         [TestMethod]
@@ -718,7 +718,7 @@ namespace NFUnitTestSystemLib
             string s = "Hello";
 
             // Value is null
-            Assert.ThrowsException(typeof(ArgumentNullException), () => { s.EndsWith(null); });
+            Assert.ThrowsExactly<ArgumentNullException>(() => { s.EndsWith(null); });
         }
 
         [TestMethod]

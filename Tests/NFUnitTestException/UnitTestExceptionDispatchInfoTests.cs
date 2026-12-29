@@ -75,7 +75,7 @@ namespace NFUnitTestException
         [TestMethod]
         public void Capture_Null_Throws_Test()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ExceptionDispatchInfo.Capture(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ExceptionDispatchInfo.Capture(null));
         }
 
         [TestMethod]

@@ -21,7 +21,7 @@ namespace NFUnitTestSystemLib
     {
         private static void AssertSetValueRejected(FieldInfo field, object holder, object value)
         {
-            Assert.ThrowsException(typeof(ArgumentException), () => { field.SetValue(holder, value); });
+            Assert.ThrowsExactly<ArgumentException>(() => { field.SetValue(holder, value); });
         }
 
         // castclass
@@ -39,7 +39,7 @@ namespace NFUnitTestSystemLib
         {
             object value = new GaB<int>();
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaB<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaB<string>)value; });
         }
 
         [TestMethod]
@@ -48,7 +48,7 @@ namespace NFUnitTestSystemLib
             object value = new GaC<GaFoo>();
 
             Assert.IsNotNull((GaC<GaFoo>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaC<GaBar>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaC<GaBar>)value; });
         }
 
         [TestMethod]
@@ -57,8 +57,8 @@ namespace NFUnitTestSystemLib
             object value = new GaD<GaInner<int>>();
 
             Assert.IsNotNull((GaD<GaInner<int>>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaD<GaInner<string>>)value; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaD<GaOtherInner<int>>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaD<GaInner<string>>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaD<GaOtherInner<int>>)value; });
         }
 
         [TestMethod]
@@ -67,8 +67,8 @@ namespace NFUnitTestSystemLib
             object value = new GaE<int[]>();
 
             Assert.IsNotNull((GaE<int[]>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaE<int>)value; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaE<int[][]>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaE<int>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaE<int[][]>)value; });
         }
 
         [TestMethod]
@@ -77,7 +77,7 @@ namespace NFUnitTestSystemLib
             object value = new GaPair<GaInner<int>, string>();
 
             Assert.IsNotNull((GaPair<GaInner<int>, string>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaPair<GaInner<int>, long>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaPair<GaInner<int>, long>)value; });
         }
 
         [TestMethod]
@@ -86,7 +86,7 @@ namespace NFUnitTestSystemLib
             object value = new GaImpl<int>();
 
             Assert.IsNotNull((IGa<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IGa<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IGa<string>)value; });
         }
 
         [TestMethod]
@@ -95,7 +95,7 @@ namespace NFUnitTestSystemLib
             object value = new GaIntImpl();
 
             Assert.IsNotNull((IGa<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IGa<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IGa<string>)value; });
         }
 
         [TestMethod]
@@ -104,9 +104,9 @@ namespace NFUnitTestSystemLib
             object value = new int[1];
 
             Assert.IsNotNull((IEnumerable<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IEnumerable<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IEnumerable<string>)value; });
             Assert.IsNotNull((IEnumerable<uint>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IEnumerable<long>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IEnumerable<long>)value; });
         }
 
         [TestMethod]
@@ -115,7 +115,7 @@ namespace NFUnitTestSystemLib
             object value = new int[1][];
 
             Assert.IsNotNull((IEnumerable<int[]>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IEnumerable<int>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IEnumerable<int>)value; });
         }
 
         [TestMethod]
@@ -125,7 +125,7 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull((IEnumerable<string>)value);
             Assert.IsNotNull((IEnumerable<object>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IEnumerable<Exception>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IEnumerable<Exception>)value; });
         }
 
         [TestMethod]
@@ -133,7 +133,7 @@ namespace NFUnitTestSystemLib
         {
             object value = new int[1];
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IEnumerable<object>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IEnumerable<object>)value; });
         }
 
         [TestMethod]
@@ -142,7 +142,7 @@ namespace NFUnitTestSystemLib
             Assert.IsNotNull(GaCasts.CastToGaF<int>(new GaF<int>()));
             Assert.IsNull(GaCasts.CastToGaF<int>(null));
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { GaCasts.CastToGaF<string>(new GaF<int>()); });
+            Assert.ThrowsExactly<InvalidCastException>(() => { GaCasts.CastToGaF<string>(new GaF<int>()); });
         }
 
         [TestMethod]
@@ -253,7 +253,7 @@ namespace NFUnitTestSystemLib
             int[] array = new int[] { 1, 2 };
             ICollection<int> collection = (ICollection<int>)(object)array;
 
-            Assert.ThrowsException(typeof(NotSupportedException), () => { collection.Clear(); });
+            Assert.ThrowsExactly<NotSupportedException>(() => { collection.Clear(); });
             Assert.AreEqual(1, array[0]);
             Assert.AreEqual(2, array[1]);
         }
@@ -266,7 +266,7 @@ namespace NFUnitTestSystemLib
             object value = GaCasts.CreateIntImpl<string>();
 
             Assert.IsNotNull((IGa<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (IGa<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (IGa<string>)value; });
         }
 
         [TestMethod]
@@ -275,7 +275,7 @@ namespace NFUnitTestSystemLib
             object value = GaCasts.CreateGaH<string>();
 
             Assert.IsNotNull((GaH<int>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaH<string>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaH<string>)value; });
         }
 
         [TestMethod]
@@ -284,7 +284,7 @@ namespace NFUnitTestSystemLib
             object value = GaCasts.CreateGaI<string>();
 
             Assert.IsNotNull((GaI<string>)value);
-            Assert.ThrowsException(typeof(InvalidCastException), () => { _ = (GaI<int>)value; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { _ = (GaI<int>)value; });
         }
 
         // MethodBase.Invoke and ConstructorInfo.Invoke
@@ -305,7 +305,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new GaK<int>() }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new GaK<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new GaK<string>() }); });
         }
 
         [TestMethod]
@@ -315,7 +315,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new GaL<GaInner<int>>() }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new GaL<GaInner<string>>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new GaL<GaInner<string>>() }); });
         }
 
         [TestMethod]
@@ -325,8 +325,8 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new GaM<int>(), "x" }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new GaM<int>(), 5 }); });
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new GaM<string>(), "x" }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new GaM<int>(), 5 }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new GaM<string>(), "x" }); });
         }
 
         [TestMethod]
@@ -336,7 +336,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new int[1] }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new string[1] }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new string[1] }); });
         }
 
         [TestMethod]
@@ -346,7 +346,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(null, new object[] { new GaImpl<int>() }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(null, new object[] { new GaImpl<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(null, new object[] { new GaImpl<string>() }); });
         }
 
         [TestMethod]
@@ -356,7 +356,7 @@ namespace NFUnitTestSystemLib
 
             Assert.IsNotNull(ci.Invoke(new object[] { new GaN<int>() }));
 
-            Assert.ThrowsException(typeof(ArgumentException), () => { ci.Invoke(new object[] { new GaN<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { ci.Invoke(new object[] { new GaN<string>() }); });
         }
 
         [TestMethod]
@@ -366,7 +366,7 @@ namespace NFUnitTestSystemLib
 
             Assert.AreEqual(1, (int)mi.Invoke(new GaO<int>(), new object[] { new GaO<int>() }));
             Assert.AreEqual(1, (int)mi.Invoke(new GaO<int>(), new object[] { null }));
-            Assert.ThrowsException(typeof(ArgumentException), () => { mi.Invoke(new GaO<int>(), new object[] { new GaO<string>() }); });
+            Assert.ThrowsExactly<ArgumentException>(() => { mi.Invoke(new GaO<int>(), new object[] { new GaO<string>() }); });
         }
 
         // FieldInfo.SetValue

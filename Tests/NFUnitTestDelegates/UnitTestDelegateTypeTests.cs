@@ -155,8 +155,8 @@ namespace NFUnitTestDelegates
             object ofString = new Action<string>(DtHolder.StaticString);
             object ofObject = new Action<object>(DtHolder.StaticObject);
 
-            Assert.ThrowsException(typeof(InvalidCastException), () => { Action<int> unused = (Action<int>)ofString; });
-            Assert.ThrowsException(typeof(InvalidCastException), () => { Action<object> unused = (Action<object>)ofString; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { Action<int> unused = (Action<int>)ofString; });
+            Assert.ThrowsExactly<InvalidCastException>(() => { Action<object> unused = (Action<object>)ofString; });
             Assert.IsNotNull((Action<string>)ofObject);
         }
 
@@ -338,13 +338,12 @@ namespace NFUnitTestDelegates
             Delegate list = Delegate.Combine(ofString, (Action<string>)(x => { }));
             Delegate handler = new EventHandler((s, e) => { });
 
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Combine(ofString, ofObject));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Combine(ofObject, ofString));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Combine(handler, (Action)(() => { })));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Combine(ofString, (Action<int>)(x => { })));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Combine(list, ofObject));
-            Assert.ThrowsException(
-                typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Combine(ofString, ofObject));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Combine(ofObject, ofString));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Combine(handler, (Action)(() => { })));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Combine(ofString, (Action<int>)(x => { })));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Combine(list, ofObject));
+            Assert.ThrowsExactly<ArgumentException>(
                 () =>
                 {
                     Action<string> target = ofString;
@@ -360,9 +359,9 @@ namespace NFUnitTestDelegates
             Delegate list = Delegate.Combine(ofString, (Action<string>)(x => { }));
             Delegate handler = new EventHandler((s, e) => { });
 
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Remove(ofString, ofObject));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Remove(list, ofObject));
-            Assert.ThrowsException(typeof(ArgumentException), () => Delegate.Remove(handler, (Action)(() => { })));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Remove(ofString, ofObject));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Remove(list, ofObject));
+            Assert.ThrowsExactly<ArgumentException>(() => Delegate.Remove(handler, (Action)(() => { })));
         }
 
         [TestMethod]
@@ -396,14 +395,13 @@ namespace NFUnitTestDelegates
             Action<string>[] seenAsString = (Action<string>[])(object)new Action<object>[1];
             object[] ofString = new Action<string>[2];
 
-            Assert.ThrowsException(
-                typeof(ArrayTypeMismatchException),
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(
                 () => seenAsString[0] = new Action<string>(DtHolder.StaticString));
 
             seenAsString[0] = new Action<object>(DtHolder.StaticObject);
             seenAsString[0] = null;
 
-            Assert.ThrowsException(typeof(ArrayTypeMismatchException), () => ofString[0] = new Action<int>(x => { }));
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(() => ofString[0] = new Action<int>(x => { }));
 
             ofString[0] = new Action<object>(DtHolder.StaticObject);
             ofString[1] = new Action<string>(DtHolder.StaticString);
@@ -415,14 +413,11 @@ namespace NFUnitTestDelegates
             Action<string> ofString = DtHolder.StaticString;
             Action<object> ofObject = DtHolder.StaticObject;
 
-            Assert.ThrowsException(
-                typeof(ArrayTypeMismatchException),
+            Assert.ThrowsExactly<ArrayTypeMismatchException>(
                 () => Array.Copy(new Action<string>[] { ofString }, new Action<int>[1], 1));
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => Array.Copy(new Action<string>[] { ofString }, new Action<object>[1], 1));
-            Assert.ThrowsException(
-                typeof(InvalidCastException),
+            Assert.ThrowsExactly<InvalidCastException>(
                 () => Array.Copy(new object[] { new Action<int>(x => { }) }, new Action<string>[1], 1));
 
             Array.Copy(new Action<object>[] { ofObject }, new Action<string>[1], 1);
@@ -443,8 +438,8 @@ namespace NFUnitTestDelegates
             object ofString = new Action<string>(DtHolder.StaticString);
             object ofObject = new Action<object>(DtHolder.StaticObject);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => intAction.SetValue(fields, ofString));
-            Assert.ThrowsException(typeof(ArgumentException), () => objectAction.SetValue(fields, ofString));
+            Assert.ThrowsExactly<ArgumentException>(() => intAction.SetValue(fields, ofString));
+            Assert.ThrowsExactly<ArgumentException>(() => objectAction.SetValue(fields, ofString));
 
             stringAction.SetValue(fields, ofObject);
         }
@@ -457,7 +452,7 @@ namespace NFUnitTestDelegates
             object ofString = new Action<string>(DtHolder.StaticString);
             object ofObject = new Action<object>(DtHolder.StaticObject);
 
-            Assert.ThrowsException(typeof(ArgumentException), () => takeInt.Invoke(null, new object[] { ofString }));
+            Assert.ThrowsExactly<ArgumentException>(() => takeInt.Invoke(null, new object[] { ofString }));
 
             takeInt.Invoke(null, new object[] { new Action<int>(x => { }) });
             takeString.Invoke(null, new object[] { ofObject });

@@ -53,7 +53,7 @@ namespace NFUnitTestAttributes.Diagnostics.CodeAnalysis
         {
             var sut = new DoesNotReturnAttributeTestClass();
 
-            Assert.ThrowsException(typeof(NotImplementedException), () => sut.Method());
+            Assert.ThrowsExactly<NotImplementedException>(() => sut.Method());
         }
 
         [TestMethod]
@@ -61,7 +61,7 @@ namespace NFUnitTestAttributes.Diagnostics.CodeAnalysis
         {
             var sut = new DoesNotReturnIfAttributeTestClass();
 
-            Assert.ThrowsException(typeof(NotImplementedException), () => sut.Method(true));
+            Assert.ThrowsExactly<NotImplementedException>(() => sut.Method(true));
         }
 
         [TestMethod]
