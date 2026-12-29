@@ -19,7 +19,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(SingleParameterConstructorTestAttribute));
+            Assert.AreEqual(typeof(SingleParameterConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (SingleParameterConstructorTestAttribute)attributes[0];
 
@@ -32,7 +32,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(DefaultConstructorTestAttribute));
+            Assert.AreEqual(typeof(DefaultConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (DefaultConstructorTestAttribute)attributes[0];
 
@@ -44,7 +44,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(MultiParameterConstructorTestAttribute));
+            Assert.AreEqual(typeof(MultiParameterConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (MultiParameterConstructorTestAttribute)attributes[0];
 
@@ -57,7 +57,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(SingleParameterConstructorTestAttribute));
+            Assert.AreEqual(typeof(SingleParameterConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (SingleParameterConstructorTestAttribute)attributes[0];
 
@@ -70,7 +70,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(SingleParameterConstructorTestAttribute));
+            Assert.AreEqual(typeof(SingleParameterConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (SingleParameterConstructorTestAttribute)attributes[0];
 
@@ -83,7 +83,7 @@ namespace NFUnitTestAttributes
         {
             Assert.IsNotNull(attributes);
             Assert.AreEqual(1, attributes.Length);
-            Assert.IsInstanceOfType(attributes[0], typeof(SingleParameterConstructorTestAttribute));
+            Assert.AreEqual(typeof(SingleParameterConstructorTestAttribute), attributes[0].GetType());
 
             var testAttribute = (SingleParameterConstructorTestAttribute)attributes[0];
 

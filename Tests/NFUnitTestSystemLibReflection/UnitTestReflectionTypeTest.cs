@@ -18,27 +18,27 @@ namespace NFUnitTestSystemLib
         public void SystemReflectionType_ObjectGetType_Test0()
         {
             object o = (object)1;
-            Assert.IsInstanceOfType(o.GetType(), typeof(int));
+            Assert.AreEqual(typeof(int), o.GetType());
 
             o = (object)typeof(Type);
-            Assert.IsInstanceOfType(o.GetType(), typeof(Type).GetType());
+            Assert.AreEqual(typeof(Type).GetType(), o.GetType());
 
             //o = AppDomain.CurrentDomain.GetAssemblies();
             //fRes &= o.GetType() == typeof(Assembly[]);
 
             o = new TestClass();
-            Assert.IsInstanceOfType(o.GetType(), typeof(TestClass));
+            Assert.AreEqual(typeof(TestClass), o.GetType());
 
             o = new TestStruct();
-            Assert.IsInstanceOfType(o.GetType(), typeof(TestStruct));
+            Assert.AreEqual(typeof(TestStruct), o.GetType());
 
             o = new MyDelegate(MyDelegateImpl);
-            Assert.IsInstanceOfType(o.GetType(), typeof(MyDelegate));
+            Assert.AreEqual(typeof(MyDelegate), o.GetType());
 
             o = (new MyDelegate(MyDelegateImpl)).Method;
 
             MethodInfo mi = typeof(UnitTestReflectionTypeTest).GetMethod("MyDelegateImpl", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.IsInstanceOfType(o.GetType(), mi.GetType());
+            Assert.AreEqual(mi.GetType(), o.GetType());
         }
 
 
@@ -63,7 +63,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual("NFUnitTest", asm.GetName().Name);
             Assert.AreEqual("TestClass", t.Name);
             Assert.AreEqual("NFUnitTestSystemLib.UnitTestReflectionTypeTest+TestClass", t.FullName);
-            Assert.IsInstanceOfType(t.BaseType, typeof(object));
+            Assert.AreEqual(typeof(object), t.BaseType);
             Assert.IsNull(t.GetElementType());
 
             OutputHelper.WriteLine("Testing methods of class type");
@@ -105,7 +105,7 @@ namespace NFUnitTestSystemLib
             Assert.AreEqual("NFUnitTest", asm.GetName().Name);
             Assert.AreEqual("TestStruct", t.Name);
             Assert.AreEqual("NFUnitTestSystemLib.UnitTestReflectionTypeTest+TestStruct", t.FullName);
-            Assert.IsInstanceOfType(t.BaseType, typeof(ValueType));
+            Assert.AreEqual(typeof(ValueType), t.BaseType);
             Assert.AreEqual(0, t.GetInterfaces().Length);
             Assert.IsNull(t.GetElementType());
             i++;
@@ -131,7 +131,7 @@ namespace NFUnitTestSystemLib
             t = mis.GetType();
             Assert.AreEqual("RuntimeMethodInfo[]", t.Name);
             Assert.AreEqual("System.Reflection.RuntimeMethodInfo[]", t.FullName);
-            Assert.IsInstanceOfType(t.BaseType, typeof(Array));
+            Assert.AreEqual(typeof(Array), t.BaseType);
             Assert.IsTrue(t.GetInterfaces().Length > 0);
             Assert.AreEqual("RuntimeMethodInfo", t.GetElementType().Name);
 
@@ -142,14 +142,14 @@ namespace NFUnitTestSystemLib
             t = del.GetType();
             Assert.IsNotNull(t.DeclaringType);
             Assert.AreEqual("MyDelegate", t.Name);
-            Assert.IsInstanceOfType(t.BaseType, typeof(MulticastDelegate));
+            Assert.AreEqual(typeof(MulticastDelegate), t.BaseType);
 
             OutputHelper.WriteLine("Testing Type members for an enum");
 
             // test Type members for an enum
             TestEnum en = TestEnum.Item1;
             t = en.GetType();
-            Assert.IsInstanceOfType(typeof(UnitTestReflectionTypeTest), t.DeclaringType);
+            Assert.AreEqual(typeof(UnitTestReflectionTypeTest), t.DeclaringType);
             Assert.IsTrue(t.IsEnum);
             Assert.IsFalse(t.IsAbstract);
             Assert.IsFalse(t.IsClass);

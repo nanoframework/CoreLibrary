@@ -131,10 +131,10 @@ namespace NFUnitTestSystemLibReflection3
         {
             object created = typeof(ClassWithPublicConstructor).GetConstructor(new Type[0]).Invoke(null);
 
-            Assert.IsInstanceOfType(created, typeof(ClassWithPublicConstructor));
+            Assert.AreEqual(typeof(ClassWithPublicConstructor), created.GetType());
             Assert.AreEqual(1, ((ClassWithPublicConstructor)created).X);
 
-            Assert.IsInstanceOfType(typeof(GenericClassWithPublicConstructor<int>).GetConstructor(new Type[0]).Invoke(null), typeof(GenericClassWithPublicConstructor<int>));
+            Assert.AreEqual(typeof(GenericClassWithPublicConstructor<int>), typeof(GenericClassWithPublicConstructor<int>).GetConstructor(new Type[0]).Invoke(null).GetType());
         }
 
         [TestMethod]

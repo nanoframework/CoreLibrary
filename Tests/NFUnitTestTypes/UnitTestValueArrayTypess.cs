@@ -112,7 +112,7 @@ namespace NFUnitTestTypes
             {
                 byte[] b = { 0 };
                 Type compareType = Type.GetType("System.Byte[]");
-                Assert.IsInstanceOfType(b, compareType, $"The type {compareType.Name} is not equal to {b.GetType().Name}");
+                Assert.AreEqual(compareType, b.GetType(), $"The type {compareType.Name} is not equal to {b.GetType().Name}");
             }
         }
         public class ValueArrayTestClass02
@@ -120,7 +120,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 char[] c = { 'a' };
-                Assert.IsInstanceOfType(c, Type.GetType("System.Char[]"));
+                Assert.AreEqual(Type.GetType("System.Char[]"), c.GetType());
             }
         }
         public class ValueArrayTestClass03
@@ -128,7 +128,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 short[] s = { 0 };
-                Assert.IsInstanceOfType(s, Type.GetType("System.Int16[]"));
+                Assert.AreEqual(Type.GetType("System.Int16[]"), s.GetType());
             }
         }
         public class ValueArrayTestClass04
@@ -136,7 +136,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 int[] i = { 0 };
-                Assert.IsInstanceOfType(i, Type.GetType("System.Int32[]"));
+                Assert.AreEqual(Type.GetType("System.Int32[]"), i.GetType());
             }
         }
         public class ValueArrayTestClass05
@@ -144,7 +144,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 long[] l = { 0L };
-                Assert.IsInstanceOfType(l, Type.GetType("System.Int64[]"));
+                Assert.AreEqual(Type.GetType("System.Int64[]"), l.GetType());
             }
         }
         public class ValueArrayTestClass06
@@ -152,7 +152,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 float[] f = { 0.0f };
-                Assert.IsInstanceOfType(f, Type.GetType("System.Single[]"));
+                Assert.AreEqual(Type.GetType("System.Single[]"), f.GetType());
             }
         }
         public class ValueArrayTestClass07
@@ -160,7 +160,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 double[] d = { 0.0d };
-                Assert.IsInstanceOfType(d, Type.GetType("System.Double[]"));
+                Assert.AreEqual(Type.GetType("System.Double[]"), d.GetType());
             }
         }
         public class ValueArrayTestClass09
@@ -168,7 +168,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 bool[] b = { true };
-                Assert.IsInstanceOfType(b, Type.GetType("System.Boolean[]"));
+                Assert.AreEqual(Type.GetType("System.Boolean[]"), b.GetType());
             }
         }
 
@@ -177,7 +177,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 string[] strArray = { "string" };
-                Assert.IsInstanceOfType(strArray, Type.GetType("System.String[]"));
+                Assert.AreEqual(Type.GetType("System.String[]"), strArray.GetType());
             }
         }
         public class ValueArrayTestClass13
@@ -185,7 +185,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 sbyte[] sb = { 0 };
-                Assert.IsInstanceOfType(sb, Type.GetType("System.SByte[]"));
+                Assert.AreEqual(Type.GetType("System.SByte[]"), sb.GetType());
             }
         }
         public class ValueArrayTestClass14
@@ -193,7 +193,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 ushort[] us = { 0 };
-                Assert.IsInstanceOfType(us, Type.GetType("System.UInt16[]"));
+                Assert.AreEqual(Type.GetType("System.UInt16[]"), us.GetType());
             }
         }
         public class ValueArrayTestClass15
@@ -201,7 +201,7 @@ namespace NFUnitTestTypes
             public static void testMethod()
             {
                 uint[] ui = { 0 };
-                Assert.IsInstanceOfType(ui, Type.GetType("System.UInt32[]"));
+                Assert.AreEqual(Type.GetType("System.UInt32[]"), ui.GetType());
             }
         }
 
