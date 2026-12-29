@@ -1,0 +1,113 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".runsettings" />
+    <File Path="global.json" />
+    <File Path="NuGet.Config" />
+    <File Path="version.json" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="nanoFramework.TestFramework/source/TestAdapter/nanoFramework.TestAdapter.csproj" />
+    <Project Path="nanoFramework.TestFramework/source/TestFrameworkShared/TestFrameworkShared.shproj" />
+    <Project Path="Tests/NFUnitTestArithmetic/NFUnitTestArithmetic.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestArray/NFUnitTestArray.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestAttributes/NFUnitTestAttributes.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestBasicConcepts/NFUnitTestBasicConcepts.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestBitConverter/NFUnitTestBitConverter.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestClasses/NFUnitTestClasses.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestConversions/NFUnitTestConversions.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestDelegates/NFUnitTestDelegates.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestEnum/NFUnitTestEnum.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestException/NFUnitTestException.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestGC/NFUnitTestGC.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestInterface/NFUnitTestInterface.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestLexical/NFUnitTestLexical.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestNamespace/NFUnitTestNamespace.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestRecords/NFUnitTestRecords.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestStatementsTests/NFUnitTestStatements.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestStruct/NFUnitTestStruct.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLib/NFUnitTestSystemLib.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibDateTime/NFUnitTestSystemLibDateTime.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection/NFUnitTestSystemLibReflection.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection2/NFUnitTestSystemLibReflection2.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection2Helper/NFUnitTestSystemLibReflection2Helper.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection3/NFUnitTestSystemLibReflection3.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibReflection4/NFUnitTestSystemLibReflection4.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibRuntime/NFUnitTestSystemLibRuntime.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestSystemLibText/NFUnitTestSystemLibText.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestThread/NFUnitTestThread.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestTypes/NFUnitTestTypes.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/NFUnitTestVariables/NFUnitTestVariables.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/TestFramework/TestFramework.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="Tests/UnitTestLauncher/UnitTestLauncher.csproj">
+      <BuildType Project="Debug" />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Project Path="nanoFramework.CoreLibrary.NoReflection/CoreLibrary.NoReflection.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="nanoFramework.CoreLibrary/CoreLibrary.csproj">
+    <Deploy />
+  </Project>
+</Solution>

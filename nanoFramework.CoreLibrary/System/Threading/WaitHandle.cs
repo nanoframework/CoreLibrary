@@ -37,6 +37,15 @@ namespace System.Threading
         [MethodImpl(MethodImplOptions.InternalCall)]
         private static extern int WaitMultiple(WaitHandle[] waitHandles, int millisecondsTimeout, bool exitContext, bool waitAll);
 
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        internal static extern void SignalObject(object target);
+
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        internal static extern void ResetObject(object target);
+
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        internal static extern bool WaitObject(object target, int millisecondsTimeout);
+
         /// <summary>
         /// Waits for all the elements in the specified array to receive a signal, using an Int32 value to specify the time interval and specifying whether to exit the synchronization domain before the wait.
         /// </summary>

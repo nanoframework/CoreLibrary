@@ -177,7 +177,7 @@ namespace NFUnitTestException
         [TestMethod]
         public void TestTimeoutException()
         {
-            Assert.ThrowsException(typeof(TimeoutException), () =>
+            Assert.ThrowsExactly<TimeoutException>(() =>
             {
                 throw new TimeoutException();
             });

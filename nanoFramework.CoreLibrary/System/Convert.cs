@@ -166,7 +166,7 @@ namespace System
         /// If <paramref name="value"/> is not null, the return value is the result of invoking the <see cref="DateTime.Parse"/> method on value using the formatting information of the Invariant Culture. The <paramref name="value"/> argument must contain the representation of a date and time in one of the formats described in the DateTimeFormatInfo topic. If <paramref name="value"/> is <see langword="null"/>, the method returns <see cref="DateTime.MinValue"/>.
         /// </para>
         /// <para>
-        /// This method tries to parse <paramref name="value"/> completely and avoid throwing a <see cref="FormatException"/>. It completes missing month, day, and year information with the current date. If value contains only a date and no time, this method assumes a time of midnight. Any leading, inner, or trailing white-space characters in value are ignored.
+        /// The accepted formats are the ones of <see cref="DateTime.Parse"/>. The result is always UTC, in the range 1601-01-01 to 3000-12-31: a value with an offset is converted to UTC. If value contains only a date and no time, this method assumes a time of midnight. Leading and trailing white-space characters in value are ignored.
         /// </para>
         /// <para>
         /// If you prefer not to handle an exception if the conversion fails, you can call the <see cref="DateTime.TryParse"/> method instead. It returns a <see cref="bool"/> value that indicates whether the conversion succeeded or failed.
@@ -174,6 +174,11 @@ namespace System
         /// </remarks>
         public static DateTime ToDateTime(string value)
         {
+            if (value == null)
+            {
+                return DateTime.MinValue;
+            }
+
             NativeToDateTime(
                 value,
                 true,

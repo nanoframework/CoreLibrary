@@ -42,7 +42,7 @@ namespace NFUnitTestException
         [TestMethod]
         public void ThrowIfNullOrEmpty_throws_ArgumentNullException_if_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ArgumentNullException.ThrowIfNull(null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ArgumentNullException.ThrowIfNull(null));
         }
     }
 }

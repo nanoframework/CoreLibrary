@@ -75,11 +75,24 @@ namespace System
     /// <summary>
     /// Represents an instant in time, typically expressed as a date and time of day.
     /// </summary>
+    /// <remarks>
+    /// Differences from .NET:
+    /// <list type="bullet">
+    /// <item><description>Values are always UTC: <see cref="Kind"/> is always <see cref="DateTimeKind.Utc"/>. Parsed values that carry an offset are converted to UTC.</description></item>
+    /// <item><description>The supported range is 1601-01-01 to 3000-12-31.</description></item>
+    /// <item><description>Only the invariant culture exists: <c>IFormatProvider</c> arguments are ignored.</description></item>
+    /// </list>
+    /// </remarks>
     [Serializable]
 #if NANOCLR_REFLECTION
     [DebuggerDisplay("{DateTimeDisplay,nq}")]
 #endif // NANOCLR_REFLECTION
     public struct DateTime
+#if NANOCLR_REFLECTION
+        : IComparable, IComparable<DateTime>, IFormattable
+#else
+        : IComparable
+#endif // NANOCLR_REFLECTION
     {
         // Our origin is at 1601/01/01:00:00:00.000
         // While desktop CLR's origin is at 0001/01/01:00:00:00.000.
@@ -350,9 +363,40 @@ namespace System
         /// </summary>
         /// <param name="val">A boxed object to compare, or null reference (Nothing in Visual Basic).</param>
         /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+        /// <exception cref="ArgumentException"><paramref name="val"/> is not a <see cref="DateTime"/>.</exception>
         public int CompareTo(Object val)
         {
-            return val == null ? 1 : Compare(this, (DateTime)val);
+            if (val == null)
+            {
+                return 1;
+            }
+
+            if (!(val is DateTime))
+            {
+#pragma warning disable S3928 // Parameter names used into ArgumentException constructors should match an existing one
+                throw new ArgumentException();
+#pragma warning restore S3928 // Parameter names used into ArgumentException constructors should match an existing one
+            }
+
+            return CompareTo((DateTime)val);
+        }
+
+        /// <summary>
+        /// Compares the value of this instance to a specified <see cref="DateTime"/> value, and returns an integer that indicates whether this instance is earlier than, the same as, or later than the specified <see cref="DateTime"/> value.
+        /// </summary>
+        /// <param name="value">The object to compare to the current instance.</param>
+        /// <returns>A signed number indicating the relative values of this instance and the <paramref name="value"/> parameter.</returns>
+        public int CompareTo(DateTime value)
+        {
+            long thisTicks = Ticks;
+            long valueTicks = value.Ticks;
+
+            if (thisTicks > valueTicks)
+            {
+                return 1;
+            }
+
+            return thisTicks < valueTicks ? -1 : 0;
         }
 
         /// <summary>
@@ -362,6 +406,7 @@ namespace System
         /// <param name="month">The month (a number ranging from 1 to 12). </param>
         /// <returns>The number of days in month for the specified year.
         /// For example, if month equals 2 for February, the return value is 28 or 29 depending upon whether year is a leap year.</returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="month"/> is less than 1 or greater than 12.</exception>
         [MethodImpl(MethodImplOptions.InternalCall)]
         public static extern int DaysInMonth(int year, int month);
 
@@ -370,21 +415,17 @@ namespace System
         /// </summary>
         /// <param name="obj">The object to compare to this instance. </param>
         /// <returns>true if <paramref name="obj"/> is an instance of <see cref="DateTime"/> and equals the value of this instance; otherwise, false.</returns>
-        public override bool Equals(Object obj)
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        public override extern bool Equals(Object obj);
+
+        /// <summary>
+        /// Returns a value indicating whether this instance is equal to the specified <see cref="DateTime"/> instance.
+        /// </summary>
+        /// <param name="value">The object to compare to this instance.</param>
+        /// <returns><see langword="true"/> if <paramref name="value"/> equals the value of this instance; otherwise, <see langword="false"/>.</returns>
+        public bool Equals(DateTime value)
         {
-            if (obj is DateTime)
-            {
-                // Call compare for proper comparison of 2 DateTime objects
-                // Since DateTime is optimized value and internally represented by int64
-                // "this" may still have type int64.
-                // Conversion to object and back is a workaround.
-                object o = this;
-                var thisTime = (DateTime)o;
-
-                return Compare(thisTime, (DateTime)obj) == 0;
-            }
-
-            return false;
+            return Ticks == value.Ticks;
         }
 
         /// <summary>
@@ -506,9 +547,10 @@ namespace System
         /// <value>
         /// An object whose value is the current UTC date and time.
         /// </value>
-        public static DateTime UtcNow
+        public static extern DateTime UtcNow
         {
-            get => new DateTime(GetUtcNowAsTicks(), DateTimeKind.Utc);
+            [MethodImpl(MethodImplOptions.InternalCall)]
+            get;
         }
 
         /// <summary>
@@ -556,16 +598,17 @@ namespace System
         /// <value>
         /// An object that is set to today's date, with the time component set to 00:00:00.
         /// </value>
-        public static DateTime Today
+        public static extern DateTime Today
         {
-            get => new DateTime(GetTodayAsTicks(), DateTimeKind.Utc);
+            [MethodImpl(MethodImplOptions.InternalCall)]
+            get;
         }
 
         /// <summary>
         /// Gets the year component of the date represented by this instance.
         /// </summary>
         /// <value>
-        /// The year, between 1 and 9999.
+        /// The year, between 1601 and 3000.
         /// </value>
         public int Year
         {
@@ -595,15 +638,37 @@ namespace System
         /// <summary>
         /// Converts the value of the current <see cref="DateTime"/> object to its equivalent string representation.
         /// </summary>
-        /// <returns>A string representation of the value of the current <see cref="DateTime"/> object.</returns>
-        public override string ToString() => DateTimeFormat.Format(this, null, DateTimeFormatInfo.CurrentInfo);
+        /// <returns>A string representation of the value of the current <see cref="DateTime"/> object, in the "G" format of the invariant culture.</returns>
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        public override extern string ToString();
 
         /// <summary>
         /// Converts the value of the current <see cref="DateTime"/> object to its equivalent string representation using the specified format.
         /// </summary>
         /// <param name="format">A standard or custom date and time format string (see Remarks). </param>
         /// <returns>A string representation of value of the current DateTime object as specified by format.</returns>
-        public string ToString(string format) => DateTimeFormat.Format(this, format, DateTimeFormatInfo.CurrentInfo);
+        /// <exception cref="FormatException"><paramref name="format"/> is not a valid format string, or uses a specifier that isn't supported.</exception>
+        /// <remarks>
+        /// <para>
+        /// The output matches .NET with the invariant culture and a <see cref="DateTimeKind.Utc"/> value.
+        /// </para>
+        /// <para>
+        /// All the standard format specifiers are supported. The custom specifiers "F", "K", "z" and "g" aren't supported and throw <see cref="FormatException"/>.
+        /// </para>
+        /// </remarks>
+        [MethodImpl(MethodImplOptions.InternalCall)]
+        public extern string ToString(string format);
+
+#if NANOCLR_REFLECTION
+        /// <summary>
+        /// Converts the value of the current <see cref="DateTime"/> object to its equivalent string representation using the specified format.
+        /// </summary>
+        /// <param name="format">A standard or custom date and time format string.</param>
+        /// <param name="formatProvider">Ignored: .NET nanoFramework only supports the invariant culture.</param>
+        /// <returns>A string representation of value of the current DateTime object as specified by format.</returns>
+        /// <exception cref="FormatException"><paramref name="format"/> is not a valid format string, or uses a specifier that isn't supported.</exception>
+        public string ToString(string format, IFormatProvider formatProvider) => ToString(format);
+#endif // NANOCLR_REFLECTION
 
         /// <summary>
         /// Adds a specified time interval to a specified date and time, yielding a new date and time.
@@ -800,13 +865,29 @@ namespace System
         /// .NET nanoFramework doesn't support local times so converted values will always have <see cref="Kind"/> set to <see cref="DateTimeKind.Utc"/>.
         /// </para>
         /// <para>
-        /// This attempts to parse <paramref name="s"/> by using the formatting conventions of Invariant Culture.
+        /// The accepted formats are a subset of what .NET accepts with the Invariant Culture:
+        /// </para>
+        /// <list type="bullet">
+        /// <item><description>ISO 8601 / RFC 3339: <c>yyyy-MM-dd</c>, optionally followed by "T" or a space, then <c>HH:mm[:ss[.fffffff]]</c>, then optionally "Z" or <c>±HH:mm</c>.</description></item>
+        /// <item><description>RFC 1123, as produced by the "r" format.</description></item>
+        /// <item><description><c>MM/dd/yyyy</c>, optionally followed by <c>HH:mm:ss</c>, as produced by <see cref="ToString()"/>.</description></item>
+        /// </list>
+        /// <para>
+        /// Leading and trailing white space is ignored. A value without an offset is taken as UTC. A value with an offset is converted to UTC.
+        /// </para>
+        /// <para>
+        /// Values outside the supported range, 1601-01-01 to 3000-12-31, throw <see cref="FormatException"/>.
         /// </para>
         /// </remarks>
         public static DateTime Parse(string s)
         {
             // check for null string is carried out in native code
-            return Convert.ToDateTime(s);
+            Convert.NativeToDateTime(s,
+                true,
+                out _,
+                out DateTime result);
+
+            return result;
         }
 
         /// <summary>
@@ -840,11 +921,5 @@ namespace System
 
         [MethodImpl(MethodImplOptions.InternalCall)]
         private extern int GetDateTimePart(DateTimePart part);
-
-        [MethodImpl(MethodImplOptions.InternalCall)]
-        private extern static long GetUtcNowAsTicks();
-
-        [MethodImpl(MethodImplOptions.InternalCall)]
-        private extern static long GetTodayAsTicks();
     }
 }

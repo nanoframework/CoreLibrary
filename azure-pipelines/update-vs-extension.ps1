@@ -1,202 +1,203 @@
 # Copyright (c) .NET Foundation and Contributors
 # See LICENSE file in the project root for full license information.
 
-function UpdateTCoreLibraryVersion {
-    Param(
-        [string] $NewVersion,
-        [string] $FilePath
-    )
-
-    $versionRegex1 = "nanoFramework\.CoreLibrary\.\s*\d+\.\s*\d+\.\s*\d+"
-    $versionRegex2 = "id=\""nanoFramework\.CoreLibrary\"" version=\""\s*\d+\.\s*\d+\.\s*\d+"
-
-    $filecontent = Get-Content($FilePath)
-    attrib $FilePath -r
-    $filecontent -replace  $versionRegex1, "nanoFramework.CoreLibrary.$NewVersion" | Out-File $FilePath -Encoding utf8
-    $filecontent = Get-Content($FilePath)
-    $filecontent -replace  $versionRegex2, "id=""nanoFramework.CoreLibrary"" version=""$NewVersion" | Out-File $FilePath -Encoding utf8
-}
-
-function AddGeneratePathProperty {
-    Param(
-        [string] $NewVersion,
-        [string] $FilePath
-    )
-
-    $versionRegex1 = "Include=\""nanoFramework\.CoreLibrary\"" Version=\""\d+\.\d+\.\d+\"">"
-
-    $filecontent = Get-Content($FilePath)
-    attrib $FilePath -r
-    $filecontent -replace  $versionRegex1, "Include=""nanoFramework.CoreLibrary"" Version=""$NewVersion"" GeneratePathProperty=""true"">" | Out-File $FilePath -Encoding utf8
-}
-
 "Updating dependency at nf-Visual-Studio-extension" | Write-Host
 
 # compute authorization header in format "AUTHORIZATION: basic 'encoded token'"
 # 'encoded token' is the Base64 of the string "nfbot:personal-token"
 $auth = "basic $([System.Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes("nfbot:$env:GITHUB_TOKEN")))"
 
-# uncomment these for local debug
-# [Environment]::SetEnvironmentVariable('NBGV_NuGetPackageVersion', '2.0.42', 'Process')
-# [Environment]::SetEnvironmentVariable('Agent_TempDirectory', 'e:\temp', 'Process')
-
 # init/reset these
-$commitMessage = ""
-$prTitle = ""
 $newBranchName = "develop-nfbot/update-dependencies/" + [guid]::NewGuid().ToString()
 $packageName = "nanoframework.corelibrary"
-$repoMainBranch = "main"
 
-# get the target version from the branch name
-$packageTargetVersion = $env:Build_SourceBranch
-$packageTargetVersion = $packageTargetVersion -replace "refs/tags/", ""
-$packageTargetVersion = $packageTargetVersion.Substring(1)
+# get the target version: provided by the pipeline, otherwise from the tag name
+$packageTargetVersion = $env:PACKAGE_TARGET_VERSION
+
+# anything else than a version number (empty, unexpanded macro or branch ref) counts as not provided
+if ($packageTargetVersion -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z\.-]+)?$') {
+    if ($env:Build_SourceBranch -notlike "refs/tags/v*") {
+        throw "No package version provided and '$env:Build_SourceBranch' is not a version tag."
+    }
+
+    $packageTargetVersion = $env:Build_SourceBranch -replace "^refs/tags/v", ""
+}
+
+# preview versions go to develop, stable ones to main
+$isPreview = $packageTargetVersion.Contains("-")
+$repoBranch = if ($isPreview) { "develop" } else { "main" }
+
+# check if nuget package is already available from nuget.org
+$nugetApiUrl = "https://api.nuget.org/v3-flatcontainer/$packageName/index.json"
+
+function Test-NugetVersionAvailable {
+    param (
+        [string] $Url,
+        [string] $Version
+    )
+
+    try {
+        # -contains is case-insensitive
+        return @((Invoke-RestMethod -Uri $Url -Method Get).versions) -contains $Version
+    }
+    catch {
+        Write-Warning "Error querying NuGet API: $_"
+        return $false
+    }
+}
+
+function Test-BuildCanceled {
+    if ([string]::IsNullOrEmpty($env:SYSTEM_ACCESSTOKEN)) {
+        return $false
+    }
+
+    try {
+        $buildUrl = "$($env:SYSTEM_COLLECTIONURI.TrimEnd('/'))/$($env:SYSTEM_TEAMPROJECTID)/_apis/build/builds/$($env:BUILD_BUILDID)?api-version=7.1"
+        $build = Invoke-RestMethod -Uri $buildUrl -Method Get -Headers @{ Authorization = "Bearer $env:SYSTEM_ACCESSTOKEN" }
+
+        return ($build.status -eq "cancelling") -or ($build.result -eq "canceled")
+    }
+    catch {
+        Write-Warning "Error checking build status: $_"
+        return $false
+    }
+}
+
+while (-not (Test-NugetVersionAvailable -Url $nugetApiUrl -Version $packageTargetVersion)) {
+    Write-Host "Version $packageTargetVersion still not available from nuget.org feed. Waiting 5 minutes..."
+    Start-Sleep -Seconds 300
+
+    if (Test-BuildCanceled) {
+        Write-Host "Build was canceled. Exiting wait loop."
+        exit 0
+    }
+}
+
+Write-Host "Version $packageTargetVersion available from nuget.org feed. Proceeding with update."
 
 # working directory is agent temp directory
-Write-Debug "Changing working directory to $env:Agent_TempDirectory"
 Set-Location "$env:Agent_TempDirectory" | Out-Null
 
-# clone repo and checkout develop branch
-Write-Debug "Init and featch nf-Visual-Studio-extension repo"
+git clone --depth 1 --branch $repoBranch https://github.com/nanoframework/nf-Visual-Studio-extension repo
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to clone branch '$repoBranch' of nf-Visual-Studio-extension."
+}
 
-git clone --depth 1 https://github.com/nanoframework/nf-Visual-Studio-extension repo
 Set-Location repo | Out-Null
 git config --global gc.auto 0
 git config --global user.name nfbot
 git config --global user.email nanoframework@outlook.com
 git config --global core.autocrlf true
 
-Write-Host "Checkout $repoMainBranch branch..."
-git checkout --quiet $repoMainBranch | Out-Null
-
-# check if nuget package is already available from nuget.org
-$nugetApiUrl = "https://api.nuget.org/v3-flatcontainer/$packageName/index.json"
-
-function Get-LatestNugetVersion {
+# the version references are replaced in place, to preserve the remaining package metadata
+# (GeneratePathProperty, IncludeAssets) and because the templates aren't projects
+function Update-CoreLibraryVersion {
     param (
-        [string]$url
+        [string] $FilePath,
+        [string] $NewVersion
     )
-    try {
-        $response = Invoke-RestMethod -Uri $url -Method Get
-        return $response.versions[-1]
+
+    $patterns = @(
+        # package file name: VSIX content and assets
+        '(?<=nanoFramework\.CoreLibrary\.)\d+\.\d+\.\d+(-[0-9A-Za-z\.-]+?)?(?=\.nupkg)',
+        # project templates
+        '(?<=id="nanoFramework\.CoreLibrary" version=")[^"]+',
+        # package reference, version as attribute
+        '(?<=Include="nanoFramework\.CoreLibrary" Version=")[^"]+',
+        # package reference, version as element
+        '(?<=Include="nanoFramework\.CoreLibrary"[^>]*(?<!/)>\s*<Version>)[^<]+'
+    )
+
+    $path = Convert-Path -LiteralPath $FilePath
+    $bytes = [System.IO.File]::ReadAllBytes($path)
+    $hasBom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+    $content = [System.IO.File]::ReadAllText($path)
+    $found = 0
+
+    foreach ($pattern in $patterns) {
+        $found += [regex]::Matches($content, $pattern).Count
+        $content = $content -replace $pattern, $NewVersion
     }
-    catch {
-        throw "Error querying NuGet API: $_"
+
+    # fail instead of opening a PR with stale references
+    if ($found -eq 0) {
+        throw "No nanoFramework.CoreLibrary reference found in '$FilePath'."
     }
+
+    [System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($hasBom))
+    Write-Host "$FilePath : $found reference(s)"
 }
 
-$latestNugetVersion = Get-LatestNugetVersion -url $nugetApiUrl
+# VS2019 is no longer updated with preview versions
+$vsVersions = if ($isPreview) { @("2022") } else { @("2019", "2022") }
 
-while ($latestNugetVersion -ne $packageTargetVersion) {
-    Write-Host "Latest version still not available from nuget.org feed. Waiting 5 minutes..."
-    Start-Sleep -Seconds 300
-    $latestNugetVersion = Get-LatestNugetVersion -url $nugetApiUrl
+"Updating nanoFramework.CoreLibrary to $packageTargetVersion for VS $($vsVersions -join ' & ') in $repoBranch branch..." | Write-Host -ForegroundColor Cyan
+
+foreach ($vs in $vsVersions) {
+    @(
+        "VisualStudio.Extension-$vs/VisualStudio.Extension-vs$vs.csproj",
+        "VisualStudio.Extension-$vs/source.extension.vsixmanifest",
+        "CSharp.BlankApplication/CS.BlankApplication-vs$vs.vstemplate",
+        "CSharp.ClassLibrary/CS.ClassLibrary-vs$vs.vstemplate",
+        "CSharp.TestApplication/CS.TestApplication-vs$vs.vstemplate"
+    ) | ForEach-Object { Update-CoreLibraryVersion -FilePath $_ -NewVersion $packageTargetVersion }
 }
 
-Write-Host "Version $latestNugetVersion available from nuget.org feed. Proceeding with update."
+# check if anything was changed
+$repoStatus = "$(git status --short --porcelain)"
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to get the status of the repository."
+}
 
-####################
-# VS 2019 & 2022
+if ($repoStatus -eq "") {
+    Write-Host "Nothing to update in Visual-Studio-extension"
+    exit 0
+}
 
-"*****************************************************************************************************" | Write-Host
-"Updating nanoFramework.CoreLibrary package in VS2019 & VS2022 solution..." | Write-Host
-
-dotnet remove VisualStudio.Extension-2019/VisualStudio.Extension-vs2019.csproj package nanoFramework.CoreLibrary
-dotnet add VisualStudio.Extension-2019/VisualStudio.Extension-vs2019.csproj package nanoFramework.CoreLibrary --version $packageTargetVersion
-AddGeneratePathProperty -NewVersion $packageTargetVersion -FilePath 'VisualStudio.Extension-2019/VisualStudio.Extension-vs2019.csproj'
-
-dotnet remove VisualStudio.Extension-2022/VisualStudio.Extension-vs2022.csproj package nanoFramework.CoreLibrary
-dotnet add VisualStudio.Extension-2022/VisualStudio.Extension-vs2022.csproj package nanoFramework.CoreLibrary --version $packageTargetVersion
-AddGeneratePathProperty -NewVersion $packageTargetVersion -FilePath 'VisualStudio.Extension-2022/VisualStudio.Extension-vs2022.csproj'
+# update the lock files
 nuget restore -uselockfile
+if ($LASTEXITCODE -ne 0) {
+    throw "NuGet restore failed."
+}
 
-#####################
-
-"Bumping nanoFramework.CoreLibrary to $packageTargetVersion." | Write-Host -ForegroundColor Cyan                
-
-# build commit message
-$commitMessage += "Bumps nanoFramework.CoreLibrary to $packageTargetVersion.`n"
-# build PR title
+# build PR title and commit message
 $prTitle = "Bumps nanoFramework.CoreLibrary to $packageTargetVersion"
+$commitMessage = "Bumps nanoFramework.CoreLibrary to $packageTargetVersion.`n"
 
 # need this line so nfbot flags the PR appropriately
 $commitMessage += "`n[version update]`n`n"
 
-# better add this warning line               
+# better add this warning line
 $commitMessage += "### :warning: This is an automated update. Merge only after all tests pass. :warning:`n"
 
-Write-Debug "Git branch" 
-
-# check if anything was changed
-$repoStatus = "$(git status --short --porcelain)"
-
-if ($repoStatus -ne "")
-{
-    # update the extension manifests
-    UpdateTCoreLibraryVersion -NewVersion $packageTargetVersion -FilePath 'VisualStudio.Extension-2019/source.extension.vsixmanifest'
-    UpdateTCoreLibraryVersion -NewVersion $packageTargetVersion -FilePath 'VisualStudio.Extension-2022/source.extension.vsixmanifest'
-
-    # update the project templates
-    UpdateTCoreLibraryVersion -NewVersion $packageTargetVersion -FilePath 'CSharp.TestApplication/CS.TestApplication-vs2019.vstemplate'
-    UpdateTCoreLibraryVersion -NewVersion $packageTargetVersion -FilePath 'CSharp.TestApplication/CS.TestApplication-vs2022.vstemplate'
-    UpdateTCoreLibraryVersion -NewVersion $packageTargetVersion -FilePath 'CSharp.TestApplication/NFUnitTest.nfproj'
-
-    # create branch to perform updates
-    git branch $newBranchName
-
-    Write-Debug "Checkout branch" 
-
-    # checkout branch
-    git checkout $newBranchName
-
-    Write-Debug "Add changes" 
-
-    # commit changes
-    git add -A > $null
-
-    Write-Debug "Commit changed files"
-
-    git commit -m "$prTitle ***NO_CI***" -m "$commitMessage" > $null
-
-    Write-Debug "Push changes"
-
-    git -c http.extraheader="AUTHORIZATION: $auth" push --set-upstream origin $newBranchName > $null
-
-    # start PR
-    # we are pointing to the $repoMainBranch 
-    # considering that the base branch can be changed at the PR ther is no big deal about this 
-    $prRequestBody = @{title="$prTitle";body="$commitMessage";head="$newBranchName";base="$repoMainBranch"} | ConvertTo-Json
-    $githubApiEndpoint = "https://api.github.com/repos/nanoframework/nf-Visual-Studio-extension/pulls"
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-
-    $headers = @{}
-    $headers.Add("Authorization","$auth")
-    $headers.Add("Accept","application/vnd.github.symmetra-preview+json")
-
-    try 
-    {
-        $result = Invoke-RestMethod -Method Post -UserAgent [Microsoft.PowerShell.Commands.PSUserAgent]::InternetExplorer -Uri  $githubApiEndpoint -Header $headers -ContentType "application/json" -Body $prRequestBody
-        'Started PR with dependencies update...' | Write-Host -NoNewline
-        'OK' | Write-Host -ForegroundColor Green
-
-        # add labels to PR
-        $prNumber = $result.number
-
-        gh pr edit $prNumber --add-label "VS2019"
-        gh pr edit $prNumber --add-label "VS2022"
-    }
-    catch 
-    {
-        $result = $_.Exception.Response.GetResponseStream()
-        $reader = New-Object System.IO.StreamReader($result)
-        $reader.BaseStream.Position = 0
-        $reader.DiscardBufferedData()
-        $responseBody = $reader.ReadToEnd();
-
-        throw "Error starting PR: $responseBody"
-    }
+git checkout -b $newBranchName
+git add -A > $null
+git commit -m "$prTitle ***NO_CI***" -m "$commitMessage" > $null
+git -c http.extraheader="AUTHORIZATION: $auth" push --set-upstream origin $newBranchName > $null
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to push branch '$newBranchName'."
 }
-else
-{
-    Write-Host "Nothing to udpate in Visual-Studio-extension"
+
+# start PR against the branch that was updated
+$prRequestBody = @{title = "$prTitle"; body = "$commitMessage"; head = "$newBranchName"; base = "$repoBranch" } | ConvertTo-Json
+$githubApiEndpoint = "https://api.github.com/repos/nanoframework/nf-Visual-Studio-extension/pulls"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$headers = @{
+    "Authorization" = "$auth"
+    "Accept"        = "application/vnd.github+json"
+}
+
+try {
+    $result = Invoke-RestMethod -Method Post -Uri $githubApiEndpoint -Headers $headers -ContentType "application/json" -Body $prRequestBody
+}
+catch {
+    throw "Error starting PR: $($_.Exception.Message) $($_.ErrorDetails.Message)"
+}
+
+'Started PR with dependencies update...OK' | Write-Host -ForegroundColor Green
+
+# add labels to PR
+foreach ($vs in $vsVersions) {
+    gh pr edit $result.number --add-label "VS$vs"
 }
